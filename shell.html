@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#EFE9DD">
+
+    <title>Natural Time</title><meta name="robots" content="noindex" />
+
+    <!-- Drawn by scripts/icons.mjs -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- Until the app is awake, what the page made in advance cannot know: which page is asked for, who comes back, whether it is night. App.vue shows them -->
+    <script>
+      {
+        const page = document.documentElement.classList, kept = name => JSON.parse(localStorage.getItem(name)) || {};
+        const [first, second] = location.pathname.split('/').filter(Boolean), isMoons = /13/.test(second);
+        page.add('waking');
+        page.toggle('on-moons', isMoons);
+        try {
+          // The root of the site is written in English: who reads another language goes to its page at once, by the links there are for search engines. matomo.js counts where they came from
+          const own = !first && [localStorage.getItem('user-language'), navigator.language.split('-')[0]].map(code => code && document.querySelector(`link[hreflang="${code}"]`)).find(Boolean);
+          if (own && own.hreflang !== 'en') {
+            page.add('is-foreign');
+            sessionStorage.setItem('came-from', document.referrer);
+            location.replace(new URL(own.href).pathname + location.search + location.hash);
+          }
+          const place = kept('contextStore'), isBack = (second || first === 'startpwa' && place.storedLatitude) && kept('appConfig')[isMoons ? 'spiralWelcomeMode' : 'clockWelcomeMode'] === false;
+          const degree = (Date.now() / 24e4 + (place.storedLongitude || 0)) % 360, [sunrise, sunset] = place.storedSun || [0, 360]; // 1° is 240 000 ms. The sun is that of the last visit (contextStore.js)
+          page.toggle('is-back', Boolean(isBack));
+          page.toggle('is-dark', Boolean(isBack) && (degree < sunrise || degree > sunset));
+        } catch {}
+      }
+    </script>
+    <!--app-head-->
+    <script type="module" async="" crossorigin="" src="/assets/app-DTTyIZh_.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/app--b_GzaCz.css">
+  <link rel="manifest" href="/manifest.webmanifest"><meta name="description" content="Discover and understand the 360° natural clock synchronized with the sun and the 13 moons spiral of 28 days"><meta property="og:title" content="Natural Time - A new way to measure time, inspired by nature"><meta property="og:description" content="Discover and understand the 360° natural clock synchronized with the sun and the 13 moons spiral of 28 days"><meta property="og:url" content="https://naturaltime.app/en/"><meta property="og:type" content="website"><meta property="og:image" content="https://naturaltime.app/social/natural-clock-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Natural Time - A new way to measure time, inspired by nature"><meta name="twitter:card" content="summary_large_image"></head>
+
+  <body>
+    <div id="app"></div><script>window.__INITIAL_STATE__="{\"pinia\":{\"context\":{\"storedLatitude\":null,\"storedLongitude\":null,\"storedLocation\":\"\",\"storedSun\":null,\"routeLatitude\":null,\"routeLongitude\":null,\"routeLocation\":\"\",\"tempLatitude\":42.42,\"tempLongitude\":0,\"tempLocation\":\"\",\"geolocationLatitude\":null,\"geolocationLongitude\":null,\"currentTime\":null,\"enableGeolocation\":false,\"geolocationStatus\":null,\"geolocationNotificationDismissedAt\":null,\"newPlaceName\":null},\"appConfig\":{\"clockWelcomeMode\":true,\"clockTutorialMode\":false,\"clockTimeTravelMode\":false,\"clockDiyMode\":false,\"clockTutorialCurrentStep\":0,\"clockActivePanel\":null,\"spiralWelcomeMode\":true,\"spiralTutorialMode\":false,\"spiralTimeTravelMode\":false,\"spiralTutorialCurrentStep\":0,\"spiralActivePanel\":null,\"hemisphereNotificationDismissed\":false}}}"</script>
+  
+
+
+</body></html>

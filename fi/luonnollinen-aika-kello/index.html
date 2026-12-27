@@ -36,21 +36,84 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
 
+    <meta name="theme-color" content="#EFE9DD" />
+
     <title>
       Luonnollisen Ajan Kello - Yksi viisari synkronoituna aurinkoon
     </title>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/assets/playfair-display-latin-700-normal-CuDiGg7c.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/assets/poppins-latin-500-normal-C8OXljZJ.woff2"
+    />
 
-    <link rel="icon" href="/favicon.png" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <!-- Drawn by scripts/icons.mjs -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Until the app is awake, what the page made in advance cannot know: which page is asked for, who comes back, whether it is night. App.vue shows them -->
+    <script>
+      {
+        const page = document.documentElement.classList,
+          kept = (name) => JSON.parse(localStorage.getItem(name)) || {}
+        const [first, second] = location.pathname.split("/").filter(Boolean),
+          isMoons = /13/.test(second)
+        page.add("waking")
+        page.toggle("on-moons", isMoons)
+        try {
+          // The root of the site is written in English: who reads another language goes to its page at once, by the links there are for search engines. matomo.js counts where they came from
+          const own =
+            !first &&
+            [
+              localStorage.getItem("user-language"),
+              navigator.language.split("-")[0],
+            ]
+              .map(
+                (code) =>
+                  code && document.querySelector(`link[hreflang="${code}"]`),
+              )
+              .find(Boolean)
+          if (own && own.hreflang !== "en") {
+            page.add("is-foreign")
+            sessionStorage.setItem("came-from", document.referrer)
+            location.replace(
+              new URL(own.href).pathname + location.search + location.hash,
+            )
+          }
+          const place = kept("contextStore"),
+            isBack =
+              (second || (first === "startpwa" && place.storedLatitude)) &&
+              kept("appConfig")[
+                isMoons ? "spiralWelcomeMode" : "clockWelcomeMode"
+              ] === false
+          const degree =
+              (Date.now() / 24e4 + (place.storedLongitude || 0)) % 360,
+            [sunrise, sunset] = place.storedSun || [0, 360] // 1° is 240 000 ms. The sun is that of the last visit (contextStore.js)
+          page.toggle("is-back", Boolean(isBack))
+          page.toggle(
+            "is-dark",
+            Boolean(isBack) && (degree < sunrise || degree > sunset),
+          )
+        } catch {}
+      }
+    </script>
     <!--app-head-->
     <script
       type="module"
       async=""
       crossorigin=""
-      src="/assets/app-K_ONssbI.js"
+      src="/assets/app-DTTyIZh_.js"
     ></script>
-    <link rel="stylesheet" crossorigin="" href="/assets/app-CZkV-nBi.css" />
+    <link rel="stylesheet" crossorigin="" href="/assets/app--b_GzaCz.css" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta
       name="description"
@@ -65,50 +128,122 @@
       content="Tutustu 360° luonnolliseen kelloon, joka pyörii täydellisessä harmoniassa auringon matkan kanssa taivaalla"
     />
     <meta
-      property="og:image"
-      content="https://naturaltime.app/natural-time-social-en.jpg"
-    />
-    <meta
       property="og:url"
       content="https://naturaltime.app/fi/luonnollinen-aika-kello/"
     />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://naturaltime.app/social/natural-clock-fi.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Luonnollisen Ajan Kello - Yksi viisari synkronoituna aurinkoon"
+    />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
 
   <body>
     <div id="app" data-server-rendered="true">
-      <div class="z-10 h-min-screen relative">
+      <div class="z-10 h-min-screen relative has-bar">
         <div
           id="day-view"
-          class="flex flex-row min-h-dvh overflow-hidden bg-slate-200 bg-[url('@/assets/debut-light.png')]"
+          class="fixed inset-0 flex flex-row overflow-hidden touch-none beside"
+          style="
+            --hemisphere: 1;
+            --time: 156.667;
+            --moustache: 23.331;
+            --ntz-angle: 156.667;
+            --moon-angle: 52.7812;
+            --moon-phase: 103.8858;
+            --sunrise: 113.331;
+            --sunset: 246.669;
+            --event-width: 3;
+            --sun-orbit: 1.0131;
+            --moon-orbit: 0.9;
+            --moon-halo: 0.2432;
+            --shade: 59 43 25;
+            --shadow-x: 0.4303;
+            --shadow-y: 0.9975;
+            --lean-x: 0.3961;
+            --lean-y: 0.9182;
+            --shadow-opacity: 0.32;
+            --wall-shadow: 0.4;
+            --dial-face: #fdfcf9;
+            --dial-lip: 0.95;
+            --sun-color: #ffd21f;
+            --moon-shade: #4e687f;
+            --ink-top: #1a1917;
+            --ink-bottom: #1a1917;
+            --sun-glow-opacity: 0.75;
+            --way-ink: var(--ink-bottom);
+            --way-fill: #1a1917;
+            --way-tone: #f3c843;
+            --clock-size: 0px;
+            --rise: var(--tutorial-rise);
+          "
+          data-v-827b567b=""
         >
           <div
             class="relative h-full transition-all duration-300 ease-in-out w-full"
+            data-v-827b567b=""
           >
-            <!--[--><button
-              style=""
-              type="button"
-              class="burger"
-              aria-expanded="false"
-              aria-haspopup="dialog"
-              aria-controls="main-navigation-overlay"
-              aria-label="Avaa valikko"
-              data-v-7de4075d=""
-            >
-              <span aria-hidden="true" data-v-7de4075d=""></span
-              ><span aria-hidden="true" data-v-7de4075d=""></span
-              ><span aria-hidden="true" data-v-7de4075d=""></span></button
-            ><!--teleport start--><!--teleport end--><!--]-->
             <div
-              class="fixed z-10 inset-0 h-full flex flex-col items-center justify-end transition-all duration-300 ease-in-out"
-              style="width: inherit"
+              class="absolute z-10 inset-0 h-[calc(100%-var(--bar,0px))] flex flex-col items-center justify-end select-none"
+              data-v-827b567b=""
             >
               <div
-                class="clock-wrapper flex items-center justify-center absolute w-full h-full min-w-72 -translate-y-8 md:-translate-y-14"
-                style="--4d07dbb8: 555"
-                data-v-5c4b2893=""
+                class="clock-wrapper flex items-center justify-center the-clock absolute w-full h-full min-w-72"
+                style="
+                  --size: 555px;
+                  transform: translateY(calc(-1 * var(--clock-rise)));
+                  --0309bcde: 555;
+                "
+                data-v-827b567b=""
+                data-v-0a131de5=""
               >
+                <div
+                  class="hour-wall clock"
+                  style="--r: 277.5px; --sun-x: -0.3961; --sun-y: -0.9182"
+                  aria-hidden="true"
+                  data-v-0a131de5=""
+                  data-v-2b5f7a2b=""
+                >
+                  <div class="blue" data-v-2b5f7a2b=""></div>
+                  <div
+                    class="night"
+                    style="opacity: 0"
+                    data-v-2b5f7a2b=""
+                  ></div>
+                  <div
+                    class="mirrored dusk"
+                    style="opacity: 1"
+                    data-v-2b5f7a2b=""
+                  ></div>
+                  <div
+                    class="mirrored low"
+                    style="opacity: 1"
+                    data-v-2b5f7a2b=""
+                  ></div>
+                  <div
+                    class="day"
+                    style="opacity: 0.9217837400479155"
+                    data-v-2b5f7a2b=""
+                  ></div>
+                  <div
+                    class="round lamp"
+                    style="opacity: 0.8200822805683277"
+                    data-v-2b5f7a2b=""
+                  ></div>
+                  <div
+                    class="round ember"
+                    style="opacity: 0"
+                    data-v-2b5f7a2b=""
+                  ></div>
+                  <div class="grain" data-v-2b5f7a2b=""></div>
+                </div>
                 <div
                   class="clock-box relative"
                   style="
@@ -117,125 +252,29 @@
                     min-width: 555px;
                     min-height: 555px;
                   "
-                  data-v-5c4b2893=""
+                  data-v-0a131de5=""
                 >
                   <div
-                    class="clock-day-night nt-box-outer rotate-180"
-                    data-v-5c4b2893=""
+                    class="ring-shadow nt-box-outer"
+                    data-v-0a131de5=""
+                  ></div>
+                  <div
+                    class="opacity-100 clock-day-night nt-box-outer"
+                    data-v-0a131de5=""
                   >
-                    <!---->
                     <div
-                      class="opacity-100 nt-box-outer"
-                      style="transform: scale(100%); opacity: 1"
-                      data-v-5c4b2893=""
-                    >
-                      <svg
-                        class="w-full h-full"
-                        viewBox="0 0 555 555"
-                        data-v-5c4b2893=""
-                      >
-                        <path
-                          d="M 277.5 277.5 L 277.50484328867407 4.2265696720278356e-8 A 277.5 277.5 0 1 1 277.495156711326 4.2265696720278356e-8 Z"
-                          fill="currentColor"
-                          class="text-slate-800"
-                          data-v-5c4b2893=""
-                        ></path>
-                        <path
-                          d="M 277.5 277.5 L 554.1360874326938 255.620211839896 A 277.5 277.5 0 1 1 0.10705169642500323 269.7927156890266 Z"
-                          fill="currentColor"
-                          class="text-nt-cyan-dark"
-                          data-v-5c4b2893=""
-                        ></path>
-                        <path
-                          d="M 277.5 277.5 L 552.6118676534845 241.17218316205006 A 277.5 277.5 0 0 1 554.9020669249886 270.12821149624335 Z"
-                          fill="currentColor"
-                          class="text-nt-yellow-light"
-                          data-v-5c4b2893=""
-                        ></path>
-                        <path
-                          d="M 277.5 277.5 L 0.08384099695030045 284.3209034588283 A 277.5 277.5 0 0 1 0.8905771858524076 255.28565304979412 Z"
-                          fill="currentColor"
-                          class="text-nt-yellow-light"
-                          data-v-5c4b2893=""
-                        ></path>
-                      </svg>
-                    </div>
-                  </div>
-                  <div class="clock-sun nt-box-outer" data-v-5c4b2893="">
-                    <div class="nt-box-outer rotate-180" data-v-5c4b2893="">
-                      <div
-                        class="nt-box-outer text-center nt-animate"
-                        style="
-                          transform: rotate(150deg)
-                            translateY(-16.533575952902993%);
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <div
-                          class="inline-block"
-                          style="width: 72.15px; height: 72.15px"
-                          data-v-5c4b2893=""
-                        >
-                          <div
-                            class="w-full h-full rounded-full bg-nt-yellow-dark"
-                            style="
-                              box-shadow: 0 0 27.75px 0
-                                rgba(255, 205, 0, var(--day-progression));
-                            "
-                            data-v-5c4b2893=""
-                          ></div>
-                        </div>
-                      </div>
-                    </div>
+                      class="horizon-ring nt-box-outer"
+                      data-v-0a131de5=""
+                    ></div>
                   </div>
                   <div
-                    class="clock-moon nt-box-outer rotate-180"
-                    data-v-5c4b2893=""
+                    class="text-white clock-hand-ntz nt-box-outer"
+                    data-v-0a131de5=""
                   >
                     <div
-                      class="nt-box-outer flex justify-center nt-animate"
-                      style="
-                        transform: rotate(75.84512084378741deg) translateY(-3%);
-                      "
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 72.15px;
-                          height: 72.15px;
-                          box-shadow:
-                            0 0 10.40625px 0 rgba(0, 0, 100, 0.3),
-                            0 0 19.425px rgba(255, 255, 255, 0.5);
-                        "
-                        class="relative rounded-full overflow-hidden flex align-center"
-                        data-v-5c4b2893=""
-                      >
-                        <div
-                          class="order-1 w-1/2 h-full bg-slate-100"
-                          data-v-5c4b2893=""
-                        ></div>
-                        <div
-                          class="w-1/2 h-full bg-slate-800"
-                          data-v-5c4b2893=""
-                        ></div>
-                        <div
-                          class="moon-divider bg-slate-800 after:bg-slate-100"
-                          style="
-                            transform: rotate3d(0, 1, 0, 74.15487915621259deg);
-                          "
-                          data-v-5c4b2893=""
-                        ></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="text-white clock-hand-ntz nt-box-outer rotate-180"
-                    data-v-5c4b2893=""
-                  >
-                    <div
-                      class="nt-box-outer nt-animate"
-                      style="transform: rotate(150deg) scaleX(1) translateZ(0)"
-                      data-v-5c4b2893=""
+                      class="turn nt-box-outer"
+                      style="--angle: var(--ntz-angle)"
+                      data-v-0a131de5=""
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -247,8 +286,9 @@
                           stroke-miterlimit: 2;
                         "
                         viewBox="0 0 360 360"
+                        class="mirror"
                         fill="currentColor"
-                        data-v-5c4b2893=""
+                        data-v-0a131de5=""
                       >
                         <path
                           d="M2906.04 3357.17h323v323h-323z"
@@ -261,1625 +301,1143 @@
                       </svg>
                     </div>
                   </div>
-                  <div class="nt-box-outer" data-v-5c4b2893="">
+                  <div class="clock-sun nt-box-outer" data-v-0a131de5="">
                     <div
-                      class="bg-white shadow-lg nt-box-inner rounded-full"
-                      data-v-5c4b2893=""
+                      class="turn nt-box-outer"
+                      style="--angle: var(--time)"
+                      data-v-0a131de5=""
+                    >
+                      <div class="body sun-body" data-v-0a131de5=""></div>
+                    </div>
+                  </div>
+                  <div class="clock-moon nt-box-outer" data-v-0a131de5="">
+                    <div
+                      class="turn nt-box-outer"
+                      style="--angle: var(--moon-angle)"
+                      data-v-0a131de5=""
+                    >
+                      <div class="body moon-body" data-v-0a131de5="">
+                        <svg
+                          class="moon-lit"
+                          viewBox="-1 -1 2 2"
+                          data-v-0a131de5=""
+                        >
+                          <path
+                            d="M0-1A1 1 0 0 1 0 1A0.2400 1 0 0 1 0-1Z"
+                            fill="#EAE7DF"
+                            data-v-0a131de5=""
+                          ></path>
+                        </svg>
+                        <div class="moon-seas" data-v-0a131de5=""></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="nt-box-outer" data-v-0a131de5="">
+                    <div
+                      class="nt-box-inner dial-face"
+                      data-v-0a131de5=""
                     ></div>
                   </div>
-                  <div data-v-5c4b2893="">
-                    <div
-                      class="text-slate-400 clock-mustache-equinox nt-box-outer rotate-180"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        class="nt-box-inner nt-animate"
-                        style="transform: none"
-                        data-v-5c4b2893=""
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          xml:space="preserve"
-                          style="
-                            fill-rule: evenodd;
-                            clip-rule: evenodd;
-                            stroke-linejoin: round;
-                            stroke-miterlimit: 2;
-                          "
-                          viewBox="0 0 360 360"
-                          fill="currentColor"
-                          data-v-5c4b2893=""
-                        >
-                          <path
-                            d="M2906.04 3357.17h323v323h-323z"
-                            style="fill: none"
-                            transform="translate(-3238.922 -3741.74)scale(1.11455)"
-                          ></path>
-                          <path
-                            d="M236.5 181.497H123.49a1.502 1.502 0 0 1 0-3.001H236.5a1.502 1.502 0 0 1 0 3.001"
-                          ></path>
-                          <circle
-                            cx="3379"
-                            cy="194.114"
-                            r="5.269"
-                            transform="translate(-4082.215 -64.85)scale(1.26138)"
-                          ></circle>
-                        </svg>
-                      </div>
-                    </div>
-                    <!--[-->
-                    <div
-                      class="text-slate-400 clock-mustache-winter-sunrise nt-box-outer rotate-180"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        class="nt-box-inner nt-animate"
-                        style="transform: rotate(113.33305625deg)"
-                        data-v-5c4b2893=""
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          xml:space="preserve"
-                          style="
-                            fill-rule: evenodd;
-                            clip-rule: evenodd;
-                            stroke-linejoin: round;
-                            stroke-miterlimit: 2;
-                          "
-                          viewBox="0 0 360 360"
-                          fill="currentColor"
-                          data-v-5c4b2893=""
-                        >
-                          <path
-                            d="M2906.04 3357.17h323v323h-323z"
-                            style="fill: none"
-                            transform="translate(-3238.922 -3741.74)scale(1.11455)"
-                          ></path>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2243.172)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2252.534)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2261.907)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2271.28)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2280.654)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2290.016)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2299.39)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2308.763)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2318.136)"
-                          ></circle>
-                        </svg>
-                      </div>
-                    </div>
-                    <div
-                      class="text-slate-400 clock-mustache-summer-sunrise nt-box-outer rotate-180"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        class="nt-box-inner nt-animate"
-                        style="transform: rotate(66.66694375deg)"
-                        data-v-5c4b2893=""
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          xml:space="preserve"
-                          style="
-                            fill-rule: evenodd;
-                            clip-rule: evenodd;
-                            stroke-linejoin: round;
-                            stroke-miterlimit: 2;
-                          "
-                          viewBox="0 0 360 360"
-                          fill="currentColor"
-                          data-v-5c4b2893=""
-                        >
-                          <path
-                            d="M2906.04 3357.17h323v323h-323z"
-                            style="fill: none"
-                            transform="translate(-3238.922 -3741.74)scale(1.11455)"
-                          ></path>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2243.172)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2252.534)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2261.907)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2271.28)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2280.654)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2290.016)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2299.39)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2308.763)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2318.136)"
-                          ></circle>
-                        </svg>
-                      </div>
-                    </div>
-                    <div
-                      class="text-slate-400 clock-mustache-winter-sunset nt-box-outer rotate-180"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        class="nt-box-inner nt-animate"
-                        style="transform: rotate(246.66694375deg)"
-                        data-v-5c4b2893=""
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          xml:space="preserve"
-                          style="
-                            fill-rule: evenodd;
-                            clip-rule: evenodd;
-                            stroke-linejoin: round;
-                            stroke-miterlimit: 2;
-                          "
-                          viewBox="0 0 360 360"
-                          fill="currentColor"
-                          data-v-5c4b2893=""
-                        >
-                          <path
-                            d="M2906.04 3357.17h323v323h-323z"
-                            style="fill: none"
-                            transform="translate(-3238.922 -3741.74)scale(1.11455)"
-                          ></path>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2243.172)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2252.534)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2261.907)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2271.28)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2280.654)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2290.016)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2299.39)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2308.763)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2318.136)"
-                          ></circle>
-                        </svg>
-                      </div>
-                    </div>
-                    <div
-                      class="text-slate-400 clock-mustache-summer-sunset nt-box-outer rotate-180"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        class="nt-box-inner nt-animate"
-                        style="transform: rotate(293.33305625deg)"
-                        data-v-5c4b2893=""
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          xml:space="preserve"
-                          style="
-                            fill-rule: evenodd;
-                            clip-rule: evenodd;
-                            stroke-linejoin: round;
-                            stroke-miterlimit: 2;
-                          "
-                          viewBox="0 0 360 360"
-                          fill="currentColor"
-                          data-v-5c4b2893=""
-                        >
-                          <path
-                            d="M2906.04 3357.17h323v323h-323z"
-                            style="fill: none"
-                            transform="translate(-3238.922 -3741.74)scale(1.11455)"
-                          ></path>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2243.172)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2252.534)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2261.907)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2271.28)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2280.654)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2290.016)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2299.39)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2308.763)"
-                          ></circle>
-                          <circle
-                            cx="4184"
-                            cy="3524"
-                            r="3.615"
-                            transform="matrix(.6815 0 0 .6815 -2671.38 -2318.136)"
-                          ></circle>
-                        </svg>
-                      </div>
-                    </div>
-                    <!--]-->
-                  </div>
                   <div
-                    style="font-size: 16.65px"
-                    class="text-slate-400 clock-title nt-box-outer text-center font-bold"
-                    data-v-5c4b2893=""
+                    class="nt-box-outer pointer-events-none"
+                    data-v-0a131de5=""
                   >
-                    <div class="nt-box-inner" data-v-5c4b2893="">
-                      <h1 style="padding-top: 338.55px" data-v-5c4b2893="">
-                        Luonnollinen Aika
-                      </h1>
-                    </div>
+                    <svg
+                      class="w-full h-full overflow-visible"
+                      viewBox="-100 -100 200 200"
+                      data-v-0a131de5=""
+                    >
+                      <defs data-v-0a131de5="">
+                        <clipPath id="v-0-moustache" data-v-0a131de5="">
+                          <path
+                            d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                            data-v-0a131de5=""
+                          ></path>
+                        </clipPath>
+                        <clipPath id="v-0-equinox" data-v-0a131de5="">
+                          <path
+                            d="M-1 9V29A1 1 0 0 0 1 29V9A1 1 0 0 0-1 9ZM-1 -9V-29A1 1 0 0 1 1 -29V-9A1 1 0 0 1-1 -9Z"
+                            data-v-0a131de5=""
+                          ></path>
+                        </clipPath>
+                      </defs>
+                      <g data-v-0a131de5="">
+                        <!--[-->
+                        <g
+                          class="text-[color:var(--dial-engraved)]"
+                          style="--angle: 113.33101249999999"
+                          data-v-0a131de5=""
+                        >
+                          <g class="lip" data-v-0a131de5="">
+                            <path
+                              class="cut"
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              data-v-0a131de5=""
+                            ></path>
+                          </g>
+                          <g class="cut" data-v-0a131de5="">
+                            <path
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              fill="currentColor"
+                              data-v-0a131de5=""
+                            ></path>
+                            <path
+                              class="side"
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              data-v-0a131de5=""
+                            ></path>
+                            <g
+                              clip-path="url(#v-0-moustache)"
+                              data-v-0a131de5=""
+                            >
+                              <g class="uncut" data-v-0a131de5="">
+                                <g class="floor" data-v-0a131de5="">
+                                  <path
+                                    class="cut"
+                                    d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                                    fill="currentColor"
+                                    data-v-0a131de5=""
+                                  ></path>
+                                </g>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                        <g
+                          class="text-[color:var(--dial-engraved)]"
+                          style="--angle: 66.66898750000001"
+                          data-v-0a131de5=""
+                        >
+                          <g class="lip" data-v-0a131de5="">
+                            <path
+                              class="cut"
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              data-v-0a131de5=""
+                            ></path>
+                          </g>
+                          <g class="cut" data-v-0a131de5="">
+                            <path
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              fill="currentColor"
+                              data-v-0a131de5=""
+                            ></path>
+                            <path
+                              class="side"
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              data-v-0a131de5=""
+                            ></path>
+                            <g
+                              clip-path="url(#v-0-moustache)"
+                              data-v-0a131de5=""
+                            >
+                              <g class="uncut" data-v-0a131de5="">
+                                <g class="floor" data-v-0a131de5="">
+                                  <path
+                                    class="cut"
+                                    d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                                    fill="currentColor"
+                                    data-v-0a131de5=""
+                                  ></path>
+                                </g>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                        <g
+                          class="text-[color:var(--dial-engraved)]"
+                          style="--angle: 246.66898750000001"
+                          data-v-0a131de5=""
+                        >
+                          <g class="lip" data-v-0a131de5="">
+                            <path
+                              class="cut"
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              data-v-0a131de5=""
+                            ></path>
+                          </g>
+                          <g class="cut" data-v-0a131de5="">
+                            <path
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              fill="currentColor"
+                              data-v-0a131de5=""
+                            ></path>
+                            <path
+                              class="side"
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              data-v-0a131de5=""
+                            ></path>
+                            <g
+                              clip-path="url(#v-0-moustache)"
+                              data-v-0a131de5=""
+                            >
+                              <g class="uncut" data-v-0a131de5="">
+                                <g class="floor" data-v-0a131de5="">
+                                  <path
+                                    class="cut"
+                                    d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                                    fill="currentColor"
+                                    data-v-0a131de5=""
+                                  ></path>
+                                </g>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                        <g
+                          class="text-[color:var(--dial-engraved)]"
+                          style="--angle: 293.3310125"
+                          data-v-0a131de5=""
+                        >
+                          <g class="lip" data-v-0a131de5="">
+                            <path
+                              class="cut"
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              data-v-0a131de5=""
+                            ></path>
+                          </g>
+                          <g class="cut" data-v-0a131de5="">
+                            <path
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              fill="currentColor"
+                              data-v-0a131de5=""
+                            ></path>
+                            <path
+                              class="side"
+                              d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                              data-v-0a131de5=""
+                            ></path>
+                            <g
+                              clip-path="url(#v-0-moustache)"
+                              data-v-0a131de5=""
+                            >
+                              <g class="uncut" data-v-0a131de5="">
+                                <g class="floor" data-v-0a131de5="">
+                                  <path
+                                    class="cut"
+                                    d="M0 14.950000000000001a1.35 1.35 0 1 1 -.01 0ZM0 20.25a1.35 1.35 0 1 1 -.01 0ZM0 25.549999999999997a1.35 1.35 0 1 1 -.01 0ZM0 30.85a1.35 1.35 0 1 1 -.01 0ZM0 36.15a1.35 1.35 0 1 1 -.01 0ZM0 41.449999999999996a1.35 1.35 0 1 1 -.01 0ZM0 46.75a1.35 1.35 0 1 1 -.01 0Z"
+                                    fill="currentColor"
+                                    data-v-0a131de5=""
+                                  ></path>
+                                </g>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                        <!--]-->
+                      </g>
+                      <g
+                        class="text-[color:var(--dial-engraved)] font-bold"
+                        font-size="4.833333333333333"
+                        data-v-0a131de5=""
+                      >
+                        <!--[-->
+                        <g class="lip" data-v-0a131de5="">
+                          <text
+                            x="-9.5"
+                            dy="1.2808333333333333"
+                            text-anchor="end"
+                            data-v-0a131de5=""
+                          >
+                            – Luonnollinen
+                          </text>
+                          <text
+                            x="9.5"
+                            dy="1.2808333333333333"
+                            data-v-0a131de5=""
+                          >
+                            Aika –
+                          </text>
+                        </g>
+                        <g class="ink" data-v-0a131de5="">
+                          <text
+                            x="-9.5"
+                            dy="1.2808333333333333"
+                            text-anchor="end"
+                            data-v-0a131de5=""
+                          >
+                            – Luonnollinen
+                          </text>
+                          <text
+                            x="9.5"
+                            dy="1.2808333333333333"
+                            data-v-0a131de5=""
+                          >
+                            Aika –
+                          </text>
+                        </g>
+                        <!--]-->
+                      </g>
+                      <!---->
+                      <g
+                        class="clock-numbers"
+                        text-anchor="middle"
+                        data-v-0a131de5=""
+                      >
+                        <!--[-->
+                        <g class="lip" data-v-0a131de5="">
+                          <!--[-->
+                          <text
+                            data-time="0"
+                            font-size="8"
+                            x="0"
+                            y="79.5"
+                            dy="2.824"
+                            class="text-[color:var(--dial-number)] font-bold"
+                            data-v-0a131de5=""
+                          >
+                            0
+                          </text>
+                          <text
+                            data-time="30"
+                            font-size="5.6"
+                            x="-39.74999999999999"
+                            y="68.84901960086287"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            30
+                          </text>
+                          <text
+                            data-time="60"
+                            font-size="5.6"
+                            x="-68.84901960086287"
+                            y="39.75000000000001"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            60
+                          </text>
+                          <text
+                            data-time="90"
+                            font-size="8"
+                            x="-79.5"
+                            y="4.867971026610729e-15"
+                            dy="2.824"
+                            class="text-[color:var(--dial-number)] font-bold"
+                            data-v-0a131de5=""
+                          >
+                            90
+                          </text>
+                          <text
+                            data-time="120"
+                            font-size="5.6"
+                            x="-68.84901960086287"
+                            y="-39.749999999999986"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            120
+                          </text>
+                          <text
+                            data-time="150"
+                            font-size="5.6"
+                            x="-39.74999999999999"
+                            y="-68.84901960086287"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            150
+                          </text>
+                          <text
+                            data-time="180"
+                            font-size="8"
+                            x="-9.735942053221458e-15"
+                            y="-79.5"
+                            dy="2.824"
+                            class="text-[color:var(--dial-number)] font-bold"
+                            data-v-0a131de5=""
+                          >
+                            180
+                          </text>
+                          <text
+                            data-time="210"
+                            font-size="5.6"
+                            x="39.75000000000001"
+                            y="-68.84901960086287"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            210
+                          </text>
+                          <text
+                            data-time="240"
+                            font-size="5.6"
+                            x="68.84901960086286"
+                            y="-39.750000000000036"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            240
+                          </text>
+                          <text
+                            data-time="270"
+                            font-size="8"
+                            x="79.5"
+                            y="-1.4603913079832185e-14"
+                            dy="2.824"
+                            class="text-[color:var(--dial-number)] font-bold"
+                            data-v-0a131de5=""
+                          >
+                            270
+                          </text>
+                          <text
+                            data-time="300"
+                            font-size="5.6"
+                            x="68.84901960086287"
+                            y="39.75000000000001"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            300
+                          </text>
+                          <text
+                            data-time="330"
+                            font-size="5.6"
+                            x="39.750000000000036"
+                            y="68.84901960086285"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            330
+                          </text>
+                          <!--]-->
+                        </g>
+                        <g class="ink" data-v-0a131de5="">
+                          <!--[-->
+                          <text
+                            data-time="0"
+                            font-size="8"
+                            x="0"
+                            y="79.5"
+                            dy="2.824"
+                            class="text-[color:var(--dial-number)] font-bold"
+                            data-v-0a131de5=""
+                          >
+                            0
+                          </text>
+                          <text
+                            data-time="30"
+                            font-size="5.6"
+                            x="-39.74999999999999"
+                            y="68.84901960086287"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            30
+                          </text>
+                          <text
+                            data-time="60"
+                            font-size="5.6"
+                            x="-68.84901960086287"
+                            y="39.75000000000001"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            60
+                          </text>
+                          <text
+                            data-time="90"
+                            font-size="8"
+                            x="-79.5"
+                            y="4.867971026610729e-15"
+                            dy="2.824"
+                            class="text-[color:var(--dial-number)] font-bold"
+                            data-v-0a131de5=""
+                          >
+                            90
+                          </text>
+                          <text
+                            data-time="120"
+                            font-size="5.6"
+                            x="-68.84901960086287"
+                            y="-39.749999999999986"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            120
+                          </text>
+                          <text
+                            data-time="150"
+                            font-size="5.6"
+                            x="-39.74999999999999"
+                            y="-68.84901960086287"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            150
+                          </text>
+                          <text
+                            data-time="180"
+                            font-size="8"
+                            x="-9.735942053221458e-15"
+                            y="-79.5"
+                            dy="2.824"
+                            class="text-[color:var(--dial-number)] font-bold"
+                            data-v-0a131de5=""
+                          >
+                            180
+                          </text>
+                          <text
+                            data-time="210"
+                            font-size="5.6"
+                            x="39.75000000000001"
+                            y="-68.84901960086287"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            210
+                          </text>
+                          <text
+                            data-time="240"
+                            font-size="5.6"
+                            x="68.84901960086286"
+                            y="-39.750000000000036"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            240
+                          </text>
+                          <text
+                            data-time="270"
+                            font-size="8"
+                            x="79.5"
+                            y="-1.4603913079832185e-14"
+                            dy="2.824"
+                            class="text-[color:var(--dial-number)] font-bold"
+                            data-v-0a131de5=""
+                          >
+                            270
+                          </text>
+                          <text
+                            data-time="300"
+                            font-size="5.6"
+                            x="68.84901960086287"
+                            y="39.75000000000001"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            300
+                          </text>
+                          <text
+                            data-time="330"
+                            font-size="5.6"
+                            x="39.750000000000036"
+                            y="68.84901960086285"
+                            dy="1.9767999999999997"
+                            class="text-[color:var(--dial-faint)] font-semibold"
+                            data-v-0a131de5=""
+                          >
+                            330
+                          </text>
+                          <!--]-->
+                        </g>
+                        <!--]-->
+                      </g>
+                      <g class="clock-dots" data-v-0a131de5="">
+                        <!--[-->
+                        <g class="lip" data-v-0a131de5="">
+                          <!--[-->
+                          <circle
+                            cx="-13.805030124520961"
+                            cy="78.29221636447053"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-27.19060139439066"
+                            cy="74.70556335247971"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-51.10161497007987"
+                            cy="60.90053322795875"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-60.90053322795875"
+                            cy="51.10161497007988"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-74.70556335247971"
+                            cy="27.190601394390672"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-78.29221636447053"
+                            cy="13.805030124520968"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-78.29221636447053"
+                            cy="-13.80503012452096"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-74.70556335247971"
+                            cy="-27.19060139439066"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-60.90053322795875"
+                            cy="-51.10161497007988"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-51.101614970079886"
+                            cy="-60.900533227958746"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-27.190601394390676"
+                            cy="-74.70556335247971"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-13.805030124520957"
+                            cy="-78.29221636447053"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="13.805030124520972"
+                            cy="-78.29221636447053"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="27.190601394390658"
+                            cy="-74.70556335247971"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="51.10161497007987"
+                            cy="-60.90053322795876"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="60.900533227958746"
+                            cy="-51.101614970079886"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="74.7055633524797"
+                            cy="-27.190601394390715"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="78.29221636447053"
+                            cy="-13.805030124520961"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="78.29221636447055"
+                            cy="13.805030124520933"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="74.70556335247973"
+                            cy="27.19060139439062"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="60.90053322795876"
+                            cy="51.10161497007987"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="51.1016149700799"
+                            cy="60.90053322795873"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="27.190601394390654"
+                            cy="74.70556335247971"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="13.805030124521036"
+                            cy="78.29221636447053"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <!--]-->
+                        </g>
+                        <g class="ink" data-v-0a131de5="">
+                          <!--[-->
+                          <circle
+                            cx="-13.805030124520961"
+                            cy="78.29221636447053"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-27.19060139439066"
+                            cy="74.70556335247971"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-51.10161497007987"
+                            cy="60.90053322795875"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-60.90053322795875"
+                            cy="51.10161497007988"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-74.70556335247971"
+                            cy="27.190601394390672"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-78.29221636447053"
+                            cy="13.805030124520968"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-78.29221636447053"
+                            cy="-13.80503012452096"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-74.70556335247971"
+                            cy="-27.19060139439066"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-60.90053322795875"
+                            cy="-51.10161497007988"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-51.101614970079886"
+                            cy="-60.900533227958746"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-27.190601394390676"
+                            cy="-74.70556335247971"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="-13.805030124520957"
+                            cy="-78.29221636447053"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="13.805030124520972"
+                            cy="-78.29221636447053"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="27.190601394390658"
+                            cy="-74.70556335247971"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="51.10161497007987"
+                            cy="-60.90053322795876"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="60.900533227958746"
+                            cy="-51.101614970079886"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="74.7055633524797"
+                            cy="-27.190601394390715"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="78.29221636447053"
+                            cy="-13.805030124520961"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="78.29221636447055"
+                            cy="13.805030124520933"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="74.70556335247973"
+                            cy="27.19060139439062"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="60.90053322795876"
+                            cy="51.10161497007987"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="51.1016149700799"
+                            cy="60.90053322795873"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="27.190601394390654"
+                            cy="74.70556335247971"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <circle
+                            cx="13.805030124521036"
+                            cy="78.29221636447053"
+                            r="0.95"
+                            class="text-[color:var(--dial-soft)]"
+                            data-v-0a131de5=""
+                          ></circle>
+                          <!--]-->
+                        </g>
+                        <!--]-->
+                      </g>
+                      <circle
+                        r="4.6"
+                        fill="var(--dial-ink)"
+                        data-v-0a131de5=""
+                      ></circle>
+                    </svg>
                   </div>
-                  <div class="clock-numbers nt-box-outer" data-v-5c4b2893="">
-                    <div class="nt-box-outer rotate-180" data-v-5c4b2893="">
-                      <!--[-->
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="0"
-                        style="
-                          transform: rotate(0deg);
-                          padding: 16.65px;
-                          font-size: 22.2px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-800 font-black nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >0</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="10"
-                        style="
-                          transform: rotate(10deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >10</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="20"
-                        style="
-                          transform: rotate(20deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >20</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="30"
-                        style="
-                          transform: rotate(30deg);
-                          padding: 16.65px;
-                          font-size: 13.875px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-200 font-extrabold nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >30</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="40"
-                        style="
-                          transform: rotate(40deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >40</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="50"
-                        style="
-                          transform: rotate(50deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >50</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="60"
-                        style="
-                          transform: rotate(60deg);
-                          padding: 16.65px;
-                          font-size: 13.875px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-200 font-extrabold nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >60</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="70"
-                        style="
-                          transform: rotate(70deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >70</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="80"
-                        style="
-                          transform: rotate(80deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >80</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="90"
-                        style="
-                          transform: rotate(90deg);
-                          padding: 16.65px;
-                          font-size: 22.2px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-800 font-black nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >90</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="100"
-                        style="
-                          transform: rotate(100deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >100</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="110"
-                        style="
-                          transform: rotate(110deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >110</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="120"
-                        style="
-                          transform: rotate(120deg);
-                          padding: 16.65px;
-                          font-size: 13.875px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-200 font-extrabold nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >120</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="130"
-                        style="
-                          transform: rotate(130deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >130</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="140"
-                        style="
-                          transform: rotate(140deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >140</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="150"
-                        style="
-                          transform: rotate(150deg);
-                          padding: 16.65px;
-                          font-size: 13.875px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-200 font-extrabold nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >150</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="160"
-                        style="
-                          transform: rotate(160deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >160</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="170"
-                        style="
-                          transform: rotate(170deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >170</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="180"
-                        style="
-                          transform: rotate(180deg);
-                          padding: 16.65px;
-                          font-size: 22.2px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-800 font-black nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >180</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="190"
-                        style="
-                          transform: rotate(190deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >190</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="200"
-                        style="
-                          transform: rotate(200deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >200</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="210"
-                        style="
-                          transform: rotate(210deg);
-                          padding: 16.65px;
-                          font-size: 13.875px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-200 font-extrabold nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >210</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="220"
-                        style="
-                          transform: rotate(220deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >220</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="230"
-                        style="
-                          transform: rotate(230deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >230</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="240"
-                        style="
-                          transform: rotate(240deg);
-                          padding: 16.65px;
-                          font-size: 13.875px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-200 font-extrabold nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >240</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="250"
-                        style="
-                          transform: rotate(250deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >250</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="260"
-                        style="
-                          transform: rotate(260deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >260</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="270"
-                        style="
-                          transform: rotate(270deg);
-                          padding: 16.65px;
-                          font-size: 22.2px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-800 font-black nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >270</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="280"
-                        style="
-                          transform: rotate(280deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >280</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="290"
-                        style="
-                          transform: rotate(290deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >290</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="300"
-                        style="
-                          transform: rotate(300deg);
-                          padding: 16.65px;
-                          font-size: 13.875px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-200 font-extrabold nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >300</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="310"
-                        style="
-                          transform: rotate(310deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >310</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="320"
-                        style="
-                          transform: rotate(320deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >320</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="330"
-                        style="
-                          transform: rotate(330deg);
-                          padding: 16.65px;
-                          font-size: 13.875px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-slate-200 font-extrabold nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >330</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="340"
-                        style="
-                          transform: rotate(340deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >340</span
-                        >
-                      </div>
-                      <div
-                        class="nt-box-inner absolute text-center"
-                        data-time="350"
-                        style="
-                          transform: rotate(350deg);
-                          padding: 16.65px;
-                          font-size: 11.1px;
-                          line-height: 0;
-                        "
-                        data-v-5c4b2893=""
-                      >
-                        <span
-                          class="text-white font-thin nt-animate inline-block align-baseline"
-                          data-v-5c4b2893=""
-                          >350</span
-                        >
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
+                  <!---->
                   <div
-                    class="clock-dots nt-box-outer rotate-180"
-                    data-v-5c4b2893=""
+                    class="clock-hand"
+                    style="--angle: var(--time)"
+                    data-v-0a131de5=""
                   >
-                    <!--[-->
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(0deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 11.1px;
-                          height: 11.1px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-800 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
+                    <div class="hand-shadow nt-box-outer" data-v-0a131de5="">
+                      <div class="turn nt-box-inner" data-v-0a131de5="">
+                        <i class="rod" data-v-0a131de5=""></i
+                        ><i class="hub" data-v-0a131de5=""></i>
+                      </div>
                     </div>
                     <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(10deg); padding: 27.75px"
-                      data-v-5c4b2893=""
+                      class="text-[color:var(--dial-ink)] nt-box-outer"
+                      data-v-0a131de5=""
                     >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
+                      <div class="turn nt-box-inner" data-v-0a131de5="">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          xml:space="preserve"
+                          style="
+                            fill-rule: evenodd;
+                            clip-rule: evenodd;
+                            stroke-linejoin: round;
+                            stroke-miterlimit: 2;
+                          "
+                          viewBox="0 0 360 360"
+                          fill="currentColor"
+                          data-v-0a131de5=""
+                        >
+                          <path
+                            d="M184.756 169.235c4.47 1.866 7.61 6.274 7.61 11.408 0 6.819-5.537 12.366-12.366 12.366-6.82 0-12.366-5.547-12.366-12.366 0-5.134 3.139-9.542 7.61-11.408V41.763a4.757 4.757 0 0 1 9.512 0z"
+                          ></path>
+                        </svg>
+                      </div>
                     </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(20deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(30deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 8.325px;
-                          height: 8.325px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(40deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(50deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(60deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 8.325px;
-                          height: 8.325px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(70deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(80deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(90deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 11.1px;
-                          height: 11.1px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-800 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(100deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(110deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(120deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 8.325px;
-                          height: 8.325px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(130deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(140deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(150deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 8.325px;
-                          height: 8.325px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(160deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(170deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(180deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 11.1px;
-                          height: 11.1px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-800 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(190deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(200deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(210deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 8.325px;
-                          height: 8.325px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(220deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(230deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(240deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 8.325px;
-                          height: 8.325px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(250deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(260deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(270deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 11.1px;
-                          height: 11.1px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-800 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(280deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(290deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(300deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 8.325px;
-                          height: 8.325px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(310deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(320deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(330deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 8.325px;
-                          height: 8.325px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(340deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <div
-                      class="nt-box-inner absolute flex justify-center"
-                      style="transform: rotate(350deg); padding: 27.75px"
-                      data-v-5c4b2893=""
-                    >
-                      <div
-                        style="
-                          width: 2.775px;
-                          height: 2.775px;
-                          margin-top: 2.775px;
-                        "
-                        class="bg-slate-300 rounded-full"
-                        data-v-5c4b2893=""
-                      ></div>
-                    </div>
-                    <!--]-->
                   </div>
-                  <!----><!---->
+                  <!---->
                 </div>
               </div>
-              <footer
-                class="z-20 text-center flex flex-col items-center p-6 pb-6 md:pb-10 w-full max-w-screen-sm"
-              >
-                <div>
-                  <h1
-                    class="flex justify-center items-center font-extrabold text-base md:text-xl mt-1 mb-2 text-black"
+              <!---->
+              <footer class="words z-20" data-v-827b567b="" data-v-471a66ad="">
+                <button type="button" class="skip" data-v-471a66ad="">
+                  <span data-v-471a66ad="">Ohita opastus</span
+                  ><svg
+                    viewBox="0 0 12 12"
+                    aria-hidden="true"
+                    data-v-471a66ad=""
                   >
-                    <!---->
-                    <div class="bg-nt-yellow-light px-3 py-1">
-                      <span>Luonnollinen Aika</span
-                      ><!---->
-                    </div>
-                    <!---->
-                  </h1>
-                  <div>
-                    <h2 class="text-slate-500 text-md md:text-xl">
-                      Tutustu yksinkertaisempaan, intuitiivisempaan tapaan
-                      seurata ajan kulkua päivän aikana
-                    </h2>
-                  </div>
+                    <path d="M2 2l8 8M10 2l-8 8" data-v-471a66ad=""></path>
+                  </svg>
+                </button>
+                <div aria-live="polite" data-v-471a66ad="">
+                  <h1 data-v-471a66ad="">Miten luonnollinen kello toimii?</h1>
+                  <p data-v-471a66ad="">
+                    Tutustu yksinkertaisempaan, intuitiivisempaan tapaan seurata
+                    ajan kulkua päivän aikana
+                  </p>
                 </div>
-                <!----><!---->
-                <div
-                  class="flex flex-row items-center justify-center text-sm space-x-4 mt-3 mb-1"
-                >
+                <div class="steps" data-v-471a66ad="">
                   <button
-                    class="flex item-center justify-center text-black bg-nt-yellow-light hover:bg-nt-yellow-lighter font-bold py-2 px-4 transition duration-300 ease-in-out transform rounded-lg"
+                    type="button"
+                    disabled=""
+                    aria-label="−1"
+                    data-v-471a66ad=""
                   >
-                    Aloita opastus</button
-                  ><button
-                    class="bg-slate-200 flex items-center text-black hover:bg-slate-300 font-bold py-2 px-4 transition duration-300 ease-in-out transform rounded-lg"
-                  >
-                    Ohita
+                    <svg
+                      viewBox="0 0 10 16"
+                      aria-hidden="true"
+                      data-v-471a66ad=""
+                    >
+                      <path d="M8 2 2 8l6 6" data-v-471a66ad=""></path>
+                    </svg></button
+                  ><span data-v-471a66ad="">Opastus 1/16</span
+                  ><button type="button" aria-label="+1" data-v-471a66ad="">
+                    <svg
+                      viewBox="0 0 10 16"
+                      aria-hidden="true"
+                      data-v-471a66ad=""
+                    >
+                      <path d="M2 2l6 6-6 6" data-v-471a66ad=""></path>
+                    </svg>
                   </button>
                 </div>
               </footer>
             </div>
           </div>
-          <!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><style>
-            :root {
-              --hemisphere: 1;
-              --day-progression: 1;
-              --abs-day-progression: 1; /* close to sunrise and sunset */
-            }
-          </style>
+          <!----><!---->
         </div>
-        <div class="language-switcher" data-v-52874321="">
-          <div class="relative" data-v-52874321=""><!----><!----></div>
-        </div>
-        <div id="notification-container"></div>
+        <!--[--><i class="top edge" aria-hidden="true"></i
+        ><i class="low edge" aria-hidden="true"></i
+        ><!--]--><!--[--><!---->
+        <nav class="bar" aria-label="Päävalikko" data-v-b9f16dec="">
+          <div class="tabs" data-v-b9f16dec="">
+            <!--[--><a href="/fi/" class="tab" data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <path
+                  d="M3.6 11.2 12 4l8.4 7.2M5.8 9.6V20h12.4V9.6"
+                ></path></svg
+              ><span data-v-b9f16dec="">Etusivu</span></a
+            ><a
+              aria-current="page"
+              href="/fi/luonnollinen-aika-kello"
+              class="router-link-active router-link-exact-active tab"
+              data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <circle cx="12" cy="12" r="9.4" stroke-width="1.3"></circle>
+                <path d="M12 12 7.4 6.5" stroke-width="1.9"></path>
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="1.5"
+                  fill="currentColor"
+                  stroke="none"
+                ></circle></svg
+              ><span data-v-b9f16dec="">Kello</span></a
+            ><a href="/fi/13-kuun-spiraali" class="tab" data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <g fill="currentColor" stroke="none">
+                  <rect x="0.8" y="3.1" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect x="6.8" y="3.1" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect
+                    x="12.8"
+                    y="3.1"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="3.1"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="7.9"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="12.7"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="12.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="6.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="0.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="0.8"
+                    y="12.7"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect x="0.8" y="7.9" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect x="6.8" y="7.9" width="4.4" height="3.4" rx=".9"></rect>
+                </g>
+                <circle
+                  cx="15"
+                  cy="9.6"
+                  r="1.4"
+                  stroke-width="1.1"
+                ></circle></svg
+              ><span data-v-b9f16dec="">13 kuuta</span></a
+            ><!--]-->
+          </div>
+          <div class="apart" data-v-b9f16dec="">
+            <!--[--><button
+              type="button"
+              class="gear"
+              aria-expanded="false"
+              aria-label="Miten se toimii?"
+              title="Miten se toimii?"
+              data-v-b9f16dec=""
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <circle cx="12" cy="12" r="8.8"></circle>
+                <path
+                  d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.25c-.8.4-1.2.9-1.2 1.75M12 16.5v.01"
+                ></path>
+              </svg></button
+            ><button
+              type="button"
+              class="gear"
+              aria-expanded="false"
+              aria-label="Avaa asetukset"
+              title="Avaa asetukset"
+              data-v-b9f16dec=""
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <path d="M4 7.5h7M17 7.5h3M4 16.5h3M13 16.5h7"></path>
+                <circle cx="14" cy="7.5" r="2.6"></circle>
+                <circle cx="10" cy="16.5" r="2.6"></circle>
+              </svg></button
+            ><!--]--><!---->
+          </div>
+        </nav>
+        <!--]-->
+        <div data-v-965c68aa=""><!----><!----></div>
+        <!---->
       </div>
     </div>
     <script>
       window.__INITIAL_STATE__ =
-        '{"pinia":{"context":{"storedLatitude":null,"storedLongitude":null,"storedLocation":"","routeLatitude":null,"routeLongitude":null,"routeLocation":"","tempLatitude":null,"tempLongitude":null,"tempLocation":"","geolocationLatitude":null,"geolocationLongitude":null,"currentTime":1789640784140,"enableGeolocation":false,"geolocationStatus":null,"geolocationNotificationDismissedAt":null,"newPlaceName":null},"appConfig":{"clockWelcomeMode":true,"clockTutorialMode":false,"clockTimeTravelMode":false,"clockDiyMode":false,"clockTutorialCurrentStep":0,"clockActivePanel":null,"clockSimplifiedMode":false,"spiralWelcomeMode":true,"spiralTutorialMode":false,"spiralTimeTravelMode":false,"spiralTutorialCurrentStep":0,"spiralActivePanel":null,"spiralShowTitle":true,"spiralVerticalMode":false,"hemisphereNotificationDismissed":false,"hemisphereNotificationDismissedAt":null}}}'
+        '{"pinia":{"context":{"storedLatitude":null,"storedLongitude":null,"storedLocation":"","storedSun":null,"routeLatitude":null,"routeLongitude":null,"routeLocation":"","tempLatitude":null,"tempLongitude":null,"tempLocation":"","geolocationLatitude":null,"geolocationLongitude":null,"currentTime":1798409919175,"enableGeolocation":false,"geolocationStatus":null,"geolocationNotificationDismissedAt":null,"newPlaceName":null},"appConfig":{"clockWelcomeMode":true,"clockTutorialMode":true,"clockTimeTravelMode":false,"clockDiyMode":false,"clockTutorialCurrentStep":0,"clockActivePanel":null,"spiralWelcomeMode":true,"spiralTutorialMode":false,"spiralTimeTravelMode":false,"spiralTutorialCurrentStep":0,"spiralActivePanel":null,"hemisphereNotificationDismissed":false}}}'
     </script>
   </body>
 </html>

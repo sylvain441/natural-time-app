@@ -36,22 +36,85 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
 
+    <meta name="theme-color" content="#EFE9DD" />
+
     <title>
       13 Manen Spiraal - Natuurlijke Tijd - Een natuurlijk alternatief voor de
       Gregoriaanse kalender
     </title>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/assets/playfair-display-latin-700-normal-CuDiGg7c.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/assets/poppins-latin-500-normal-C8OXljZJ.woff2"
+    />
 
-    <link rel="icon" href="/favicon.png" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <!-- Drawn by scripts/icons.mjs -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Until the app is awake, what the page made in advance cannot know: which page is asked for, who comes back, whether it is night. App.vue shows them -->
+    <script>
+      {
+        const page = document.documentElement.classList,
+          kept = (name) => JSON.parse(localStorage.getItem(name)) || {}
+        const [first, second] = location.pathname.split("/").filter(Boolean),
+          isMoons = /13/.test(second)
+        page.add("waking")
+        page.toggle("on-moons", isMoons)
+        try {
+          // The root of the site is written in English: who reads another language goes to its page at once, by the links there are for search engines. matomo.js counts where they came from
+          const own =
+            !first &&
+            [
+              localStorage.getItem("user-language"),
+              navigator.language.split("-")[0],
+            ]
+              .map(
+                (code) =>
+                  code && document.querySelector(`link[hreflang="${code}"]`),
+              )
+              .find(Boolean)
+          if (own && own.hreflang !== "en") {
+            page.add("is-foreign")
+            sessionStorage.setItem("came-from", document.referrer)
+            location.replace(
+              new URL(own.href).pathname + location.search + location.hash,
+            )
+          }
+          const place = kept("contextStore"),
+            isBack =
+              (second || (first === "startpwa" && place.storedLatitude)) &&
+              kept("appConfig")[
+                isMoons ? "spiralWelcomeMode" : "clockWelcomeMode"
+              ] === false
+          const degree =
+              (Date.now() / 24e4 + (place.storedLongitude || 0)) % 360,
+            [sunrise, sunset] = place.storedSun || [0, 360] // 1° is 240 000 ms. The sun is that of the last visit (contextStore.js)
+          page.toggle("is-back", Boolean(isBack))
+          page.toggle(
+            "is-dark",
+            Boolean(isBack) && (degree < sunrise || degree > sunset),
+          )
+        } catch {}
+      }
+    </script>
     <!--app-head-->
     <script
       type="module"
       async=""
       crossorigin=""
-      src="/assets/app-K_ONssbI.js"
+      src="/assets/app-DTTyIZh_.js"
     ></script>
-    <link rel="stylesheet" crossorigin="" href="/assets/app-CZkV-nBi.css" />
+    <link rel="stylesheet" crossorigin="" href="/assets/app--b_GzaCz.css" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta
       name="description"
@@ -66,3176 +129,305 @@
       content="Ontdek de elegante 13 manen spiraal van 28 dagen die onze kunstmatige 12-maanden kalender vervangt"
     />
     <meta
-      property="og:image"
-      content="https://naturaltime.app/natural-time-social-en.jpg"
-    />
-    <meta
       property="og:url"
       content="https://naturaltime.app/nl/13-manen-spiraal/"
     />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://naturaltime.app/social/13moons-nl.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="13 Manen Spiraal - Natuurlijke Tijd - Een natuurlijk alternatief voor de Gregoriaanse kalender"
+    />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
 
   <body>
     <div id="app" data-server-rendered="true">
-      <div class="z-10 h-min-screen relative">
+      <div class="z-10 h-min-screen relative has-bar">
         <div
           id="moons-view"
-          class="relative flex flex-row bg-slate-200 bg-[url(@/assets/debut-light.png)] min-h-dvh overflow-hidden relative"
+          class="fixed inset-0 flex flex-row overflow-hidden touch-none"
         >
           <div
-            class="relative z-10 transition-all duration-300 ease-in-out w-full h-dvh"
+            class="w-full relative h-[calc(100%-var(--bar,0px))]"
+            style="
+              --way-ink: #14262e;
+              --way-fill: #14262e;
+              --way-tone: #a9dde8;
+              --way-beside: calc(
+                var(--bar-left, 0px) +
+                  (100% - var(--bar-left, 0px) - var(--bar-right, 0px)) * 0.52
+              );
+              --ink-top: #14262e;
+              --ink-bottom: #14262e;
+            "
           >
-            <!--[--><button
-              style=""
-              type="button"
-              class="burger"
-              aria-expanded="false"
-              aria-haspopup="dialog"
-              aria-controls="main-navigation-overlay"
-              aria-label="Menu openen"
-              data-v-7de4075d=""
-            >
-              <span aria-hidden="true" data-v-7de4075d=""></span
-              ><span aria-hidden="true" data-v-7de4075d=""></span
-              ><span aria-hidden="true" data-v-7de4075d=""></span></button
-            ><!--teleport start--><!--teleport end--><!--]-->
             <div
-              class="h-full px-3 pt-12 pb-48 md:px-[14%] md:pt-10 z-10 w-full transition-all duration-300 ease-in-out"
+              class="hour-wall moons"
+              style="--sun-x: 0.7071; --sun-y: -0.7071"
+              aria-hidden="true"
+              data-v-2b5f7a2b=""
             >
+              <div class="blue" data-v-2b5f7a2b=""></div>
+              <div class="night" style="opacity: 0" data-v-2b5f7a2b=""></div>
+              <div class="dusk" style="opacity: 1" data-v-2b5f7a2b=""></div>
+              <div class="low" style="opacity: 1" data-v-2b5f7a2b=""></div>
+              <div class="day" style="opacity: 1" data-v-2b5f7a2b=""></div>
               <div
-                class="w-full flex items-center justify-center relative drop-shadow-2xl h-full"
-              >
-                <!---->
-                <div
-                  id="year"
-                  class="w-full h-fit flex flex-wrap items-center justify-center gap-0 mx-auto"
-                  style="max-width: 1335.33px"
-                >
-                  <div
-                    id="display"
-                    class="relative"
-                    style="
-                      width: 333px;
-                      margin: 0 166.5px;
-                      --718c2f83: 66.60000000000001px;
-                      --8e6cf026: 26.64px;
-                      --8b1f6dea: 56.61000000000001px;
-                      --8ea54e2a: 19.98px;
-                    "
-                    data-v-399a9b2b=""
-                  >
-                    <div
-                      class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
-                      data-v-399a9b2b=""
-                    >
-                      <div
-                        class="flex items-center font-extrabold display-container"
-                        data-v-399a9b2b=""
-                      >
-                        <div
-                          class="text-center"
-                          style="color: var(--color-dark-1); opacity: 0.95"
-                          data-v-399a9b2b=""
-                        >
-                          <div class="digit" data-v-399a9b2b="">xxx</div>
-                          <div class="label uppercase" data-v-399a9b2b="">
-                            Jaar
-                          </div>
-                        </div>
-                        <div
-                          class="mx-3 separator font-normal"
-                          style="color: var(--color-dark-1); opacity: 0.95"
-                          data-v-399a9b2b=""
-                        >
-                          )
-                        </div>
-                        <div
-                          class="text-center"
-                          style="color: var(--color-dark-1); opacity: 0.95"
-                          data-v-399a9b2b=""
-                        >
-                          <div class="digit" data-v-399a9b2b="">xx</div>
-                          <div class="label uppercase" data-v-399a9b2b="">
-                            Maan
-                          </div>
-                        </div>
-                        <div
-                          class="mx-3 separator font-normal"
-                          style="color: var(--color-dark-1); opacity: 0.95"
-                          data-v-399a9b2b=""
-                        >
-                          )
-                        </div>
-                        <div
-                          class="text-center"
-                          style="color: var(--color-dark-1); opacity: 0.95"
-                          data-v-399a9b2b=""
-                        >
-                          <div class="digit" data-v-399a9b2b="">xx</div>
-                          <div class="label uppercase" data-v-399a9b2b="">
-                            Dag
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!--[-->
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #1"
-                    id="moon-1"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #2"
-                    id="moon-2"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #3"
-                    id="moon-3"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #4"
-                    id="moon-4"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #5"
-                    id="moon-5"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #6"
-                    id="moon-6"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #7"
-                    id="moon-7"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #8"
-                    id="moon-8"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #9"
-                    id="moon-9"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #10"
-                    id="moon-10"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #11"
-                    id="moon-11"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #12"
-                    id="moon-12"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 past-moon isRainbowDay"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Maan #13"
-                    id="moon-13"
-                  >
-                    <div
-                      class="moon-top absolute"
-                      style="
-                        top: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-bottom absolute"
-                      style="
-                        bottom: 0;
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        height: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-left absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        left: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-right absolute"
-                      style="
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                        right: 0;
-                        width: 11.655000000000001px;
-                      "
-                    ></div>
-                    <div
-                      class="moon-center absolute flex flex-wrap"
-                      style="
-                        left: 11.655000000000001px;
-                        right: 11.655000000000001px;
-                        top: 11.655000000000001px;
-                        bottom: 11.655000000000001px;
-                      "
-                    >
-                      <!--[-->
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <div
-                        class="isPast isRainbowDay day-of-moon w-1/7 h-1/4 aspect-square flex items-center justify-center rounded-full border-white border-4"
-                        title=""
-                      >
-                        <!---->
-                      </div>
-                      <!--]-->
-                    </div>
-                  </div>
-                  <div
-                    class="moon-component relative opacity-100 isRainbowDay current-moon"
-                    style="
-                      width: 333px;
-                      height: 200.2757142857143px;
-                      --border-width: 2.664px;
-                      --font-size: 22.311px;
-                      --base-size: 333px;
-                    "
-                    title="Regenboogdag"
-                    id="moon-14"
-                  >
-                    <!----><!----><!----><!---->
-                    <div
-                      class="moon-rainbow-day flex justify-center items-center h-full"
-                    >
-                      <div
-                        class="container flex items-center justify-center space-x-4"
-                      >
-                        <div class="spinner cursor-pointer"></div>
-                        <!---->
-                      </div>
-                    </div>
-                  </div>
-                  <!--]-->
-                </div>
-              </div>
-              <footer
-                class="z-20 fixed bottom-0 left-0 text-center flex flex-col items-center p-6 pb-6 md:pb-10 w-full"
-              >
-                <div>
-                  <h1
-                    class="flex justify-center items-center font-extrabold text-base md:text-xl mt-1 mb-2 text-black"
-                  >
-                    <!----><span class="px-3 py-1 bg-nt-cyan-lighter"
-                      >13 Manen Spiraal</span
-                    ><!---->
-                  </h1>
-                  <div>
-                    <h2 class="text-slate-500 text-md md:text-xl">
-                      Ontdek de 13 Manen Spiraal, een universele kalender
-                      volledig gebaseerd op natuurlijke cycli
-                    </h2>
-                  </div>
-                </div>
-                <!----><!---->
-                <div
-                  class="flex flex-row items-center justify-center text-sm space-x-4 mt-3 mb-1"
-                >
-                  <button
-                    class="flex item-center justify-center text-black bg-nt-cyan-light hover:bg-nt-cyan-lighter font-bold py-2 px-4 transition duration-300 ease-in-out transform rounded-lg"
-                  >
-                    Start tutorial</button
-                  ><button
-                    class="bg-slate-200 flex items-center text-black hover:bg-slate-300 font-bold py-2 px-4 transition duration-300 ease-in-out transform rounded-lg"
-                  >
-                    Overslaan
-                  </button>
-                </div>
-              </footer>
+                class="round lamp"
+                style="opacity: 0.85"
+                data-v-2b5f7a2b=""
+              ></div>
+              <!---->
+              <div class="grain" data-v-2b5f7a2b=""></div>
             </div>
+            <div
+              class="calendar year z-10"
+              style="
+                visibility: hidden;
+                opacity: 0;
+                --ink-middle: #14262e;
+                --ink-foot: #14262e;
+                --dim: 1;
+              "
+              data-v-1599ecaf=""
+            >
+              <canvas style="" aria-hidden="true" data-v-1599ecaf=""></canvas
+              ><canvas
+                style="display: none"
+                aria-hidden="true"
+                data-v-1599ecaf=""
+              ></canvas
+              ><canvas
+                class="ghost"
+                aria-hidden="true"
+                data-v-1599ecaf=""
+              ></canvas
+              ><!--[--><!--]--><!---->
+              <div class="date" style="" data-v-1599ecaf="">
+                <!--[--><!--[--><!---->
+                <div data-v-1599ecaf="">
+                  <b data-v-1599ecaf="">015</b
+                  ><!---->
+                </div>
+                <!--]--><!--[--><span
+                  class="bracket"
+                  aria-hidden="true"
+                  data-v-1599ecaf=""
+                  >)</span
+                >
+                <div data-v-1599ecaf="">
+                  <b data-v-1599ecaf="">01</b
+                  ><!---->
+                </div>
+                <!--]--><!--[--><span
+                  class="bracket"
+                  aria-hidden="true"
+                  data-v-1599ecaf=""
+                  >)</span
+                >
+                <div data-v-1599ecaf="">
+                  <b data-v-1599ecaf="">05</b
+                  ><!---->
+                </div>
+                <!--]--><!--]-->
+              </div>
+              <!----><!---->
+            </div>
+            <!---->
+            <footer class="words z-20" data-v-471a66ad="">
+              <button type="button" class="skip" data-v-471a66ad="">
+                <span data-v-471a66ad="">Tutorial overslaan</span
+                ><svg viewBox="0 0 12 12" aria-hidden="true" data-v-471a66ad="">
+                  <path d="M2 2l8 8M10 2l-8 8" data-v-471a66ad=""></path>
+                </svg>
+              </button>
+              <div aria-live="polite" data-v-471a66ad="">
+                <h1 data-v-471a66ad="">Hoe werkt de 13 Manen Spiraal?</h1>
+                <p data-v-471a66ad="">
+                  Een jaar op het ritme van de natuur, in 13 manen van 28 dagen
+                </p>
+              </div>
+              <div class="steps" data-v-471a66ad="">
+                <button
+                  type="button"
+                  disabled=""
+                  aria-label="−1"
+                  data-v-471a66ad=""
+                >
+                  <svg
+                    viewBox="0 0 10 16"
+                    aria-hidden="true"
+                    data-v-471a66ad=""
+                  >
+                    <path d="M8 2 2 8l6 6" data-v-471a66ad=""></path>
+                  </svg></button
+                ><span data-v-471a66ad="">Tutorial 1/15</span
+                ><button type="button" aria-label="+1" data-v-471a66ad="">
+                  <svg
+                    viewBox="0 0 10 16"
+                    aria-hidden="true"
+                    data-v-471a66ad=""
+                  >
+                    <path d="M2 2l6 6-6 6" data-v-471a66ad=""></path>
+                  </svg>
+                </button>
+              </div>
+            </footer>
           </div>
-          <!----><!----><!----><!----><!----><!----><!----><!----><!----><style>
-            :root {
-              --hemisphere: 1;
-            }
-          </style>
+          <!---->
         </div>
-        <div class="language-switcher" data-v-52874321="">
-          <div class="relative" data-v-52874321=""><!----><!----></div>
-        </div>
-        <div id="notification-container"></div>
+        <!--[--><i class="top edge" aria-hidden="true"></i
+        ><i class="low edge" aria-hidden="true"></i
+        ><!--]--><!--[--><!---->
+        <nav class="bar" aria-label="Hoofdmenu" data-v-b9f16dec="">
+          <div class="tabs" data-v-b9f16dec="">
+            <!--[--><a href="/nl/" class="tab" data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <path
+                  d="M3.6 11.2 12 4l8.4 7.2M5.8 9.6V20h12.4V9.6"
+                ></path></svg
+              ><span data-v-b9f16dec="">Home</span></a
+            ><a href="/nl/natuurlijke-tijd-klok" class="tab" data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <circle cx="12" cy="12" r="9.4" stroke-width="1.3"></circle>
+                <path d="M12 12 7.4 6.5" stroke-width="1.9"></path>
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="1.5"
+                  fill="currentColor"
+                  stroke="none"
+                ></circle></svg
+              ><span data-v-b9f16dec="">Klok</span></a
+            ><a
+              aria-current="page"
+              href="/nl/13-manen-spiraal"
+              class="router-link-active router-link-exact-active tab"
+              data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <g fill="currentColor" stroke="none">
+                  <rect x="0.8" y="3.1" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect x="6.8" y="3.1" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect
+                    x="12.8"
+                    y="3.1"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="3.1"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="7.9"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="12.7"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="12.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="6.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="0.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="0.8"
+                    y="12.7"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect x="0.8" y="7.9" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect x="6.8" y="7.9" width="4.4" height="3.4" rx=".9"></rect>
+                </g>
+                <circle
+                  cx="15"
+                  cy="9.6"
+                  r="1.4"
+                  stroke-width="1.1"
+                ></circle></svg
+              ><span data-v-b9f16dec="">13 manen</span></a
+            ><!--]-->
+          </div>
+          <div class="apart" data-v-b9f16dec="">
+            <!--[--><button
+              type="button"
+              class="gear"
+              aria-expanded="false"
+              aria-label="Hoe werkt het?"
+              title="Hoe werkt het?"
+              data-v-b9f16dec=""
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <circle cx="12" cy="12" r="8.8"></circle>
+                <path
+                  d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.25c-.8.4-1.2.9-1.2 1.75M12 16.5v.01"
+                ></path>
+              </svg></button
+            ><button
+              type="button"
+              class="gear"
+              aria-expanded="false"
+              aria-label="Instellingen openen"
+              title="Instellingen openen"
+              data-v-b9f16dec=""
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <path d="M4 7.5h7M17 7.5h3M4 16.5h3M13 16.5h7"></path>
+                <circle cx="14" cy="7.5" r="2.6"></circle>
+                <circle cx="10" cy="16.5" r="2.6"></circle>
+              </svg></button
+            ><!--]--><!---->
+          </div>
+        </nav>
+        <!--]-->
+        <div data-v-965c68aa=""><!----><!----></div>
+        <!---->
       </div>
     </div>
     <script>
       window.__INITIAL_STATE__ =
-        '{"pinia":{"context":{"storedLatitude":null,"storedLongitude":null,"storedLocation":"","routeLatitude":null,"routeLongitude":null,"routeLocation":"","tempLatitude":null,"tempLongitude":null,"tempLocation":"","geolocationLatitude":null,"geolocationLongitude":null,"currentTime":1789640783011,"enableGeolocation":false,"geolocationStatus":null,"geolocationNotificationDismissedAt":null,"newPlaceName":null},"appConfig":{"clockWelcomeMode":true,"clockTutorialMode":false,"clockTimeTravelMode":false,"clockDiyMode":false,"clockTutorialCurrentStep":0,"clockActivePanel":null,"clockSimplifiedMode":false,"spiralWelcomeMode":true,"spiralTutorialMode":false,"spiralTimeTravelMode":false,"spiralTutorialCurrentStep":0,"spiralActivePanel":null,"spiralShowTitle":true,"spiralVerticalMode":false,"hemisphereNotificationDismissed":false,"hemisphereNotificationDismissedAt":null}}}'
+        '{"pinia":{"context":{"storedLatitude":null,"storedLongitude":null,"storedLocation":"","storedSun":null,"routeLatitude":null,"routeLongitude":null,"routeLocation":"","tempLatitude":null,"tempLongitude":null,"tempLocation":"","geolocationLatitude":null,"geolocationLongitude":null,"currentTime":1798409918191,"enableGeolocation":false,"geolocationStatus":null,"geolocationNotificationDismissedAt":null,"newPlaceName":null},"appConfig":{"clockWelcomeMode":true,"clockTutorialMode":false,"clockTimeTravelMode":false,"clockDiyMode":false,"clockTutorialCurrentStep":0,"clockActivePanel":null,"spiralWelcomeMode":true,"spiralTutorialMode":true,"spiralTimeTravelMode":false,"spiralTutorialCurrentStep":0,"spiralActivePanel":null,"hemisphereNotificationDismissed":false}}}'
     </script>
   </body>
 </html>

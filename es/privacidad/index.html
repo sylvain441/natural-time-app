@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="alternate" hreflang="fr" href="https://naturaltime.app/fr/confidentialite/" />
+    <link rel="alternate" hreflang="en" href="https://naturaltime.app/en/privacy/" />
+    <link rel="alternate" hreflang="es-419" href="https://naturaltime.app/es-419/privacidad/" />
+    <link rel="alternate" hreflang="pt" href="https://naturaltime.app/pt/privacidade/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://naturaltime.app/pt-BR/privacidade/" />
+    <link rel="alternate" hreflang="de" href="https://naturaltime.app/de/datenschutz/" />
+    <link rel="alternate" hreflang="it" href="https://naturaltime.app/it/riservatezza/" />
+    <link rel="alternate" hreflang="ru" href="https://naturaltime.app/ru/konfidentsialnost/" />
+    <link rel="alternate" hreflang="el" href="https://naturaltime.app/el/aporrito/" />
+    <link rel="alternate" hreflang="zh" href="https://naturaltime.app/zh/yinsi/" />
+    <link rel="alternate" hreflang="ja" href="https://naturaltime.app/ja/puraibashi/" />
+    <link rel="alternate" hreflang="sq" href="https://naturaltime.app/sq/privatesia/" />
+    <link rel="alternate" hreflang="pl" href="https://naturaltime.app/pl/prywatnosc/" />
+    <link rel="alternate" hreflang="nl" href="https://naturaltime.app/nl/privacy/" />
+    <link rel="alternate" hreflang="tr" href="https://naturaltime.app/tr/gizlilik/" />
+    <link rel="alternate" hreflang="ko" href="https://naturaltime.app/ko/gaeinjeongbo/" />
+    <link rel="alternate" hreflang="id" href="https://naturaltime.app/id/privasi/" />
+    <link rel="alternate" hreflang="vi" href="https://naturaltime.app/vi/quyen-rieng-tu/" />
+    <link rel="alternate" hreflang="sv" href="https://naturaltime.app/sv/integritet/" />
+    <link rel="alternate" hreflang="fi" href="https://naturaltime.app/fi/tietosuoja/" />
+    <link rel="alternate" hreflang="no" href="https://naturaltime.app/no/personvern/" />
+    <link rel="alternate" hreflang="da" href="https://naturaltime.app/da/privatliv/" />
+    <link rel="alternate" hreflang="is" href="https://naturaltime.app/is/personuvernd/" />
+    <link rel="alternate" hreflang="hi" href="https://naturaltime.app/hi/gopniyata/" />
+    <link rel="alternate" hreflang="th" href="https://naturaltime.app/th/khwam-pen-suan-tua/" />
+    <link rel="alternate" hreflang="x-default" href="https://naturaltime.app/en/privacy/" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://naturaltime.app/es/privacidad/" />
+    
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <meta name="theme-color" content="#EFE9DD" />
+
+    <title>Privacidad | Tiempo Natural</title>
+
+    <!-- Drawn by scripts/icons.mjs -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Until the app is awake, what the page made in advance cannot know: which page is asked for, who comes back, whether it is night. App.vue shows them -->
+    <script>
+      {
+        const page = document.documentElement.classList,
+          kept = (name) => JSON.parse(localStorage.getItem(name)) || {}
+        const [first, second] = location.pathname.split("/").filter(Boolean),
+          isMoons = /13/.test(second)
+        page.add("waking")
+        page.toggle("on-moons", isMoons)
+        try {
+          // The root of the site is written in English: who reads another language goes to its page at once, by the links there are for search engines. matomo.js counts where they came from
+          const own =
+            !first &&
+            [
+              localStorage.getItem("user-language"),
+              navigator.language.split("-")[0],
+            ]
+              .map(
+                (code) =>
+                  code && document.querySelector(`link[hreflang="${code}"]`),
+              )
+              .find(Boolean)
+          if (own && own.hreflang !== "en") {
+            page.add("is-foreign")
+            sessionStorage.setItem("came-from", document.referrer)
+            location.replace(
+              new URL(own.href).pathname + location.search + location.hash,
+            )
+          }
+          const place = kept("contextStore"),
+            isBack =
+              (second || (first === "startpwa" && place.storedLatitude)) &&
+              kept("appConfig")[
+                isMoons ? "spiralWelcomeMode" : "clockWelcomeMode"
+              ] === false
+          const degree =
+              (Date.now() / 24e4 + (place.storedLongitude || 0)) % 360,
+            [sunrise, sunset] = place.storedSun || [0, 360] // 1° is 240 000 ms. The sun is that of the last visit (contextStore.js)
+          page.toggle("is-back", Boolean(isBack))
+          page.toggle(
+            "is-dark",
+            Boolean(isBack) && (degree < sunrise || degree > sunset),
+          )
+        } catch {}
+      }
+    </script>
+    <!--app-head-->
+    <script
+      type="module"
+      async=""
+      crossorigin=""
+      src="/assets/app-DTTyIZh_.js"
+    ></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/app--b_GzaCz.css" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta
+      name="description"
+      content="Esta página se refiere al sitio naturaltime.app."
+    />
+    <meta property="og:title" content="Privacidad | Tiempo Natural" />
+    <meta
+      property="og:description"
+      content="Esta página se refiere al sitio naturaltime.app."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://naturaltime.app/social/natural-clock-es.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Tiempo Natural - Una nueva forma de medir el tiempo, inspirada en la naturaleza"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+
+  <body>
+    <div id="app" data-server-rendered="true">
+      <div class="z-10 h-min-screen relative has-bar">
+        <main class="privacy" data-v-9fb5d6fe="">
+          <article data-v-9fb5d6fe="">
+            <h1 data-v-9fb5d6fe="">Privacidad</h1>
+            <p class="lead" data-v-9fb5d6fe="">
+              Esta página se refiere al sitio naturaltime.app.
+            </p>
+            <!--[-->
+            <section data-v-9fb5d6fe="">
+              <h2 data-v-9fb5d6fe="">En resumen</h2>
+              <p data-v-9fb5d6fe="">
+                Sin cuenta, sin publicidad, sin seguimiento publicitario. No se
+                vende ningún dato.
+              </p>
+              <!---->
+            </section>
+            <section data-v-9fb5d6fe="">
+              <h2 data-v-9fb5d6fe="">Ubicación</h2>
+              <p data-v-9fb5d6fe="">
+                El lugar que eliges sirve para calcular la posición del sol. Se
+                guarda en tu dispositivo, donde se hacen todos los cálculos.
+                Nunca se envía al servidor de naturaltime.app. Para borrarlo:
+                toca el número de versión al pie de la página de inicio.
+              </p>
+              <!---->
+            </section>
+            <section data-v-9fb5d6fe="">
+              <h2 data-v-9fb5d6fe="">Servicios externos</h2>
+              <p data-v-9fb5d6fe="">
+                Mostrar el mapa, buscar una ciudad y encontrar el nombre de un
+                lugar pasan por servicios externos: OpenStreetMap y Photon.
+                Reciben la búsqueda o las coordenadas, así como tu dirección IP.
+                Solo se usan cuando eliges un lugar o cuando la geolocalización
+                está activada.
+              </p>
+              <!---->
+            </section>
+            <section data-v-9fb5d6fe="">
+              <h2 data-v-9fb5d6fe="">Medición de audiencia</h2>
+              <p data-v-9fb5d6fe="">
+                El sitio cuenta las páginas vistas y algunas acciones (seguir un
+                tutorial, elegir un lugar, abrir una pregunta, seguir un enlace)
+                con Matomo, instalado en nuestro propio servidor, sin añadir
+                nunca la ubicación. Una cookie, propia de este sitio, reconoce
+                el dispositivo de una visita a otra, durante 13 meses como
+                máximo. No sirve para ninguna publicidad. Lo que transmite el
+                navegador (idioma, tipo de dispositivo, país) solo se usa para
+                las estadísticas.
+              </p>
+              <div class="choice" aria-live="polite" data-v-9fb5d6fe="">
+                <!----><button type="button" data-v-9fb5d6fe="">
+                  No contar mis visitas en las estadísticas
+                </button>
+              </div>
+            </section>
+            <section data-v-9fb5d6fe="">
+              <h2 data-v-9fb5d6fe="">Contacto</h2>
+              <p data-v-9fb5d6fe="">
+                Natural Time está editado por Sylvain, alias Biquette. Para
+                cualquier pregunta o solicitud:
+                <!--[--><a href="mailto:sylvain@biquette.xyz" data-v-9fb5d6fe=""
+                  >sylvain@biquette.xyz</a
+                ><!--]-->. El código del sitio es público, en
+                <!--[--><a
+                  href="https://github.com/sylvain441/natural-time-app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-v-9fb5d6fe=""
+                  >GitHub</a
+                ><!--]-->.
+              </p>
+              <!---->
+            </section>
+            <!--]-->
+            <p class="updated" data-v-9fb5d6fe="">
+              Actualizado el 27 de diciembre de 2026.
+            </p>
+          </article>
+        </main>
+        <!--[--><i class="top edge" aria-hidden="true"></i
+        ><i class="low edge" aria-hidden="true"></i
+        ><!--]--><!--[--><!---->
+        <nav class="reading bar" aria-label="Menú principal" data-v-b9f16dec="">
+          <div class="tabs" data-v-b9f16dec="">
+            <!--[--><a href="/es/" class="tab" data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <path
+                  d="M3.6 11.2 12 4l8.4 7.2M5.8 9.6V20h12.4V9.6"
+                ></path></svg
+              ><span data-v-b9f16dec="">Inicio</span></a
+            ><a href="/es/reloj-tiempo-natural" class="tab" data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <circle cx="12" cy="12" r="9.4" stroke-width="1.3"></circle>
+                <path d="M12 12 7.4 6.5" stroke-width="1.9"></path>
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="1.5"
+                  fill="currentColor"
+                  stroke="none"
+                ></circle></svg
+              ><span data-v-b9f16dec="">Reloj</span></a
+            ><a href="/es/espiral-13-lunas" class="tab" data-v-b9f16dec=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+                <g fill="currentColor" stroke="none">
+                  <rect x="0.8" y="3.1" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect x="6.8" y="3.1" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect
+                    x="12.8"
+                    y="3.1"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="3.1"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="7.9"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="12.7"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="18.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="12.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="6.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="0.8"
+                    y="17.5"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect
+                    x="0.8"
+                    y="12.7"
+                    width="4.4"
+                    height="3.4"
+                    rx=".9"
+                  ></rect>
+                  <rect x="0.8" y="7.9" width="4.4" height="3.4" rx=".9"></rect>
+                  <rect x="6.8" y="7.9" width="4.4" height="3.4" rx=".9"></rect>
+                </g>
+                <circle
+                  cx="15"
+                  cy="9.6"
+                  r="1.4"
+                  stroke-width="1.1"
+                ></circle></svg
+              ><span data-v-b9f16dec="">13 lunas</span></a
+            ><!--]-->
+          </div>
+          <div class="apart" data-v-b9f16dec="">
+            <button
+              type="button"
+              class="gear"
+              aria-haspopup="dialog"
+              aria-label="Choose a language"
+              title="Choose a language"
+              data-v-b9f16dec=""
+            >
+              <span class="flag" aria-hidden="true" data-v-b9f16dec=""
+                >🇪🇸</span
+              ></button
+            ><!---->
+          </div>
+        </nav>
+        <!--]-->
+        <div data-v-965c68aa=""><!----><!----></div>
+        <!---->
+      </div>
+    </div>
+    <script>
+      window.__INITIAL_STATE__ =
+        '{"pinia":{"appConfig":{"clockWelcomeMode":true,"clockTutorialMode":false,"clockTimeTravelMode":false,"clockDiyMode":false,"clockTutorialCurrentStep":0,"clockActivePanel":null,"spiralWelcomeMode":true,"spiralTutorialMode":false,"spiralTimeTravelMode":false,"spiralTutorialCurrentStep":0,"spiralActivePanel":null,"hemisphereNotificationDismissed":false},"context":{"storedLatitude":null,"storedLongitude":null,"storedLocation":"","storedSun":null,"routeLatitude":null,"routeLongitude":null,"routeLocation":"","tempLatitude":42.42,"tempLongitude":0,"tempLocation":"","geolocationLatitude":null,"geolocationLongitude":null,"currentTime":null,"enableGeolocation":false,"geolocationStatus":null,"geolocationNotificationDismissedAt":null,"newPlaceName":null}}}'
+    </script>
+  </body>
+</html>
