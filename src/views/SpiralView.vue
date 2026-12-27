@@ -137,7 +137,7 @@ const light = computed(() => {
 let lastFrom;
 const plateFrom = computed(() => { const { from } = light.value; if (JSON.stringify(from) !== JSON.stringify(lastFrom)) lastFrom = from; return lastFrom; });
 const paper = computed(() => mixHexColors('#0D3442', '#F6F2E8', light.value.dim));
-const variables = computed(() => ({ '--way-ink': light.value.inks.bottom, '--way-fill': '#14262E', '--way-tone': '#A9DDE8', '--way-beside': '55%', '--ink-top': light.value.inks.top, '--ink-bottom': light.value.inks.bottom }));
+const variables = computed(() => ({ '--way-ink': light.value.inks.bottom, '--way-fill': '#14262E', '--way-tone': '#A9DDE8', '--way-beside': 'calc(var(--bar-left, 0px) + (100% - var(--bar-left, 0px) - var(--bar-right, 0px)) * 0.52)', '--ink-top': light.value.inks.top, '--ink-bottom': light.value.inks.bottom }));
 useBarLight(() => light.value.inks.top, paper, () => light.value);
 // The present, to compare with, while the page shows another day
 const now = computed(() => spiralTimeTravelMode.value && !isGuided.value ? new NaturalDate(new Date(currentTime.value), longitude.value) : null);

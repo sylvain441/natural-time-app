@@ -63,6 +63,7 @@ useHead({
 .tell-enter-from, .tell-leave-to { opacity: 0; }
 
 /* In the place of the button of the bar, which takes over as one reads */
-.home-switcher { position: fixed; z-index: 50; top: 1rem; right: 1rem; }
-@media (min-width: 900px) and (min-height: 521px) { .home-switcher { top: calc(.7rem + 4px); right: 1.25rem; } }
+.home-switcher { position: fixed; z-index: 50; top: 1rem; right: max(1rem, env(safe-area-inset-right, 0px)); }
+.home-switcher:has(.veil) { z-index: 60; } /* its sheet goes over a note, its button does not */
+@media (min-width: 900px) and (min-height: 521px) { .home-switcher { top: calc(.7rem + 2px); right: 1.25rem; } }
 </style>

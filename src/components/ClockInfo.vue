@@ -1,6 +1,6 @@
 <!-- description: What is written around the clock. Above, what stays: the place. Below, what moves: the degree, the day, the moon, the sun. The degree and the days are also the controls of time travel. -->
 <template>
-	<div class="info" :class="{ travelling: Boolean(now) }">
+	<div class="info" :class="{ travelling: Boolean(now), alone: placeOnly }">
 		<div class="place name"><slot name="place"></slot></div>
 
 		<template v-if="!placeOnly">
@@ -169,11 +169,13 @@ const onKey = event => {
 .place {
 	position: absolute;
 	top: 1.2rem; /* on the line of the bar, when it is at the top */
-	left: var(--bar-sides, 1.5rem);
-	right: var(--bar-sides, 1.5rem);
-	text-align: center;
+	left: 1.25rem;
+	right: calc(var(--bar-corner, 1.25rem) + 1rem);
 	color: var(--ink-top);
 }
+
+/* On a phone it begins the line that the buttons end. With more room it stands over the clock */
+@media (min-width: 640px) { .place { left: var(--bar-sides, 7.6rem); right: var(--bar-sides, 7.6rem); text-align: center; } }
 
 .name {
 	font-size: clamp(1.05rem, 2.1vh, 1.25rem);
@@ -194,7 +196,7 @@ const onKey = event => {
 }
 
 /* Under the mouse, the place becomes a button with its pencil: it can be changed. Nothing moves, all of it was there unseen. */
-.name :deep(.change) { position: relative; }
+.name :deep(.change) { position: relative; text-align: inherit; }
 
 .name :deep(.change)::before {
 	content: '';
@@ -551,13 +553,19 @@ const onKey = event => {
 /* A phone lying down: the block goes beside the dial. */
 @media (max-height: 520px) and (orientation: landscape) {
 	.moment {
-		top: 0;
-		left: calc(50% + var(--clock-size) / 2);
+		--calendar: 2.4rem;
+		top: 2.2rem;
+		left: var(--words-left);
+		right: var(--bar-right, 0px);
 	}
+
+	.info { font-size: 0.9rem; }
+	.degree { font-size: 2.9rem; }
 
 	.info:not(.travelling) .card,
 	.info:not(.travelling) .dial { color: var(--ink-top); }
 
-	.place { top: 0.75rem; right: calc(50% + var(--clock-size) / 2); left: calc(var(--bar-left, 0px) + 1rem); }
+	.place { top: 0.85rem; left: var(--words-left); right: var(--bar-right, 0px); }
+	.alone .place { left: calc(var(--bar-left, 0px) + 1rem); right: 58%; text-align: left; }
 }
 </style>

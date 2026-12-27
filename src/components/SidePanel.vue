@@ -42,4 +42,10 @@ header svg { width: 0.8rem; fill: none; stroke: currentColor; stroke-width: 1.8;
 	.sheet { border-radius: 1.8rem; box-shadow: -1px 2px 3px rgb(5 10 20 / 0.28), -10px 18px 34px rgb(5 10 20 / 0.24); }
 }
 @media (min-width: 1280px) { .side { width: 33.333vw; } }
+/* A phone lying down: no air lost around it */
+@media (max-height: 520px) and (orientation: landscape) {
+	.side { padding: 0; }
+	.sheet { border-radius: 0; padding-right: env(safe-area-inset-right, 0px); }
+	header { padding-block: 0.5rem 0.2rem; }
+}
 </style>

@@ -400,10 +400,11 @@ const updateScale = () => {
 	const maxHeight = !props.large ? (wrapperHeight > 520 ? Math.min(wrapperHeight * 0.55, wrapperHeight - 310) : wrapperHeight * 0.55) : wrapperHeight > 520 ? Math.min(wrapperHeight * 0.6, wrapperHeight * 1.05 - 310) : wrapperHeight * 0.6;
 	// The words of the tutorial under it: 238px, as in ClockView.vue. A phone standing up in a browser has little height left.
 	const maxRoom = !props.large && (wrapperHeight > 520 || wrapperHeight > wrapperWidth) ? wrapperHeight - 248 : Infinity;
-	BASESIZE.value = props.bare ? Math.min(wrapperWidth, wrapperHeight) : Math.min(maxWidth, maxHeight, maxRoom);
+	const isLying = !props.diyMode && window.matchMedia('(max-height: 520px) and (orientation: landscape)').matches; // it has the whole height, and the sun goes round it
+	BASESIZE.value = props.bare ? Math.min(wrapperWidth, wrapperHeight) : isLying ? Math.min(wrapperWidth / 1.16, wrapperHeight * 0.82) : Math.min(maxWidth, maxHeight, maxRoom);
 	emit('resize', BASESIZE.value);
 };
-watch(() => props.large, updateScale);
+watch(() => [props.large, props.diyMode], updateScale);
 
 // TURNING THE HAND: from wherever the dial is held, it follows the finger round the hub
 const clockBox = ref(null);

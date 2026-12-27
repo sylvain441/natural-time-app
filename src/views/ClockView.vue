@@ -1,6 +1,6 @@
 <template>
 	<div id="day-view"
-		class="fixed inset-0 flex flex-row overflow-hidden touch-none" :style="[variables, wayColors, { '--clock-size': `${clockSize}px`, '--clock-rise': clockRise }]" @touchmove="handleTouchMove">
+		class="fixed inset-0 flex flex-row overflow-hidden touch-none" :class="{ beside: !clockDiyMode }" :style="[variables, wayColors, { '--clock-size': `${clockSize}px`, '--rise': clockRise }]" @touchmove="handleTouchMove">
 
 		<div
 			:class="['relative h-full transition-all duration-300 ease-in-out', clockActivePanel ? 'w-full md:w-1/2 xl:w-2/3' : 'w-full']">
@@ -10,7 +10,7 @@
 				:class="{ 'mode-frame': clockDiyMode }">
 
 				<!-- CLOCK COMPONENT -->
-				<ClockComponent class="absolute w-full h-full min-w-72"
+				<ClockComponent class="the-clock absolute w-full h-full min-w-72"
 					style="transform: translateY(calc(-1 * var(--clock-rise)))"
 					:context="context"
 					:diy-mode="clockDiyMode"
@@ -312,6 +312,21 @@ onMounted(() => {
 .leave { position: fixed; z-index: 40; top: 1rem; right: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.9rem 0.55rem 1.1rem; border-radius: 99px; background: var(--way-fill); color: var(--way-tone); font: 500 0.85rem 'Poppins', system-ui, sans-serif; }
 .leave svg { width: 0.65rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 /* 238px: the longest words of the tutorial, and a little air. The clock rises as far as they ask, whatever the browser leaves of the screen; ClockComponent.vue keeps it small enough for that. */
-#day-view { --tutorial-rise: max(6vh, calc(238px + var(--clock-size) / 2 - (100dvh - var(--bar, 0px)) / 2)); --way-beside: calc(50% + var(--clock-size) / 2); }
-@media (max-height: 520px) and (orientation: landscape) { #day-view { --tutorial-rise: 0px; } }
+#day-view { --clock-rise: var(--rise); --tutorial-rise: max(6vh, calc(238px + var(--clock-size) / 2 - (100dvh - var(--bar, 0px)) / 2)); --way-beside: calc(50% + var(--clock-size) / 2); }
+/* A phone lying down: the clock takes the height, and the words the column beside it, under the name of the place */
+@media (max-height: 520px) and (orientation: landscape) {
+	#day-view { --tutorial-rise: 0px; }
+	#day-view.beside {
+		--clock-rise: 0px;
+		--words: max(250px, 40%);
+		--clock-left: var(--bar-left, 0px);
+		--clock-room: calc(100% - var(--bar-left, 0px) - var(--bar-right, 0px) - var(--words));
+		--words-left: calc(100% - var(--bar-right, 0px) - var(--words));
+		--way-beside: var(--words-left);
+		--clock-x: calc(var(--clock-left) + var(--clock-room) / 2);
+	}
+	#day-view:not(.beside) { --clock-rise: 0px; }
+	.diy { top: 0; left: 62%; display: flex; flex-direction: column; justify-content: center; padding: 3rem 1.5rem 0; }
+	.beside .the-clock { left: var(--clock-left); width: var(--clock-room); min-width: 0; }
+}
 </style>

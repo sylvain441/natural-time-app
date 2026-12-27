@@ -31,7 +31,7 @@ const style = computed(() => ({ ...(props.size && { '--r': `${props.size / 2}px`
 
 <style scoped>
 /* Taller than its column: the clock slides up a little in some modes, and the bar of the site takes the bottom of a phone. As wide as the window: it goes on behind the side panel. */
-.hour-wall { --x: 50%; --r: 38vmin; position: absolute; top: -12rem; bottom: -12rem; left: 0; width: 100vw; overflow: hidden; pointer-events: none; }
+.hour-wall { --x: var(--clock-x, 50%); --r: 38vmin; position: absolute; top: -12rem; bottom: -12rem; left: calc(-1 * var(--clock-left, 0px)); width: 100vw; overflow: hidden; pointer-events: none; }
 .hour-wall div { position: absolute; inset: 0; }
 .hour-wall .mirrored { transform: scaleX(-1); }
 

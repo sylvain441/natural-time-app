@@ -117,30 +117,33 @@ const box = computed(() => {
 	const { width, height: h } = size.value;
 	if (!width) return null;
 	const beside = props.room && h < 520 && width > h; // a phone lying down: the words go to the right, not under
-	const w = beside ? width * 0.55 : width, room = beside ? 24 : props.room;
+	const w = beside ? width * 0.52 : width, room = beside ? 14 : props.room, head = beside ? 14 : TOP;
 	if (kind.value === 'year') {
-		const free = h - TOP - (room || Math.max(116, h * 0.13)), form = Math.min(w * 0.82 / WIDTH, free / NAMED.height) < 18 ? PLAIN : NAMED; // too small, the names would not be read
+		const free = h - head - (room || Math.max(116, h * 0.13)), form = Math.min(w * 0.82 / WIDTH, free / NAMED.height) < 18 ? PLAIN : NAMED; // too small, the names would not be read
 		const u = Math.min((form === NAMED ? w * 0.82 : w - 24) / WIDTH, free / form.height);
-		return { form, u, x: (w - WIDTH * u) / 2, y: TOP + (free - form.height * u) / 2 };
+		return { form, u, x: (w - WIDTH * u) / 2, y: head + (free - form.height * u) / 2 };
 	}
 	if (kind.value === 'moon') {
-		const free = h - TOP - room, v = Math.min((w - 24) / MOON_WIDTH * 0.88, free / ALONE.moonHeight * 0.74, 72); // shown, not used: with air around it
-		return { form: PLAIN, u: 1, x: 0, y: 0, v, mx: (w - MOON_WIDTH * v) / 2, my: TOP + (free - ALONE.moonHeight * v) / 2 };
+		const free = h - head - room, v = Math.min((w - 24) / MOON_WIDTH * 0.88, free / ALONE.moonHeight * (beside ? 0.9 : 0.74), 72); // shown, not used: with air around it
+		return { form: PLAIN, u: 1, x: 0, y: 0, v, mx: (w - MOON_WIDTH * v) / 2, my: head + (free - ALONE.moonHeight * v) / 2 };
 	}
-	// One column: the plate gives its width, its days give the margins of all the rest
-	const tall = h > w, part = tall ? 0.285 : 0.27, foot = 2.3; // part of the year in the column; units for the date
-	const v = tall ? Math.min((w - 24) / MOON_WIDTH, (h - 148) / (ALONE.moonHeight + MOON_WIDTH * part * PLAIN.height / WIDTH + 1.7 + foot + 0.4), 76) : Math.min((w - 56) / 2 / MOON_WIDTH, (h - 96) / ALONE.moonHeight);
-	const column = MOON_WIDTH * v, inside = 0.53 * v, u = column * part / WIDTH, top = PLAIN.height * u, between = 0.62 * v, moonHeight = ALONE.moonHeight * v;
-	const height = tall ? top + between * 2 + moonHeight + foot * v : top + between * 1.6 + foot * v;
-	const y = tall ? 76 + Math.max(0, h - 100 - height) * 0.36 : TOP + (h - 96 - height) / 2, left = tall ? (w - column) / 2 : Math.max(16, (w - 2 * column - 24) / 2);
-	const my = tall ? y + top + between : TOP;
-	return { form: PLAIN, u, x: left + inside, y, v, column, inside, left, top, mx: tall ? left : w - column - left, my, foot: tall ? my + moonHeight + between + 0.42 * v : y + top + between * 1.9 };
+	if (h > w) { // One column: the plate gives its width, its days give the margins of all the rest
+		const part = 0.285, foot = 2.3; // part of the year in the column; units for the date
+		const v = Math.min((w - 24) / MOON_WIDTH, (h - 148) / (ALONE.moonHeight + MOON_WIDTH * part * PLAIN.height / WIDTH + 1.7 + foot + 0.4), 76);
+		const column = MOON_WIDTH * v, inside = 0.53 * v, u = column * part / WIDTH, top = PLAIN.height * u, between = 0.62 * v, moonHeight = ALONE.moonHeight * v;
+		const y = 76 + Math.max(0, h - 100 - (top + between * 2 + moonHeight + foot * v)) * 0.36, left = (w - column) / 2, my = y + top + between;
+		return { form: PLAIN, u, x: left + inside, y, v, s: v, column, inside, left, top, mx: left, my, foot: my + moonHeight + between + 0.42 * v };
+	}
+	// A phone lying down: the plate has the whole height. Beside it, under the name of the place, the year and the date
+	const v = Math.min((h - 28) / ALONE.moonHeight, w * 0.56 / MOON_WIDTH), left = 16, mx = w - 10 - MOON_WIDTH * v, column = mx - left - 30, s = Math.min(v, column / MOON_WIDTH);
+	const u = column * 0.34 / WIDTH, top = PLAIN.height * u, between = 1.25 * s, y = 46 + Math.max(0, h - 58 - (top + between + 2.3 * s)) / 2;
+	return { form: PLAIN, u, x: left, y, v, s, column, inside: 0, left, top, mx, my: (h - ALONE.moonHeight * v) / 2, foot: y + top + between };
 });
 const px = values => Object.fromEntries(Object.entries(values).map(([key, value]) => [key, `${value}px`]));
 const place = computed(() => {
 	const b = box.value;
 	if (!b) return { root: { visibility: 'hidden' } };
-	const { u, x, y, v, form } = b, pocket = kind.value === 'pocket', reach = pocket ? 6 : 0; // a finger is larger than the small year
+	const { u, x, y, v, s, form } = b, pocket = kind.value === 'pocket', reach = pocket ? 6 : 0; // a finger is larger than the small year
 	return {
 		root: { visibility: isReady.value ? '' : 'hidden' }, isReadable: u >= 18,
 		yearCanvas: px({ left: x - MARGIN * u, top: y - MARGIN * u, width: (WIDTH + 2 * MARGIN) * u }),
@@ -148,9 +151,9 @@ const place = computed(() => {
 		year: px({ left: x - reach, top: y - reach, width: WIDTH * u + 2 * reach, height: form.height * u + 2 * reach }),
 		moon: v && px({ left: b.mx, top: b.my, width: MOON_WIDTH * v, height: ALONE.moonHeight * v }),
 		turn: pocket && px({ left: b.mx + (MOON_WIDTH - 2.09) * v, top: b.my + 0.73 * v, '--w': 0.94 * v }),
-		which: pocket && px({ left: x + WIDTH * u, top: y + b.top / 2, width: b.column - 2 * b.inside - WIDTH * u + 0.24 * v, '--w': 0.8 * v, fontSize: 0.52 * v }),
+		which: pocket && px({ left: x + WIDTH * u, top: y + b.top / 2, width: b.column - 2 * b.inside - WIDTH * u + 0.24 * s, '--w': 0.8 * s, fontSize: 0.52 * s }),
 		date: px({ left: x + (form.hole.x + form.hole.width / 2) * u, top: y + (form.hole.y + form.hole.height / 2) * u, '--f': 2.1 * u * (props.date.isRainbowDay ? 0.7 * fit.value : 1), maxWidth: form.hole.width * u - 8 }),
-		foot: pocket ? px({ left: b.left, top: b.foot, width: b.column, '--t': 0.52 * v, '--round': 0.5 * v, '--throw': v }) : px({ left: size.value.width / 2, top: y + form.height * u + 38, '--t': 25, '--round': 22, '--throw': 40 }),
+		foot: pocket ? px({ left: b.left, top: b.foot, width: b.column, '--t': 0.52 * s, '--round': 0.5 * s, '--throw': s }) : px({ left: size.value.width / 2, top: y + form.height * u + 38, '--t': 25, '--round': 22, '--throw': 40 }),
 	};
 });
 
@@ -314,8 +317,7 @@ onBeforeUnmount(() => { resizing?.disconnect(); cancelAnimationFrame(frame); can
 .calendar {
 	--ink: #14262e;
 	position: absolute;
-	inset: 0 0 0 var(--bar-left, 0px);
-	overflow: hidden;
+	inset: 0 var(--bar-right, 0px) 0 var(--bar-left, 0px); /* a plate that leaves goes further, out of the page */
 	color: var(--ink);
 	font-family: 'Poppins', system-ui, sans-serif;
 	font-weight: 500;

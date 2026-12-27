@@ -89,7 +89,7 @@ const answerLink = accepted => {
 <style scoped>
 /* The paper and the lamp of the bar (NavBar.vue), dimmed with it at night. The dark of its buttons is that of the tutorials. */
 /* The place is not the paper: Safari paints the top of an iPhone with the colour of what is fixed there. */
-.place { position: fixed; z-index: 45; top: 0; left: 0; right: 0; padding: max(12px, env(safe-area-inset-top, 0px)) 12px 0; pointer-events: none; }
+.place { position: fixed; z-index: 55; top: 0; left: 0; right: 0; padding: max(12px, env(safe-area-inset-top, 0px)) 12px 0; pointer-events: none; }
 .note {
 	--ink: #14262e; --tone: #f0c43f;
 	position: relative;

@@ -72,10 +72,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round
 .skip { position: fixed; z-index: 40; top: max(1rem, env(safe-area-inset-top, 0px)); right: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.9rem 0.55rem 1.1rem; border-radius: 99px; background: var(--way-fill); color: var(--way-tone); font-size: 0.85rem; }
 .skip svg { width: 0.65rem; }
 
-/* On a first visit the bar of the site is there too, its buttons in the corner of a wide window */
-@media (min-width: 900px) and (min-height: 521px) { :global(.has-bar .words .skip) { right: 7.6rem; } }
+/* On a first visit the bar of the site is there too, its buttons in the corner */
+:global(.has-bar .words .skip) { top: 0.65rem; right: var(--bar-corner); }
 /* A phone lying down: beside what is shown, --way-beside from the left */
 @media (max-height: 520px) and (orientation: landscape) {
-	.words { top: 0; left: var(--way-beside); justify-content: center; padding: 2.5rem 1.25rem 0; }
+	.words { top: 0; left: var(--way-beside); right: var(--bar-right, 0px); justify-content: center; padding: 2.9rem 0.75rem 0; }
+	h1 { font-size: clamp(1.15rem, 2.7vw, 1.6rem); }
+	p { margin-top: 0.35rem; font-size: 0.9rem; line-height: 1.4; }
+	.steps, .main { margin-top: 0.5rem; }
 }
 </style>
