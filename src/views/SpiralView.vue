@@ -33,6 +33,7 @@
     <div v-if="geolocationNotification"
       :class="[
         'fixed top-20 left-1/2 -translate-x-1/2 z-50 shadow-lg rounded-lg overflow-hidden max-w-sm px-4 py-3',
+import { socialImage } from '@/utils/socialImage';
         geolocationNotification.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
       ]">
       <p class="text-sm font-medium flex items-center gap-2">
@@ -130,7 +131,6 @@ const spiralSkin = computed(() => {
 // SEO Meta tags
 const metaTitle = i18n.t('spiral.meta.title');
 const metaDescription = i18n.t('spiral.meta.description');
-const metaOgImage = i18n.t('spiral.meta.ogImage');
 const metaOgUrl = i18n.t('spiral.meta.ogUrl');
 
 useHead({
@@ -139,10 +139,9 @@ useHead({
     { name: 'description', content: metaDescription },
     { property: 'og:title', content: metaTitle },
     { property: 'og:description', content: metaDescription },
-    { property: 'og:image', content: metaOgImage },
     { property: 'og:url', content: metaOgUrl },
     { property: 'og:type', content: 'website' },
-    { name: 'twitter:card', content: 'summary_large_image' },
+    ...socialImage('13moons', i18n.locale.value, metaTitle),
   ],
 });
 

@@ -128,7 +128,6 @@
     "meta": {
       "title": "Tempo Natural - Uma nova forma de medir o tempo, inspirada na natureza",
       "description": "Descubra e entenda o relógio natural de 360° sincronizado com o sol e a espiral de 13 luas de 28 dias",
-      "ogImage": "https://naturaltime.app/natural-time-social-en.jpg",
       "ogUrl": "https://naturaltime.app/pt-BR/"
     }
   },
@@ -305,7 +304,6 @@
     "meta": {
       "description": "Explore o relógio natural de 360° que gira em perfeita harmonia com a trajetória do sol no céu",
       "title": "Relógio do Tempo Natural - Um único ponteiro sincronizado com o sol",
-      "ogImage": "https://naturaltime.app/natural-time-social-en.jpg",
       "ogUrl": "https://naturaltime.app/pt-BR/relogio-tempo-natural/"
     },
     "timeTravel": {
@@ -349,7 +347,6 @@
     "meta": {
       "title": "Espiral de 13 Luas - Tempo Natural - Uma alternativa natural ao calendário gregoriano",
       "description": "Descubra a elegante espiral de 13 luas de 28 dias que substitui nosso calendário de 12 meses",
-      "ogImage": "https://naturaltime.app/natural-time-social-en.jpg",
       "ogUrl": "https://naturaltime.app/pt-BR/espiral-13-luas/"
     },
     "timeTravel": { "title": "Viagem no tempo", "speedSelector": "Velocidade de viagem", "resetButton": "Redefinir", "exitButton": "Sair da viagem", "speeds": [ { "label": "1 dia" }, { "label": "1 semana" }, { "label": "1 lua" } ] },

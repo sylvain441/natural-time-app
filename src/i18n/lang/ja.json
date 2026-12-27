@@ -155,7 +155,6 @@
     "meta": {
       "title": "自然時間 - いのちに学ぶ新しい時間の測り方",
       "description": "太陽と同期する360°の自然時間の時計と、28日×13か月のスパイラルを発見し、理解しよう",
-      "ogImage": "https://naturaltime.app/natural-time-social-ja.jpg",
       "ogUrl": "https://naturaltime.app/ja/"
     }
   },
@@ -332,7 +331,6 @@
     "meta": {
       "description": "空での太陽の動きを正確にたどってゆっくり回る、360°の自然時間の時計を体験しよう",
       "title": "自然時間の時計 - 太陽と同期する一本針",
-      "ogImage": "https://naturaltime.app/natural-time-social-en.jpg",
       "ogUrl": "https://naturaltime.app/ja/shizen-jikan-no-tokei/"
     },
     "timeTravel": {
@@ -409,7 +407,6 @@
     "meta": {
       "title": "13の月のスパイラル - 自然時間 - グレゴリオ暦に代わる選択",
       "description": "不揃いな12か月の代わりに、28日×13か月のスパイラルを体験しよう",
-      "ogImage": "https://naturaltime.app/natural-time-social-en.jpg",
       "ogUrl": "https://naturaltime.app/ja/13-tsuki-no-supairaru/"
     },
     "timeTravel": {

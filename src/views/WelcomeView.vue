@@ -33,6 +33,7 @@ import SpiralHero from '@/components/SpiralHero.vue';
 import { computed, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useHead } from '@unhead/vue';
+import { socialImage } from '@/utils/socialImage';
 import SiteFooter from '@/components/SiteFooter.vue';
 import { useI18n } from 'vue-i18n';
 
@@ -49,10 +50,9 @@ useHead({
     { name: 'description', content: t('welcome.meta.description') },
     { property: 'og:title', content: t('welcome.meta.title') },
     { property: 'og:description', content: t('welcome.meta.description') },
-    { property: 'og:image', content: t('welcome.meta.ogImage') },
     { property: 'og:url', content: t('welcome.meta.ogUrl') },
     { property: 'og:type', content: 'website' },
-    { name: 'twitter:card', content: 'summary_large_image' },
+    ...socialImage('natural-clock', locale.value, t('welcome.meta.title')),
   ],
 });
 </script>

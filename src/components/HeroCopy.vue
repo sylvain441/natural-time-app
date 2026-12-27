@@ -36,6 +36,7 @@ const { locale } = useI18n();
 .hero-copy :is(h1, h2) span { display: block; }
 /* Accents above and below the letters: the lines would touch */
 .hero-copy:is(:lang(vi), :lang(th), :lang(hi)) :is(h1, h2) { line-height: 1.22; }
+.hero-copy:lang(ko) { word-break: keep-all; } /* a word is not cut in two */
 .hero-copy p { margin: .6em 0 0; max-width: 32ch; font-size: clamp(1rem, min(1.6vw, 3vh), 1.8rem); line-height: 1.45; }
 .hero-copy__cta { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; margin-top: clamp(.8rem, 3vh, 2rem); --pad: 1.7em; }
 .hero-copy__main {

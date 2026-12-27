@@ -14,6 +14,9 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { createCalendar, MARGIN } from '@/components/spiralCalendar';
 import { MOON_WIDTH, shape } from '@/components/spiralPlate';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
 
 // The 11th day of the 5th moon: ten days lived in their colours, and the day itself, green as every 11th
 const FORM = shape(0.84), MOON = 4, DAY = 10;
@@ -31,8 +34,10 @@ function draw() {
 onMounted(() => {
   calendar = createCalendar(canvasEl.value, FORM, true);
   observer = new ResizeObserver(draw); observer.observe(plateEl.value);
-  document.fonts?.ready.then(() => { if (plateEl.value) draw(); });
-  watch(locale, draw);
+  // A canvas does not wait for its fonts: they are asked for by name, with the letters of the title
+  const write = () => { draw(); Promise.all([document.fonts.load('700 20px "Playfair Display"', `${t('display.moon')} 05`), document.fonts.load('500 20px Poppins'), document.fonts.load('600 20px Poppins')]).then(() => { if (plateEl.value) draw(); }, () => {}); };
+  write();
+  watch(locale, write);
 });
 onBeforeUnmount(() => observer?.disconnect());
 </script>

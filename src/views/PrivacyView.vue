@@ -24,6 +24,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { useHead } from '@unhead/vue';
+import { socialImage } from '@/utils/socialImage';
 import { useI18n } from 'vue-i18n';
 import { isOptedOut, setOptOut } from '@/utils/optOut';
 import '@fontsource/playfair-display/900.css';
@@ -36,7 +37,8 @@ const { t, locale } = useI18n();
 const optedOut = ref(false); // known by the device alone
 onMounted(() => { optedOut.value = isOptedOut(); });
 const updated = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeZone: 'UTC' }).format(UPDATED));
-useHead({ title: `${t('privacy.title')} | ${t('welcome.title')}`, meta: [{ name: 'description', content: t('privacy.lead') }] });
+const title = `${t('privacy.title')} | ${t('welcome.title')}`;
+useHead({ title, meta: [{ name: 'description', content: t('privacy.lead') }, { property: 'og:title', content: title }, { property: 'og:description', content: t('privacy.lead') }, { property: 'og:type', content: 'website' }, ...socialImage('natural-clock', locale.value, t('welcome.meta.title'))] });
 </script>
 
 <style scoped>

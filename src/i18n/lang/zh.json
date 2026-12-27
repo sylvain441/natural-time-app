@@ -155,7 +155,6 @@
     "meta": {
       "title": "自然时间 - 一种受自然启发的全新计时方式",
       "description": "发现并理解与太阳同步的 360° 自然时钟，以及 13 月 28 天的螺旋日历",
-      "ogImage": "https://naturaltime.app/natural-time-social-zh.jpg",
       "ogUrl": "https://naturaltime.app/zh/"
     }
   },
@@ -239,7 +238,6 @@
     "meta": {
       "description": "探索 360° 自然时钟，按照太阳在天空中的运行缓慢旋转",
       "title": "自然时间时钟——与太阳同步的单指针",
-      "ogImage": "https://naturaltime.app/natural-time-social-en.jpg",
       "ogUrl": "https://naturaltime.app/zh/ziran-shijian-shizhong/"
     },
     "timeTravel": {
@@ -310,7 +308,6 @@
     "meta": {
       "title": "13 月螺旋——自然时间——对公历的自然替代",
       "description": "探索优雅的 13 月 28 天螺旋，取代我们不规则的 12 个月历法",
-      "ogImage": "https://naturaltime.app/natural-time-social-en.jpg",
       "ogUrl": "https://naturaltime.app/zh/13-yue-luoxuan/"
     },
     "timeTravel": {

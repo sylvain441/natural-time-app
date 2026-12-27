@@ -204,6 +204,8 @@ const routes = [
       }
     }
   },
+  // The images of shared links, to photograph: scripts/social.mjs
+  ...(import.meta.env.DEV ? AVAILABLE_LANGUAGES.map(lang => ({ path: `/${lang}/lab/social/:page`, name: `lab-social-${lang}`, component: () => import('../views/SocialCard.vue'), meta: { locale: lang } })) : []),
   // Labo du tutoriel (chapitre 1), hors SSG, français seulement
   {
     path: '/lab/tutoriel',

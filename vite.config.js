@@ -216,6 +216,7 @@ export default defineConfig({
         // Exclude language-specific HTML files from precaching (but keep startpwa)
         // Automatically generated from AVAILABLE_LANGUAGES config
         globIgnores: [
+          'social/**', // seen by the sites where a link is shared, never by a visitor
           // Exclude language root pages (e.g., fr/index.html, de/index.html)
           ...AVAILABLE_LANGUAGES.map(lang => `${lang}/index.html`),
           // Exclude all HTML files in language directories (e.g., fr/**/*.html)

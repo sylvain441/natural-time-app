@@ -21,7 +21,7 @@ export const createApp = ViteSSG(
     routes: router.options.routes,
     scrollBehavior,
   },
-  async ({ app, router, initialState, head }) => {
+  async ({ app, router, initialState }) => {
 
     const pinia = createPinia();
     if(!import.meta.env.SSR) {
@@ -40,38 +40,6 @@ export const createApp = ViteSSG(
       await ensureLocaleMessages(lang);
       await ensureLocaleMessages(DEFAULT_LANGUAGE);
       i18n.global.locale.value = lang;
-      head.htmlAttrs = { lang };
-      head.title = i18n.global.t('welcome.meta.title');
-      head.meta = head.meta || [];
-      head.meta.push({
-        name: 'description',
-        content: i18n.global.t('welcome.meta.description')
-      });
-      
-      head.meta.push({
-        property: 'og:title',
-        content: i18n.global.t('welcome.meta.title')
-      });
-      head.meta.push({
-        property: 'og:description',
-        content: i18n.global.t('welcome.meta.description')
-      });
-      head.meta.push({
-        property: 'og:image',
-        content: i18n.global.t('welcome.meta.ogImage')
-      });
-      head.meta.push({
-        property: 'og:url',
-        content: i18n.global.t('welcome.meta.ogUrl')
-      });
-      head.meta.push({
-        property: 'og:type',
-        content: 'website'
-      });
-      head.meta.push({
-        name: 'twitter:card',
-        content: 'summary_large_image'
-      });
     } else {
       pinia.state.value = initialState.pinia || {}
     }

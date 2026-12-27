@@ -60,6 +60,7 @@
 				:class="[
 					'fixed top-20 left-1/2 -translate-x-1/2 z-50 shadow-lg rounded-lg overflow-hidden max-w-sm px-4 py-3',
 					geolocationNotification.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+import { socialImage } from '@/utils/socialImage';
 				]">
 				<p class="text-sm font-medium flex items-center gap-2">
 					<span v-if="geolocationNotification.type === 'success'">✓</span>
@@ -324,7 +325,6 @@ const clockRise = computed(() => showsInfo.value ? '2.1vh' : clockTutorialMode.v
 // SEO Meta tags - MOVED AFTER context is defined
 const metaTitle = i18n.t('clock.meta.title');
 const metaDescription = i18n.t('clock.meta.description');
-const metaOgImage = i18n.t('clock.meta.ogImage');
 const metaOgUrl = i18n.t('clock.meta.ogUrl');
 
 const pageTitle = computed(() => {
@@ -340,10 +340,9 @@ useHead({
 		{ name: 'description', content: metaDescription },
 		{ property: 'og:title', content: metaTitle },
 		{ property: 'og:description', content: metaDescription },
-		{ property: 'og:image', content: metaOgImage },
 		{ property: 'og:url', content: metaOgUrl },
 		{ property: 'og:type', content: 'website' },
-		{ name: 'twitter:card', content: 'summary_large_image' },
+		...socialImage('natural-clock', i18n.locale.value, metaTitle),
 	],
 });
 
