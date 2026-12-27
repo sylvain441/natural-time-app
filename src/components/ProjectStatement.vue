@@ -8,7 +8,7 @@
         <div class="project-statement__disc-in">
           <p class="project-statement__kicker">{{ $t('welcome.commons.kicker') }}</p>
           <h2 class="project-statement__lead">{{ $t('welcome.commons.lead') }}</h2>
-          <p class="project-statement__statement"><template v-for="(part, i) in statement" :key="i"><span v-if="part.marked" class="project-statement__highlight">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></p>
+          <p class="project-statement__statement"><template v-for="(part, i) in statement" :key="i"><span v-if="part.mark" :class="`project-statement__${part.mark}`">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></p>
 
           <a class="project-statement__cta"
              href="https://github.com/sylvain441/natural-time"
@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <PaperTexture class="project-statement__paper" :opacity="0.42" blend="multiply" :seed="77" />
+    <PaperTexture class="project-statement__paper" :opacity="0.24" blend="multiply" :seed="77" />
   </section>
 </template>
 
@@ -57,18 +57,19 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PaperTexture from '@/components/PaperTexture.vue';
+import '@fontsource/playfair-display/900.css';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 
 const { t } = useI18n();
 
-// The sentence is one translated string carrying its own emphasis and, where a
-// translation wants to set them, its own line breaks. Splitting on the capture
-// group leaves the emphasised runs on the odd indices.
+// The sentence is one translated string carrying its own emphasis, **highlighted** or __underlined__, and, where a
+// translation wants to set them, its own line breaks.
+const MARKS = { '**': 'highlight', '__': 'underline' };
 const statement = computed(() =>
   t('welcome.commons.statement')
-    .split(/\*\*(.+?)\*\*/g)
-    .map((text, i) => ({ text, marked: i % 2 === 1 }))
+    .split(/(\*\*.+?\*\*|__.+?__)/g)
+    .map(text => MARKS[text.slice(0, 2)] ? { text: text.slice(2, -2), mark: MARKS[text.slice(0, 2)] } : { text })
 );
 </script>
 
@@ -80,25 +81,19 @@ const statement = computed(() =>
   padding: clamp(4rem, 9vw, 7rem) 1.5rem clamp(4rem, 8vw, 6rem);
   font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-  --project-statement-page: #0A1120;
   --project-statement-ink: #EAEFF7;
   --project-statement-soft: #8D9AAE;
 
   --project-statement-edge: 234 239 247;
 
-  --project-statement-disc: #FFCC3D;
+  --project-statement-disc: #F3C843; /* the plate of the first screen, hung at night */
   --project-statement-disc-ink: #16140F;
 }
 
-/* Three layers instead of a flat ramp: light falling from the top edge, a
-   vignette closing the foot, and the base gradient underneath. */
+/* The wall of the first screen, at night, its light around the plate */
 .project-statement__ground {
   position: absolute; inset: 0; z-index: 0;
-
-  background:
-    radial-gradient(120% 70% at 50% 0%, rgb(190 214 255 / .07) 0%, rgb(190 214 255 / 0) 62%),
-    radial-gradient(100% 55% at 50% 100%, rgb(0 0 0 / .32) 0%, rgb(0 0 0 / 0) 72%),
-    linear-gradient(180deg, #101827 0%, var(--project-statement-page) 52%, #070B14 100%);
+  background: radial-gradient(circle at 50% min(23rem, 60vw), #2B415A, #1A2A3E 24rem, #0C1522 52rem);
 }
 
 .project-statement__paper {
@@ -121,25 +116,12 @@ const statement = computed(() =>
   margin: 0 auto;
   border-radius: 50%;
   background: var(--project-statement-disc);
+  box-shadow: inset 1px -1px 1px rgb(120 78 10 / .25), inset -1px 1px 1px rgb(255 255 255 / .55), -.7rem .95rem .5rem -.1rem rgb(5 10 20 / .42), -1.6rem 2.2rem 3rem rgb(5 10 20 / .4); /* the lamp is up on the right */
   display: grid;
   place-items: center;
   color: var(--project-statement-disc-ink);
 
   container-type: inline-size;
-}
-
-/* The disc bleeds a warm halo, which keeps it from looking like a sticker */
-.project-statement__disc::before {
-  content: "";
-  position: absolute;
-  inset: -16%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side,
-    rgb(255 204 61 / .17) 0%,
-    rgb(255 204 61 / .07) 52%,
-    rgb(255 204 61 / 0) 78%);
-  pointer-events: none;
 }
 
 /* Wide enough to hold the longest hand-set line of the statement; the lines
@@ -161,10 +143,8 @@ const statement = computed(() =>
 }
 
 .project-statement__lead {
-  font-weight: 500;
-  font-size: 3.4cqi;
-  line-height: 1.45;
-  color: rgb(22 20 15 / .62);
+  font: 900 5.9cqi/1.14 'Playfair Display', Georgia, serif;
+  letter-spacing: -.02em;
 }
 
 /* A translation may hand-set its own line breaks to sit well in the circle
@@ -173,7 +153,7 @@ const statement = computed(() =>
 .project-statement__statement {
   margin-top: 3cqi;
   font-weight: 400;
-  font-size: 4.2cqi;
+  font-size: 3.9cqi;
   line-height: 1.5;
   white-space: pre-line;
 }
@@ -197,6 +177,8 @@ const statement = computed(() =>
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+/* The thick stroke of the leaflet: behind the feet of the letters */
+.project-statement__underline { padding: 0 .14em; margin: 0 -.14em; background: linear-gradient(#FFF 0 0) 0 100% / 100% .44em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 .project-statement__cta {
   display: inline-flex;
@@ -206,15 +188,14 @@ const statement = computed(() =>
 
   padding: max(.55rem, 1.5cqi) max(1.05rem, 3.3cqi);
 
-  background: #FFFFFF;
-  border: 1px solid rgb(22 20 15 / .08);
+  background: #1A1917;
   border-radius: 999px;
   font-size: max(.76rem, 2.7cqi);
   font-weight: 500;
   line-height: 1.2;
-  color: var(--project-statement-disc-ink);
+  color: #F0C43F;
   white-space: nowrap;
-  transition: background-color .25s ease, border-color .25s ease;
+  transition: transform .25s ease;
 }
 .project-statement__mark {
   width: 1.15em; height: 1.15em;
@@ -222,8 +203,7 @@ const statement = computed(() =>
   margin-right: -.1em;
 }
 .project-statement__cta:hover, .project-statement__cta:focus-visible {
-  background: #FFFDF7;
-  border-color: rgb(22 20 15 / .3);
+  transform: translateY(-2px);
 }
 
 @media (max-width: 480px) {
@@ -306,13 +286,13 @@ const statement = computed(() =>
 .project-statement__pill:focus-visible .project-statement__pill-arrow { transform: translateX(2px); }
 
 .project-statement__pill-solid {
-  background: #FFFFFF;
-  border-color: rgb(255 255 255 / .9);
+  background: #F0C43F;
+  border-color: #F0C43F;
   color: var(--project-statement-disc-ink);
 }
 .project-statement__pill-solid:hover, .project-statement__pill-solid:focus-visible {
-  background: #FFFDF7;
-  border-color: #FFFFFF;
+  background: #F6D163;
+  border-color: #F6D163;
 }
 
 /* Past this width the two blocks read as one long ribbon under the disc: they
