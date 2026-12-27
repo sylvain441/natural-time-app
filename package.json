@@ -6,6 +6,7 @@
     "build": "vite-ssg build",
     "check:i18n": "node scripts/check-i18n.mjs",
     "social": "node scripts/social.mjs",
+    "icons": "node scripts/icons.mjs",
     "preview": "vite preview --port 5050",
     "deploy": "gh-pages -d dist"
   },

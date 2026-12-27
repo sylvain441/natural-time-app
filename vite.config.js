@@ -320,9 +320,15 @@ export default defineConfig({
             purpose: 'any'  
           },
           {
-            src: 'naturaltime-maskable-512x512.jpg',
+            src: 'naturaltime-maskable-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable'
+          },
+          {
+            src: 'naturaltime-maskable-512x512.png',
             sizes: '512x512',
-            type: 'image/jpeg',
+            type: 'image/png',
             purpose: 'maskable'
           }
         ]
