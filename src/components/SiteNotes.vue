@@ -75,7 +75,7 @@ const title = computed(() => ({
 
 const named = (name, latitude, longitude) => `${name || `${Number(latitude).toFixed(2)}°, ${Number(longitude).toFixed(2)}°`} · ${new NaturalDate(Date.now(), longitude).toLongitudeString()}`;
 
-// What is new in this version, if there is something to say: update.v2_7, and a link to go further
+// What is new in this version, if there is something to say: update.v2_8, and a link to go further
 const NEWS = `update.v${version.split('.').slice(0, 2).join('_')}`;
 const news = (part = '') => te(NEWS + part) ? t(NEWS + part) : '';
 

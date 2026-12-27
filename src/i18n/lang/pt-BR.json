@@ -309,7 +309,7 @@
   "notFound": { "title": "404", "message": "Ops! Página não encontrada.", "button": "Voltar ao início" },
   "update": {
     "title": "Aplicativo atualizado!",
-    "v2_7": "✨ Uma página inicial totalmente nova apresenta o relógio natural e a espiral de 13 luas, com uma seção de perguntas frequentes completamente reformulada."
+    "v2_8": "O site está de cara nova."
   },
   "common": { "loading": "Carregando…", "confirmReset": "Tem certeza de que deseja limpar todos os dados salvos?" }
 }

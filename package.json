@@ -1,6 +1,6 @@
 {
   "name": "natural-time",
-  "version": "2.7.2",
+  "version": "2.8.0",
   "scripts": {
     "dev": "vite",
     "build": "vite-ssg build",
