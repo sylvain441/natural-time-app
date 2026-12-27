@@ -403,9 +403,6 @@
       },
       "routeLocation": {
         "title": "Hangi konum kullanılmalı?",
-        "description": "Bu bağlantı, ayarlarında kayıtlı olandan farklı bir konum ayarlamayı öneriyor.",
-        "linkLabel": "Bağlantının istediği konum",
-        "savedLabel": "Kayıtlı konum",
         "keepSavedButton": "Kayıtlı konumu koru",
         "updateButton": "Bağlantı konumunu kullan"
       },
@@ -463,22 +460,6 @@
       "faq": "Sıkça sorulan sorular",
       "specialMode": "Özel mod",
       "timeTravel": "Zaman yolculuğu"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS konumu değişti. Güncellensin mi?",
-        "ignoreButton": "Bugün yoksay",
-        "updateButton": "Evet",
-        "dismissButton": "Hayır"
-      },
-      "routeLocation": {
-        "title": "Hangi konum kullanılmalı?",
-        "description": "Bu bağlantı, ayarlarında kayıtlı olandan farklı bir konum ayarlamayı öneriyor.",
-        "linkLabel": "Bağlantının istediği konum",
-        "savedLabel": "Kayıtlı konum",
-        "keepSavedButton": "Kayıtlı konumu koru",
-        "updateButton": "Bağlantı konumunu kullan"
-      }
     }
   },
   "faq": {

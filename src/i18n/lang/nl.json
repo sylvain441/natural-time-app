@@ -386,9 +386,6 @@
       },
       "routeLocation": {
         "title": "Welke locatie moet worden gebruikt?",
-        "description": "Deze link stelt een andere locatie voor dan de locatie die in je instellingen is opgeslagen.",
-        "linkLabel": "Locatie uit de link",
-        "savedLabel": "Opgeslagen locatie",
         "keepSavedButton": "Opgeslagen locatie behouden",
         "updateButton": "Locatie uit de link gebruiken"
       },
@@ -446,22 +443,6 @@
       "faq": "Veelgestelde vragen",
       "specialMode": "Speciale modus",
       "timeTravel": "Tijdreis"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS-positie gewijzigd. Bijwerken?",
-        "ignoreButton": "Vandaag negeren",
-        "updateButton": "Ja",
-        "dismissButton": "Nee"
-      },
-      "routeLocation": {
-        "title": "Welke locatie moet worden gebruikt?",
-        "description": "Deze link stelt een andere locatie voor dan de locatie die in je instellingen is opgeslagen.",
-        "linkLabel": "Locatie uit de link",
-        "savedLabel": "Opgeslagen locatie",
-        "keepSavedButton": "Opgeslagen locatie behouden",
-        "updateButton": "Locatie uit de link gebruiken"
-      }
     }
   },
   "faq": {

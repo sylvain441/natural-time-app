@@ -382,9 +382,6 @@
       },
       "routeLocation": {
         "title": "Hvaða staðsetningu á að nota?",
-        "description": "Þessi hlekkur leggur til aðra staðsetningu en þá sem er vistuð í stillingunum þínum.",
-        "linkLabel": "Staðsetning sem hlekkurinn biður um",
-        "savedLabel": "Vistuð staðsetning",
         "keepSavedButton": "Halda vistuðu staðsetningunni",
         "updateButton": "Nota staðsetningu hlekksins"
       },
@@ -442,22 +439,6 @@
       "faq": "Algengar spurningar",
       "specialMode": "Sérstök stilling",
       "timeTravel": "Tímaferð"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS staðsetning breytt. Uppfæra?",
-        "ignoreButton": "Hunsa í dag",
-        "updateButton": "Já",
-        "dismissButton": "Nei"
-      },
-      "routeLocation": {
-        "title": "Hvaða staðsetningu á að nota?",
-        "description": "Þessi hlekkur leggur til aðra staðsetningu en þá sem er vistuð í stillingunum þínum.",
-        "linkLabel": "Staðsetning sem hlekkurinn biður um",
-        "savedLabel": "Vistuð staðsetning",
-        "keepSavedButton": "Halda vistuðu staðsetningunni",
-        "updateButton": "Nota staðsetningu hlekksins"
-      }
     }
   },
   "faq": {

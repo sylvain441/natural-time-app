@@ -1,6 +1,6 @@
 import { registerSW } from 'virtual:pwa-register'
 import { version } from '../../package.json'
-import { showUpdateNotification } from '@/utils/notificationManager'
+import { isUpdated } from '@/utils/notes'
 
 /**
  * Compares two semantic version strings to determine if there's a major or minor version bump
@@ -33,30 +33,6 @@ function migrateData(oldVersion, newVersion) {
   // localStorage.removeItem('configStore')
   // localStorage.removeItem('contextStore')
   console.log('Migrating data from', oldVersion, 'to', newVersion);
-}
-
-/**
- * Shows the update notification
- * @param {string} storedVersion - The previously stored version
- */
-async function showUpdateNotificationInternal(storedVersion) {
-  console.log(`Showing update notification for update from ${storedVersion} to ${version}`);
-  
-  try {
-    // Handle migration before showing notification
-    migrateData(storedVersion, version);
-    
-    const i18n = (await import('../i18n/i18n')).default;
-    await showUpdateNotification({ fromVersion: storedVersion }, i18n);
-    
-    // Store the new version after showing the notification
-    localStorage.setItem('appVersion', version);
-    // Updated version in localStorage
-  } catch (error) {
-    console.error('Failed to show update notification:', error);
-    // Still update the version even if notification fails
-    localStorage.setItem('appVersion', version);
-  }
 }
 
 export function initializePWA() {
@@ -97,15 +73,9 @@ export function initializePWA() {
     
     // Handle version changes
     if (storedVersion && storedVersion !== version) {
-      if (isSignificantUpdate(storedVersion, version)) {
-        // Significant version change detected
-        showUpdateNotificationInternal(storedVersion);
-      } else {
-        // Minor version change - just migrate and update version without notification
-        // Minor version update, no notification needed
-        migrateData(storedVersion, version);
-        localStorage.setItem('appVersion', version);
-      }
+      migrateData(storedVersion, version);
+      localStorage.setItem('appVersion', version);
+      if (isSignificantUpdate(storedVersion, version)) isUpdated.value = true; // said by SiteNotes.vue
     }
   }
 

@@ -288,9 +288,6 @@
       "geolocation": { "title": "检测到新位置", "ignoreButton": "忽略", "updateButton": "更新" },
       "routeLocation": {
         "title": "应使用哪个位置？",
-        "description": "此链接建议设置一个不同于你设置中已保存位置的位置。",
-        "linkLabel": "链接请求的位置",
-        "savedLabel": "已保存的位置",
         "keepSavedButton": "保留已保存的位置",
         "updateButton": "使用链接位置"
       },
@@ -333,22 +330,6 @@
       "faq": "常见问题",
       "specialMode": "特殊模式",
       "timeTravel": "时间旅行"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS 位置已更改。更新？",
-        "ignoreButton": "今天忽略",
-        "updateButton": "是",
-        "dismissButton": "否"
-      },
-      "routeLocation": {
-        "title": "应使用哪个位置？",
-        "description": "此链接建议设置一个不同于你设置中已保存位置的位置。",
-        "linkLabel": "链接请求的位置",
-        "savedLabel": "已保存的位置",
-        "keepSavedButton": "保留已保存的位置",
-        "updateButton": "使用链接位置"
-      }
     }
   },
   "faq": { "title": "常见问题", "subtitle": "全面了解自然时间", "boardTitle": "差异一览", "inProgress": "（编写中）" },

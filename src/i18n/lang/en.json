@@ -366,9 +366,6 @@
       },
       "routeLocation": {
         "title": "Which location should be used?",
-        "description": "This link proposes setting a different location from the one saved in your settings.",
-        "linkLabel": "Location requested by the link",
-        "savedLabel": "Saved location",
         "keepSavedButton": "Keep the saved location",
         "updateButton": "Use the link location"
       },
@@ -422,22 +419,6 @@
       "tutorialStep": "Tutorial",
       "configureButton": "Configure",
       "skipWelcomeButton": "Skip"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS position changed. Update?",
-        "ignoreButton": "Ignore today",
-        "updateButton": "Yes",
-        "dismissButton": "No"
-      },
-      "routeLocation": {
-        "title": "Which location should be used?",
-        "description": "This link proposes setting a different location from the one saved in your settings.",
-        "linkLabel": "Location requested by the link",
-        "savedLabel": "Saved location",
-        "keepSavedButton": "Keep the saved location",
-        "updateButton": "Use the link location"
-      }
     }
   },
   "faq": {

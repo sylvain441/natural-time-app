@@ -403,9 +403,6 @@
       },
       "routeLocation": {
         "title": "Nên dùng vị trí nào?",
-        "description": "Liên kết này đề xuất đặt một vị trí khác với vị trí đã lưu trong cài đặt của bạn.",
-        "linkLabel": "Vị trí do liên kết yêu cầu",
-        "savedLabel": "Vị trí đã lưu",
         "keepSavedButton": "Giữ vị trí đã lưu",
         "updateButton": "Dùng vị trí từ liên kết"
       },
@@ -463,22 +460,6 @@
       "faq": "Câu hỏi thường gặp",
       "specialMode": "Chế độ đặc biệt",
       "timeTravel": "Du hành thời gian"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "Vị trí GPS đã thay đổi. Cập nhật?",
-        "ignoreButton": "Bỏ qua hôm nay",
-        "updateButton": "Có",
-        "dismissButton": "Không"
-      },
-      "routeLocation": {
-        "title": "Nên dùng vị trí nào?",
-        "description": "Liên kết này đề xuất đặt một vị trí khác với vị trí đã lưu trong cài đặt của bạn.",
-        "linkLabel": "Vị trí do liên kết yêu cầu",
-        "savedLabel": "Vị trí đã lưu",
-        "keepSavedButton": "Giữ vị trí đã lưu",
-        "updateButton": "Dùng vị trí từ liên kết"
-      }
     }
   },
   "faq": {

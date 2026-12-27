@@ -342,9 +342,6 @@
       "geolocation": { "title": "Nueva ubicación detectada", "ignoreButton": "Ignorar", "updateButton": "Actualizar" },
       "routeLocation": {
         "title": "¿Qué ubicación se debe usar?",
-        "description": "Este enlace propone definir una ubicación distinta de la guardada en tus ajustes.",
-        "linkLabel": "Ubicación solicitada por el enlace",
-        "savedLabel": "Ubicación guardada",
         "keepSavedButton": "Mantener la ubicación guardada",
         "updateButton": "Usar la ubicación del enlace"
       },
@@ -362,8 +359,7 @@
     },
     "timeTravel": { "title": "Viaje en el tiempo", "speedSelector": "Velocidad de viaje", "resetButton": "Restablecer", "exitButton": "Salir del viaje", "speeds": [ { "label": "1 día" }, { "label": "1 semana" }, { "label": "1 luna" } ] },
     "tutorial": { "startButton": "Iniciar tutorial", "skipButton": "Saltar tutorial", "tutorialStep": "Tutorial", "configureButton": "Configurar", "skipWelcomeButton": "Saltar" },
-    "menu": { "settings": "Ajustes", "locationPicker": "Elegir ubicación", "viewMode": { "spiralTitle": "Mostrar en espiral", "verticalTitle": "Mostrar en vertical" }, "understanding": "Comprender", "startTutorial": "Iniciar tutorial", "faq": "Preguntas frecuentes", "specialMode": "Modo especial", "timeTravel": "Viaje en el tiempo" },
-    "notifications": { "geolocation": { "title": "Posición GPS cambiada. ¿Actualizar?", "ignoreButton": "Ignorar hoy", "updateButton": "Sí", "dismissButton": "No" }, "routeLocation": {"title":"¿Qué ubicación se debe usar?","description":"Este enlace propone definir una ubicación distinta de la guardada en tus ajustes.","linkLabel":"Ubicación solicitada por el enlace","savedLabel":"Ubicación guardada","keepSavedButton":"Mantener la ubicación guardada","updateButton":"Usar la ubicación del enlace"} }
+    "menu": { "settings": "Ajustes", "locationPicker": "Elegir ubicación", "viewMode": { "spiralTitle": "Mostrar en espiral", "verticalTitle": "Mostrar en vertical" }, "understanding": "Comprender", "startTutorial": "Iniciar tutorial", "faq": "Preguntas frecuentes", "specialMode": "Modo especial", "timeTravel": "Viaje en el tiempo" }
   },
   "faq": { "title": "Preguntas frecuentes", "subtitle": "Comprender el tiempo natural", "boardTitle": "La diferencia en breve", "inProgress": "(En preparación)" },
   "locationPicker": {

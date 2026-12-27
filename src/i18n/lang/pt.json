@@ -271,9 +271,6 @@
       "geolocation": { "title": "Nova localização detetada", "ignoreButton": "Ignorar", "updateButton": "Atualizar" },
       "routeLocation": {
         "title": "Que localização deve ser usada?",
-        "description": "Este link propõe definir uma localização diferente da guardada nas tuas definições.",
-        "linkLabel": "Localização pedida pelo link",
-        "savedLabel": "Localização guardada",
         "keepSavedButton": "Manter a localização guardada",
         "updateButton": "Usar a localização do link"
       },
@@ -316,22 +313,6 @@
       "faq": "Perguntas frequentes",
       "specialMode": "Modo especial",
       "timeTravel": "Viagem no tempo"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "Posição GPS alterada. Atualizar?",
-        "ignoreButton": "Ignorar hoje",
-        "updateButton": "Sim",
-        "dismissButton": "Não"
-      },
-      "routeLocation": {
-        "title": "Que localização deve ser usada?",
-        "description": "Este link propõe definir uma localização diferente da guardada nas tuas definições.",
-        "linkLabel": "Localização pedida pelo link",
-        "savedLabel": "Localização guardada",
-        "keepSavedButton": "Manter a localização guardada",
-        "updateButton": "Usar a localização do link"
-      }
     }
   },
   "faq": { "title": "Perguntas frequentes", "subtitle": "Compreender o tempo natural", "boardTitle": "A diferença em resumo", "inProgress": "(Em preparação)" },

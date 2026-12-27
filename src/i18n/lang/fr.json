@@ -366,9 +366,6 @@
       },
       "routeLocation": {
         "title": "Quelle position utiliser ?",
-        "description": "Le lien propose de définir une position différente de celle enregistrée dans vos paramètres.",
-        "linkLabel": "Position demandée par le lien",
-        "savedLabel": "Position enregistrée",
         "keepSavedButton": "Garder la position enregistrée",
         "updateButton": "Utiliser la position du lien"
       },
@@ -422,22 +419,6 @@
       "tutorialStep": "Tutoriel",
       "configureButton": "Configurer",
       "skipWelcomeButton": "Passer"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "Position GPS modifiée. Mettre à jour ?",
-        "ignoreButton": "Ignorer aujourd'hui",
-        "updateButton": "Oui",
-        "dismissButton": "Non"
-      },
-      "routeLocation": {
-        "title": "Quelle position utiliser ?",
-        "description": "Le lien propose de définir une position différente de celle enregistrée dans vos paramètres.",
-        "linkLabel": "Position demandée par le lien",
-        "savedLabel": "Position enregistrée",
-        "keepSavedButton": "Garder la position enregistrée",
-        "updateButton": "Utiliser la position du lien"
-      }
     }
   },
   "faq": {

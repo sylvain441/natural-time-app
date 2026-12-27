@@ -403,9 +403,6 @@
       },
       "routeLocation": {
         "title": "Cili vendndodhje duhet përdorur?",
-        "description": "Kjo lidhje propozon një vendndodhje tjetër nga ajo e ruajtur te cilësimet.",
-        "linkLabel": "Vendndodhja e kërkuar nga lidhja",
-        "savedLabel": "Vendndodhja e ruajtur",
         "keepSavedButton": "Mbaj vendndodhjen e ruajtur",
         "updateButton": "Përdor vendndodhjen e lidhjes"
       },
@@ -463,22 +460,6 @@
       "faq": "Pyetjet e bëra shpesh",
       "specialMode": "Mënyra speciale",
       "timeTravel": "Udhëtim në kohë"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "Pozicioni GPS ndryshoi. Përditëso?",
-        "ignoreButton": "Injoro sot",
-        "updateButton": "Po",
-        "dismissButton": "Jo"
-      },
-      "routeLocation": {
-        "title": "Cili vendndodhje duhet përdorur?",
-        "description": "Kjo lidhje propozon një vendndodhje tjetër nga ajo e ruajtur te cilësimet.",
-        "linkLabel": "Vendndodhja e kërkuar nga lidhja",
-        "savedLabel": "Vendndodhja e ruajtur",
-        "keepSavedButton": "Mbaj vendndodhjen e ruajtur",
-        "updateButton": "Përdor vendndodhjen e lidhjes"
-      }
     }
   },
   "faq": {

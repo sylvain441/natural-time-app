@@ -382,9 +382,6 @@
       },
       "routeLocation": {
         "title": "Której lokalizacji użyć?",
-        "description": "Ten link proponuje ustawienie innej lokalizacji niż zapisana w ustawieniach.",
-        "linkLabel": "Lokalizacja z linku",
-        "savedLabel": "Zapisana lokalizacja",
         "keepSavedButton": "Zachowaj zapisaną lokalizację",
         "updateButton": "Użyj lokalizacji z linku"
       },
@@ -442,22 +439,6 @@
       "faq": "Często zadawane pytania",
       "specialMode": "Tryb specjalny",
       "timeTravel": "Podróż w czasie"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "Pozycja GPS się zmieniła. Zaktualizować?",
-        "ignoreButton": "Ignoruj dzisiaj",
-        "updateButton": "Tak",
-        "dismissButton": "Nie"
-      },
-      "routeLocation": {
-        "title": "Której lokalizacji użyć?",
-        "description": "Ten link proponuje ustawienie innej lokalizacji niż zapisana w ustawieniach.",
-        "linkLabel": "Lokalizacja z linku",
-        "savedLabel": "Zapisana lokalizacja",
-        "keepSavedButton": "Zachowaj zapisaną lokalizację",
-        "updateButton": "Użyj lokalizacji z linku"
-      }
     }
   },
   "faq": {

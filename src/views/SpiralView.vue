@@ -27,59 +27,13 @@
 			<FAQAccordion v-if="spiralActivePanel === AVAILABLE_PANELS.faq" :chapter="3" />
 			<LocationPicker v-else view-type="spiral" @save="() => { spiralActivePanel = null; spiralWelcomeMode = false; }" />
 		</SidePanel>
-
-  <!-- NOTIFICATION: Geolocation refresh result -->
-  <transition name="fade">
-    <div v-if="geolocationNotification"
-      :class="[
-        'fixed top-20 left-1/2 -translate-x-1/2 z-50 shadow-lg rounded-lg overflow-hidden max-w-sm px-4 py-3',
-import { socialImage } from '@/utils/socialImage';
-        geolocationNotification.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-      ]">
-      <p class="text-sm font-medium flex items-center gap-2">
-        <span v-if="geolocationNotification.type === 'success'">✓</span>
-        <span v-else>✗</span>
-        {{ geolocationNotification.message }}
-      </p>
-    </div>
-  </transition>
-
-  <!-- MODAL: URL location differs from saved location -->
-  <RouteLocationModal
-    i18n-namespace="spiral.notifications.routeLocation"
-    highlight-classes="border-nt-cyan-light bg-nt-cyan-light/20"
-    accept-button-classes="bg-nt-cyan-light hover:bg-nt-cyan-lighter" />
-
-  <!-- Update the notification to use context.location -->
-  <transition name="fade">
-    <div v-if="showPositionChangedNotification && shouldShowNotification && spiralActivePanel !== AVAILABLE_PANELS.locationPicker" 
-         class="fixed bottom-[calc(1rem+var(--bar,0px))] right-4 z-50 bg-white shadow-lg rounded-lg overflow-hidden max-w-sm">
-      <div class="p-4">
-        <p class="text-sm text-gray-700 mb-3">{{ $t('spiral.notifications.geolocation.title') }}</p>
-        <div class="flex justify-between space-x-2">
-          <button @click="preventNotificationForOneDay" class="text-xs text-gray-500 hover:text-gray-700 transition-colors duration-200">
-            {{ $t('spiral.notifications.geolocation.ignoreButton') }}
-          </button>
-          <div class="flex space-x-2">
-            <button @click="openPanel(AVAILABLE_PANELS.locationPicker)" 
-                    class="bg-nt-cyan-light text-black text-xs py-1 px-3 rounded-md transition duration-200 ease-in-out hover:bg-nt-cyan-lighter">
-              {{ $t('spiral.notifications.geolocation.updateButton') }}
-            </button>
-            <button @click="closeNotification" 
-                    class="bg-slate-100 text-black text-xs py-1 px-3 rounded-md transition duration-200 ease-in-out hover:bg-slate-200">
-              {{ $t('spiral.notifications.geolocation.dismissButton') }}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </transition>
 	</div>
 </template>
 
 <script setup>
-import { ref, computed, defineAsyncComponent, onMounted, onUnmounted, watch } from 'vue';
+import { ref, computed, defineAsyncComponent, onMounted, watch } from 'vue';
 import { useHead } from '@unhead/vue';
+import { socialImage } from '@/utils/socialImage';
 import { storeToRefs } from 'pinia'
 import { NaturalDate, NaturalSunAltitude, NaturalSunEvents } from 'natural-time-js';
 import { useBarLight } from '@/composables/useBarLight';
@@ -90,6 +44,7 @@ import { DARK_INK, hourWall, plateLight } from '@/utils/hourWall';
 import { useI18n } from 'vue-i18n'
 
 import { useTutorial } from '@/composables/useTutorial';
+import { usePlaceRefresh } from '@/composables/usePlaceRefresh';
 
 // Store imports
 import { useContextStore } from '@/stores/contextStore'
@@ -101,7 +56,6 @@ import HourWall from '@/components/HourWall.vue';
 import SpiralCalendar from '@/components/SpiralCalendar.vue';
 import TutorialWords from '@/components/TutorialWords.vue';
 import SidePanel from '@/components/SidePanel.vue';
-import RouteLocationModal from '@/components/RouteLocationModal.vue';
 
 // Lazy loaded components
 const FAQAccordion = defineAsyncComponent(() => import('@/components/FAQAccordion.vue'));
@@ -146,68 +100,8 @@ useHead({
 });
 
 // Refs and computed properties
-let { latitude, longitude, location, currentTime, geolocationNotificationDismissedAt, positionChanged, enableGeolocation, geolocationStatus } = storeToRefs(contextStore);
-let showPositionChangedNotification = ref(false);
-const isRefreshingGeolocation = ref(false);
-
-// Location icons visibility (show on mouse move / touch, hide after delay)
-const showLocationIcons = ref(false);
-let hideIconsTimeout = null;
-const ICONS_HIDE_DELAY = 5000; // 5 seconds
-
-const showIcons = () => {
-  showLocationIcons.value = true;
-  if (hideIconsTimeout) {
-    clearTimeout(hideIconsTimeout);
-  }
-  hideIconsTimeout = setTimeout(() => {
-    showLocationIcons.value = false;
-  }, ICONS_HIDE_DELAY);
-};
-
-const handleMouseMove = () => {
-  showIcons();
-};
-
-const handleTouchStart = () => {
-  showIcons();
-};
-
-// Geolocation notification
-const geolocationNotification = ref(null); // { type: 'success' | 'error', message: string }
-let geolocationNotificationTimeout = null;
-
-const showGeolocationNotification = (type, message) => {
-  geolocationNotification.value = { type, message };
-  if (geolocationNotificationTimeout) {
-    clearTimeout(geolocationNotificationTimeout);
-  }
-  geolocationNotificationTimeout = setTimeout(() => {
-    geolocationNotification.value = null;
-  }, 4000);
-};
-
-// Refresh geolocation handler
-const handleRefreshGeolocation = async () => {
-  isRefreshingGeolocation.value = true;
-  await contextStore.refreshGeolocation();
-  isRefreshingGeolocation.value = false;
-  
-  // Show notification based on result
-  if (geolocationStatus.value === 'success') {
-    const placeName = location.value || i18n.t('welcome.title');
-    showGeolocationNotification('success', `${i18n.t('locationPicker.geolocation.updated')}: ${placeName}`);
-  } else if (geolocationStatus.value === 'permission denied') {
-    showGeolocationNotification('error', i18n.t('locationPicker.geolocation.errors.denied'));
-  } else if (geolocationStatus.value === 'position unavailable') {
-    showGeolocationNotification('error', i18n.t('locationPicker.geolocation.errors.unavailable'));
-  } else if (geolocationStatus.value === 'timeout') {
-    showGeolocationNotification('error', i18n.t('locationPicker.geolocation.errors.timeout'));
-  } else if (geolocationStatus.value === 'error') {
-    showGeolocationNotification('error', i18n.t('locationPicker.geolocation.errors.error'));
-  }
-};
-
+let { latitude, longitude, location, currentTime, enableGeolocation } = storeToRefs(contextStore);
+const { isShown: showLocationIcons, isRefreshing: isRefreshingGeolocation, refresh: handleRefreshGeolocation } = usePlaceRefresh();
 
 // Welcome and tutorial: the plate is shown, not used
 const isGuided = computed(() => spiralTutorialMode.value || (spiralWelcomeMode.value && !spiralActivePanel.value));
@@ -237,7 +131,7 @@ const light = computed(() => {
 	const elevation = isGuided.value && trialHour.value === null ? 60 : sunElevation({ naturalDate, sun: { ...NaturalSunAltitude(naturalDate, north), ...NaturalSunEvents(naturalDate, north) } });
 	const { light, top, middle, bottom, inks } = hourWall(elevation, 'moons'), dim = 1 - 0.13 * (1 - smoothstep(-12, 4, elevation));
 	const from = isGuided.value && trialHour.value === null ? undefined : plateLight(elevation, naturalDate.time, context.value.hemisphere);
-	return { wall: light, middle, dim, from, time: from ? naturalDate.time : undefined, inks: Object.fromEntries(Object.entries(inks).map(([place, ink]) => [place, ink === DARK_INK ? '#14262E' : ink])) };
+	return { wall: light, top, middle, bottom, dim, from, time: from ? naturalDate.time : undefined, inks: Object.fromEntries(Object.entries(inks).map(([place, ink]) => [place, ink === DARK_INK ? '#14262E' : ink])) };
 });
 // The same light is the same object: the plate is painted again only when it changes
 let lastFrom;
@@ -248,27 +142,11 @@ useBarLight(() => light.value.inks.top, paper, () => light.value);
 // The present, to compare with, while the page shows another day
 const now = computed(() => spiralTimeTravelMode.value && !isGuided.value ? new NaturalDate(new Date(currentTime.value), longitude.value) : null);
 
-const shouldShowNotification = computed(() => {
-  if (!geolocationNotificationDismissedAt.value) return true;
-  const oneDay = 24 * 60 * 60 * 1000;
-  return (new Date() - new Date(geolocationNotificationDismissedAt.value)) > oneDay;
-});
-
 // Methods
 const openPanel = (panel) => {
   closeTutorial();
   spiralActivePanel.value = panel;
-  closeNotification();
   closeTimeTravel();
-};
-
-const preventNotificationForOneDay = () => {
-  geolocationNotificationDismissedAt.value = new Date().toISOString();
-  closeNotification();
-};
-
-const closeNotification = () => {
-  showPositionChangedNotification.value = false;
 };
 
 const closeTimeTravel = () => {
@@ -291,32 +169,10 @@ onMounted(() => {
   spiralTimeTravelMode.value = false;
   timeDelta.value = 0;
 
-  if (enableGeolocation.value) {
-    // Wait 10 seconds before calculating whether to show the notification
-    setTimeout(() => {
-      if (enableGeolocation.value && positionChanged.value && shouldShowNotification.value) {
-        showPositionChangedNotification.value = true;
-      }
-    }, 10000);
-  }
-  
-  // Add event listeners for location icons visibility
-  document.addEventListener('mousemove', handleMouseMove);
-  document.addEventListener('touchstart', handleTouchStart);
-  
   // Watchers
   watch([() => spiralSkin.value.animationSpeed, () => spiralTimeTravelMode.value], ([newSpeed, newTimeTravelMode]) => {
     document.documentElement.style.setProperty('--nt-animation-speed', newSpeed && !newTimeTravelMode ? `${newSpeed}s` : '0s');
   }, { immediate: true });
-});
-
-onUnmounted(() => {
-  // Remove event listeners for location icons
-  document.removeEventListener('mousemove', handleMouseMove);
-  document.removeEventListener('touchstart', handleTouchStart);
-  if (hideIconsTimeout) {
-    clearTimeout(hideIconsTimeout);
-  }
 });
 
 // Add this method to handle touch events

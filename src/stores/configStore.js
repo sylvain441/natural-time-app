@@ -225,7 +225,6 @@ export const useConfigStore = defineStore('appConfig', () => {
   });
 
   const hemisphereNotificationDismissed = ref(false);
-  const hemisphereNotificationDismissedAt = ref(null);
 
   // A tutorial, a panel, the DIY mode: each has its own way out, the bar of the site leaves. Not from the tutorial of a first visit: it is the page itself, and one may want to go elsewhere
   const asksForAnswer = computed(() => Boolean((clockTutorialMode.value && !clockWelcomeMode.value) || clockDiyMode.value || clockActivePanel.value || (spiralTutorialMode.value && !spiralWelcomeMode.value) || spiralActivePanel.value));
@@ -262,7 +261,6 @@ export const useConfigStore = defineStore('appConfig', () => {
     getTranslatedClockSkin,
     getTranslatedSpiralSkin,
     hemisphereNotificationDismissed,
-    hemisphereNotificationDismissedAt,
     asksForAnswer,
     clearNavigationState,
   };

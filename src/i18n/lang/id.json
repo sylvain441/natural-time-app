@@ -403,9 +403,6 @@
       },
       "routeLocation": {
         "title": "Lokasi mana yang harus digunakan?",
-        "description": "Tautan ini mengusulkan lokasi yang berbeda dari yang tersimpan di pengaturanmu.",
-        "linkLabel": "Lokasi yang diminta tautan",
-        "savedLabel": "Lokasi tersimpan",
         "keepSavedButton": "Pertahankan lokasi tersimpan",
         "updateButton": "Gunakan lokasi dari tautan"
       },
@@ -463,22 +460,6 @@
       "faq": "Pertanyaan yang sering diajukan",
       "specialMode": "Mode khusus",
       "timeTravel": "Perjalanan waktu"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "Posisi GPS berubah. Perbarui?",
-        "ignoreButton": "Abaikan hari ini",
-        "updateButton": "Ya",
-        "dismissButton": "Tidak"
-      },
-      "routeLocation": {
-        "title": "Lokasi mana yang harus digunakan?",
-        "description": "Tautan ini mengusulkan lokasi yang berbeda dari yang tersimpan di pengaturanmu.",
-        "linkLabel": "Lokasi yang diminta tautan",
-        "savedLabel": "Lokasi tersimpan",
-        "keepSavedButton": "Pertahankan lokasi tersimpan",
-        "updateButton": "Gunakan lokasi dari tautan"
-      }
     }
   },
   "faq": {

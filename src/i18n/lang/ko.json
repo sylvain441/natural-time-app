@@ -403,9 +403,6 @@
       },
       "routeLocation": {
         "title": "어떤 위치를 사용할까요?",
-        "description": "이 링크는 설정에 저장된 위치와 다른 위치를 제안합니다.",
-        "linkLabel": "링크에서 요청한 위치",
-        "savedLabel": "저장된 위치",
         "keepSavedButton": "저장된 위치 유지",
         "updateButton": "링크 위치 사용"
       },
@@ -463,22 +460,6 @@
       "faq": "자주 묻는 질문",
       "specialMode": "특수 모드",
       "timeTravel": "시간 여행"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS 위치가 변경되었습니다. 업데이트하시겠습니까?",
-        "ignoreButton": "오늘 무시",
-        "updateButton": "예",
-        "dismissButton": "아니오"
-      },
-      "routeLocation": {
-        "title": "어떤 위치를 사용할까요?",
-        "description": "이 링크는 설정에 저장된 위치와 다른 위치를 제안합니다.",
-        "linkLabel": "링크에서 요청한 위치",
-        "savedLabel": "저장된 위치",
-        "keepSavedButton": "저장된 위치 유지",
-        "updateButton": "링크 위치 사용"
-      }
     }
   },
   "faq": {

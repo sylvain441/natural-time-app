@@ -382,9 +382,6 @@
       },
       "routeLocation": {
         "title": "Mitä sijaintia käytetään?",
-        "description": "Tämä linkki ehdottaa eri sijaintia kuin asetuksiisi tallennettu sijainti.",
-        "linkLabel": "Linkin pyytämä sijainti",
-        "savedLabel": "Tallennettu sijainti",
         "keepSavedButton": "Pidä tallennettu sijainti",
         "updateButton": "Käytä linkin sijaintia"
       },
@@ -442,22 +439,6 @@
       "faq": "Usein kysytyt kysymykset",
       "specialMode": "Erikoistila",
       "timeTravel": "Aikamatkailu"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS-sijainti muuttui. Päivitetäänkö?",
-        "ignoreButton": "Ohita tänään",
-        "updateButton": "Kyllä",
-        "dismissButton": "Ei"
-      },
-      "routeLocation": {
-        "title": "Mitä sijaintia käytetään?",
-        "description": "Tämä linkki ehdottaa eri sijaintia kuin asetuksiisi tallennettu sijainti.",
-        "linkLabel": "Linkin pyytämä sijainti",
-        "savedLabel": "Tallennettu sijainti",
-        "keepSavedButton": "Pidä tallennettu sijainti",
-        "updateButton": "Käytä linkin sijaintia"
-      }
     }
   },
   "faq": {

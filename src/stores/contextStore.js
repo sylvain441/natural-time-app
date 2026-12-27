@@ -60,6 +60,13 @@ export const useContextStore = defineStore('context', () => {
 
 
     initDone.value = true
+    if (enableGeolocation.value) followPlace()
+  }
+
+  // At launch, for one who turned the position on: only where the browser has the permission already, it must not ask again at every opening
+  const followPlace = async () => {
+    const permission = await navigator.permissions?.query({ name: 'geolocation' }).catch(() => null)
+    if (permission?.state === 'granted') getGeolocation()
   }
 
   watch(enableGeolocation, (newValue) => {
@@ -266,9 +273,12 @@ export const useContextStore = defineStore('context', () => {
     newPlaceName.value = null;
   };
 
+  // Ignored for a day: one who goes to and fro is not asked at every opening
   const dismissGeolocationChange = () => {
+    geolocationNotificationDismissedAt.value = new Date().toISOString();
     newPlaceName.value = null;
   };
+  const isGeolocationChangeIgnored = () => Date.now() - new Date(geolocationNotificationDismissedAt.value) < 24 * 60 * 60 * 1000;
 
   // Refresh geolocation and automatically update location
   const refreshGeolocation = async () => {
@@ -335,6 +345,7 @@ export const useContextStore = defineStore('context', () => {
     newPlaceName,
     acceptNewGeolocation,
     dismissGeolocationChange,
+    isGeolocationChangeIgnored,
     refreshGeolocation,
     fetchPlaceNameForCoordinates,
     setRouteLocation,

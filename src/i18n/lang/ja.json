@@ -385,9 +385,6 @@
       },
       "routeLocation": {
         "title": "どの場所を使用しますか？",
-        "description": "このリンクは、設定に保存されている場所とは別の場所を指定しています。",
-        "linkLabel": "リンクが指定した場所",
-        "savedLabel": "保存済みの場所",
         "keepSavedButton": "保存済みの場所を使う",
         "updateButton": "リンクの場所を使う"
       },
@@ -436,22 +433,6 @@
       "faq": "よくある質問",
       "specialMode": "スペシャルモード",
       "timeTravel": "タイムトラベル"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS 位置が変更されました。更新しますか？",
-        "ignoreButton": "今日は無視",
-        "updateButton": "はい",
-        "dismissButton": "いいえ"
-      },
-      "routeLocation": {
-        "title": "どの場所を使用しますか？",
-        "description": "このリンクは、設定に保存されている場所とは別の場所を指定しています。",
-        "linkLabel": "リンクが指定した場所",
-        "savedLabel": "保存済みの場所",
-        "keepSavedButton": "保存済みの場所を使う",
-        "updateButton": "リンクの場所を使う"
-      }
     }
   },
   "faq": {

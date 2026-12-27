@@ -403,9 +403,6 @@
       },
       "routeLocation": {
         "title": "Vilken plats ska användas?",
-        "description": "Den här länken föreslår en annan plats än den som är sparad i dina inställningar.",
-        "linkLabel": "Plats som länken begär",
-        "savedLabel": "Sparad plats",
         "keepSavedButton": "Behåll sparad plats",
         "updateButton": "Använd platsen från länken"
       },
@@ -463,22 +460,6 @@
       "faq": "Vanliga frågor",
       "specialMode": "Specialläge",
       "timeTravel": "Tidsresa"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS-position ändrad. Uppdatera?",
-        "ignoreButton": "Ignorera idag",
-        "updateButton": "Ja",
-        "dismissButton": "Nej"
-      },
-      "routeLocation": {
-        "title": "Vilken plats ska användas?",
-        "description": "Den här länken föreslår en annan plats än den som är sparad i dina inställningar.",
-        "linkLabel": "Plats som länken begär",
-        "savedLabel": "Sparad plats",
-        "keepSavedButton": "Behåll sparad plats",
-        "updateButton": "Använd platsen från länken"
-      }
     }
   },
   "faq": {

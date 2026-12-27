@@ -403,9 +403,6 @@
       },
       "routeLocation": {
         "title": "Hvilken plassering skal brukes?",
-        "description": "Denne lenken foreslår en annen plassering enn den som er lagret i innstillingene dine.",
-        "linkLabel": "Plassering fra lenken",
-        "savedLabel": "Lagret plassering",
         "keepSavedButton": "Behold lagret plassering",
         "updateButton": "Bruk plasseringen fra lenken"
       },
@@ -463,22 +460,6 @@
       "faq": "Ofte stilte spørsmål",
       "specialMode": "Spesialmodus",
       "timeTravel": "Tidsreise"
-    },
-    "notifications": {
-      "geolocation": {
-        "title": "GPS-posisjon endret. Oppdatere?",
-        "ignoreButton": "Ignorer i dag",
-        "updateButton": "Ja",
-        "dismissButton": "Nei"
-      },
-      "routeLocation": {
-        "title": "Hvilken plassering skal brukes?",
-        "description": "Denne lenken foreslår en annen plassering enn den som er lagret i innstillingene dine.",
-        "linkLabel": "Plassering fra lenken",
-        "savedLabel": "Lagret plassering",
-        "keepSavedButton": "Behold lagret plassering",
-        "updateButton": "Bruk plasseringen fra lenken"
-      }
     }
   },
   "faq": {

@@ -53,73 +53,14 @@
 
 		<!-- DIY MODE CLOSE BUTTON -->
 		<button v-if="clockDiyMode && !clockActivePanel" type="button" class="leave" @click="closeDiyMode">{{ $t('clock.diy.exitButton') }}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
-
-		<!-- NOTIFICATION: Geolocation refresh result -->
-		<transition name="fade">
-			<div v-if="geolocationNotification"
-				:class="[
-					'fixed top-20 left-1/2 -translate-x-1/2 z-50 shadow-lg rounded-lg overflow-hidden max-w-sm px-4 py-3',
-					geolocationNotification.type === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-import { socialImage } from '@/utils/socialImage';
-				]">
-				<p class="text-sm font-medium flex items-center gap-2">
-					<span v-if="geolocationNotification.type === 'success'">✓</span>
-					<span v-else>✗</span>
-					{{ geolocationNotification.message }}
-				</p>
-			</div>
-		</transition>
-
-		<!-- MODAL: URL location differs from saved location -->
-		<RouteLocationModal i18n-namespace="clock.notifications.routeLocation" />
-
-		<!-- NOTIFICATION: Geolocation changed -->
-		<transition name="fade">
-			<div v-if="contextStore.newPlaceName && contextStore.positionChanged && clockActivePanel !== AVAILABLE_PANELS.locationPicker"
-				class="fixed bottom-[calc(1rem+var(--bar,0px))] right-4 z-50 bg-white shadow-lg rounded-lg overflow-hidden max-w-sm">
-				<div class="p-4">
-					<p class="text-sm text-gray-700 mb-3">
-						{{ $t('clock.notifications.geolocation.title') }}: <span class="font-semibold">{{ contextStore.newPlaceName }}</span>
-						<span class="text-slate-500 ml-1">({{ new NaturalDate(Date.now(), contextStore.geolocationLongitude).toLongitudeString() }})</span>
-					</p>
-					<div class="flex justify-end space-x-2">
-						<button @click="contextStore.dismissGeolocationChange"
-							class="bg-slate-100 text-black text-xs py-1 px-3 rounded transition duration-200 ease-in-out hover:bg-slate-200">
-							{{ $t('clock.notifications.geolocation.ignoreButton') }}
-						</button>
-						<button @click="contextStore.acceptNewGeolocation"
-							class="bg-nt-yellow-light text-black text-xs py-1 px-3 rounded transition duration-200 ease-in-out hover:bg-nt-yellow-lighter">
-							{{ $t('clock.notifications.geolocation.updateButton') }}
-						</button>
-					</div>
-				</div>
-			</div>
-		</transition>
-
-		<!-- NOTIFICATION: Southern Hemisphere -->
-		<transition name="fade">
-			<div v-if="context.hemisphere === -1 && (!hemisphereNotificationDismissed || shouldShowHemisphereNotification)"
-				class="fixed bottom-[calc(1rem+var(--bar,0px))] left-4 right-4 md:left-4 md:right-auto z-20 bg-white shadow-lg rounded-lg overflow-hidden max-w-sm mx-auto md:mx-0">
-				<div class="p-4">
-					<p class="text-sm text-gray-700 mb-3">
-						🔄 <strong>{{ $t('clock.notifications.southernHemisphere.title') }}:</strong> {{ $t('clock.notifications.southernHemisphere.description') }}
-					</p>
-					<div class="flex justify-end">
-						<button @click="dismissHemisphereNotification"
-							class="bg-slate-100 text-black text-xs py-1 px-3 rounded transition duration-200 ease-in-out hover:bg-slate-200">
-							{{ $t('clock.notifications.southernHemisphere.dismissButton') }}
-						</button>
-					</div>
-				</div>
-			</div>
-		</transition>
 	</div>
 </template>
 
 <script setup>
 // Imports
-import { ref, computed, defineAsyncComponent, onMounted, onUnmounted, watch } from 'vue';
+import { ref, computed, defineAsyncComponent, onMounted, watch } from 'vue';
 import { useHead } from '@unhead/vue';
+import { socialImage } from '@/utils/socialImage';
 import { useRoute, useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia'
 import { NaturalDate } from 'natural-time-js';
@@ -129,6 +70,7 @@ import { evenSun } from '@/utils/evenSun';
 import { clockVariables, sunElevation } from '@/utils/clockLight';
 import { DARK_INK, hourWall } from '@/utils/hourWall';
 import { useBarLight } from '@/composables/useBarLight';
+import { usePlaceRefresh } from '@/composables/usePlaceRefresh';
 import { useMoment } from '@/composables/useMoment';
 import { useTimeTravel } from '@/composables/useTimeTravel';
 import { useTutorial } from '@/composables/useTutorial';
@@ -142,7 +84,6 @@ import ClockComponent from '@/components/ClockComponent.vue';
 import ClockInfo from '@/components/ClockInfo.vue';
 import TutorialWords from '@/components/TutorialWords.vue';
 import SidePanel from '@/components/SidePanel.vue';
-import RouteLocationModal from '@/components/RouteLocationModal.vue';
 
 // Lazy loaded components
 const FAQAccordion = defineAsyncComponent(() => import('@/components/FAQAccordion.vue'));
@@ -159,7 +100,7 @@ const contextStore = useContextStore()
 contextStore.init();
 
 const configStore = useConfigStore()
-const { clockSkin: rawClockSkin, clockWelcomeMode, clockTutorialMode, clockTutorialStepsTotal, clockTutorialCurrentStep, clockTimeTravelMode, clockDiyMode, clockActivePanel, hemisphereNotificationDismissed, hemisphereNotificationDismissedAt } = storeToRefs(configStore);
+const { clockSkin: rawClockSkin, clockWelcomeMode, clockTutorialMode, clockTutorialStepsTotal, clockTutorialCurrentStep, clockTimeTravelMode, clockDiyMode, clockActivePanel } = storeToRefs(configStore);
 
 // I18n setup
 const i18n = useI18n();
@@ -167,67 +108,8 @@ const route = useRoute();
 const router = useRouter();
 
 // Refs and computed properties first
-let { latitude, longitude, location, currentTime, geolocationNotificationDismissedAt, positionChanged, enableGeolocation, geolocationStatus } = storeToRefs(contextStore);
-let showPositionChangedNotification = ref(false);
-const isRefreshingGeolocation = ref(false);
-
-// Location icons visibility (show on mouse move / touch, hide after delay)
-const showLocationIcons = ref(false);
-let hideIconsTimeout = null;
-const ICONS_HIDE_DELAY = 5000; // 5 seconds
-
-const showIcons = () => {
-	showLocationIcons.value = true;
-	if (hideIconsTimeout) {
-		clearTimeout(hideIconsTimeout);
-	}
-	hideIconsTimeout = setTimeout(() => {
-		showLocationIcons.value = false;
-	}, ICONS_HIDE_DELAY);
-};
-
-const handleMouseMove = () => {
-	showIcons();
-};
-
-const handleTouchStart = () => {
-	showIcons();
-};
-
-// Geolocation notification
-const geolocationNotification = ref(null); // { type: 'success' | 'error', message: string }
-let geolocationNotificationTimeout = null;
-
-const showGeolocationNotification = (type, message) => {
-	geolocationNotification.value = { type, message };
-	if (geolocationNotificationTimeout) {
-		clearTimeout(geolocationNotificationTimeout);
-	}
-	geolocationNotificationTimeout = setTimeout(() => {
-		geolocationNotification.value = null;
-	}, 4000);
-};
-
-// Refresh geolocation handler
-const handleRefreshGeolocation = async () => {
-	isRefreshingGeolocation.value = true;
-	await contextStore.refreshGeolocation();
-	isRefreshingGeolocation.value = false;
-
-	// Show notification based on result
-	if (geolocationStatus.value === 'success') {
-		const placeName = location.value || i18n.t('welcome.title');
-		showGeolocationNotification('success', `${i18n.t('locationPicker.geolocation.updated')}: ${placeName}`);
-	} else if (geolocationStatus.value === 'permission denied') {
-		showGeolocationNotification('error', i18n.t('locationPicker.geolocation.errors.denied'));
-	} else if (geolocationStatus.value === 'position unavailable') {
-		showGeolocationNotification('error', i18n.t('locationPicker.geolocation.errors.unavailable'));
-	} else if (geolocationStatus.value === 'timeout') {
-		showGeolocationNotification('error', i18n.t('locationPicker.geolocation.errors.timeout'));
-	} else if (geolocationStatus.value === 'error') {
-		showGeolocationNotification('error', i18n.t('locationPicker.geolocation.errors.error'));
-	}
-};
+let { latitude, longitude, location, currentTime, enableGeolocation } = storeToRefs(contextStore);
+const { isShown: showLocationIcons, isRefreshing: isRefreshingGeolocation, refresh: handleRefreshGeolocation } = usePlaceRefresh();
 
 // Time travel: the finger moves the clock itself, there is no other panel
 // It counts from where the clock is going, not from the image on its way there: two quick clicks must add up.
@@ -346,25 +228,6 @@ useHead({
 	],
 });
 
-// Computed properties
-const shouldShowNotification = computed(() => {
-	if (!geolocationNotificationDismissedAt.value) return true;
-	const oneDay = 24 * 60 * 60 * 1000;
-	return (new Date() - new Date(geolocationNotificationDismissedAt.value)) > oneDay;
-});
-
-// Computed property to check if notification should be shown
-const shouldShowHemisphereNotification = computed(() => {
-	// Don't show notification during welcome mode
-	if (clockWelcomeMode.value) return false;
-
-	if (!hemisphereNotificationDismissedAt.value) return true;
-
-	// Show notification again after 1 day
-	const delay = 24 * 60 * 60 * 1000;
-	return (new Date() - new Date(hemisphereNotificationDismissedAt.value)) > delay;
-});
-
 // Methods
 const startTimeTravel = () => {
 	clockActivePanel.value = null;
@@ -376,17 +239,7 @@ const startTimeTravel = () => {
 const openPanel = (panel) => {
 	closeTutorial();
 	clockActivePanel.value = panel;
-    closeNotification();
 	closeTimeTravel();
-};
-
-const preventNotificationForOneDay = () => {
-	geolocationNotificationDismissedAt.value = new Date().toISOString();
-	closeNotification();
-};
-
-const closeNotification = () => {
-	showPositionChangedNotification.value = false;
 };
 
 const closeTimeTravel = () => {
@@ -409,12 +262,6 @@ const closeDiyMode = () => {
 	clearDiyQuery();
 };
 
-// Method to dismiss notification
-const dismissHemisphereNotification = () => {
-	hemisphereNotificationDismissed.value = true;
-	hemisphereNotificationDismissedAt.value = new Date().toISOString();
-};
-
 // Add touch event handler
 const handleTouchMove = (event) => {
   // Allow scrolling in the panel
@@ -427,34 +274,11 @@ const handleTouchMove = (event) => {
 
 // Lifecycle hooks
 onMounted(() => {
-	if (enableGeolocation.value) {
-		// Wait 10 seconds before calculating whether to show the notification
-		setTimeout(() => {
-			if (enableGeolocation.value && positionChanged.value && shouldShowNotification.value) {
-				showPositionChangedNotification.value = true;
-			}
-		}, 10000);
-	}
-
-	// Add event listeners for location icons visibility
-	document.addEventListener('mousemove', handleMouseMove);
-	document.addEventListener('touchstart', handleTouchStart);
-
 	// Watchers
 	watch([() => clockSkin.value.animationSpeed, () => clockTimeTravelMode.value], ([newSpeed, newTimeTravelMode]) => {
 		document.documentElement.style.setProperty('--nt-animation-speed', newSpeed && !newTimeTravelMode ? `${newSpeed}s` : '0s');
 	}, { immediate: true });
 });
-
-onUnmounted(() => {
-	// Remove event listeners
-	document.removeEventListener('mousemove', handleMouseMove);
-	document.removeEventListener('touchstart', handleTouchStart);
-	if (hideIconsTimeout) {
-		clearTimeout(hideIconsTimeout);
-	}
-});
-
 
 </script>
 
