@@ -294,7 +294,7 @@ export default defineConfig({
           {
             src: 'naturaltime-maskable-512x512.jpg',
             sizes: '512x512',
-            type: 'image/png',
+            type: 'image/jpeg',
             purpose: 'maskable'
           }
         ]

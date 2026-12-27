@@ -235,7 +235,7 @@ const light = computed(() => {
 	const { naturalDate: shown } = context.value, north = latitude.value;
 	const naturalDate = trialHour.value === null ? shown : new NaturalDate(shown.nadir + trialHour.value / 360 * DAY, shown.longitude);
 	const elevation = isGuided.value && trialHour.value === null ? 60 : sunElevation({ naturalDate, sun: { ...NaturalSunAltitude(naturalDate, north), ...NaturalSunEvents(naturalDate, north) } });
-	const { light, middle, inks } = hourWall(elevation, 'moons'), dim = 1 - 0.13 * (1 - smoothstep(-12, 4, elevation));
+	const { light, top, middle, bottom, inks } = hourWall(elevation, 'moons'), dim = 1 - 0.13 * (1 - smoothstep(-12, 4, elevation));
 	const from = isGuided.value && trialHour.value === null ? undefined : plateLight(elevation, naturalDate.time, context.value.hemisphere);
 	return { wall: light, middle, dim, from, time: from ? naturalDate.time : undefined, inks: Object.fromEntries(Object.entries(inks).map(([place, ink]) => [place, ink === DARK_INK ? '#14262E' : ink])) };
 });
@@ -244,7 +244,7 @@ let lastFrom;
 const plateFrom = computed(() => { const { from } = light.value; if (JSON.stringify(from) !== JSON.stringify(lastFrom)) lastFrom = from; return lastFrom; });
 const paper = computed(() => mixHexColors('#0D3442', '#F6F2E8', light.value.dim));
 const variables = computed(() => ({ '--way-ink': light.value.inks.bottom, '--way-fill': '#14262E', '--way-tone': '#A9DDE8', '--way-beside': '55%', '--ink-top': light.value.inks.top, '--ink-bottom': light.value.inks.bottom }));
-useBarLight(() => light.value.inks.top, paper);
+useBarLight(() => light.value.inks.top, paper, () => light.value);
 // The present, to compare with, while the page shows another day
 const now = computed(() => spiralTimeTravelMode.value && !isGuided.value ? new NaturalDate(new Date(currentTime.value), longitude.value) : null);
 

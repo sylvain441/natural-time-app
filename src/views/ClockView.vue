@@ -126,8 +126,8 @@ import { NaturalDate } from 'natural-time-js';
 import { NaturalSunAltitude, NaturalSunEvents, NaturalMoonPosition, NaturalMoonEvents, MustachesRange } from 'natural-time-js';
 import { useI18n } from 'vue-i18n'
 import { evenSun } from '@/utils/evenSun';
-import { clockVariables } from '@/utils/clockLight';
-import { DARK_INK } from '@/utils/hourWall';
+import { clockVariables, sunElevation } from '@/utils/clockLight';
+import { DARK_INK, hourWall } from '@/utils/hourWall';
 import { useBarLight } from '@/composables/useBarLight';
 import { useMoment } from '@/composables/useMoment';
 import { useTimeTravel } from '@/composables/useTimeTravel';
@@ -315,7 +315,7 @@ const wayColors = computed(() => {
 	const isDark = variables.value['--ink-bottom'] !== DARK_INK;
 	return { '--way-ink': 'var(--ink-bottom)', '--way-fill': isDark ? '#f0c43f' : DARK_INK, '--way-tone': isDark ? DARK_INK : '#f3c843' };
 });
-useBarLight(() => variables.value['--ink-top'], () => variables.value['--dial-face']);
+useBarLight(() => variables.value['--ink-top'], () => variables.value['--dial-face'], () => hourWall(sunElevation(context.value)));
 const clockSize = ref(0);
 const isSpecialMode = computed(() => clockWelcomeMode.value && !clockActivePanel.value || clockTutorialMode.value || clockDiyMode.value);
 const asksForPlace = computed(() => clockActivePanel.value === AVAILABLE_PANELS.locationPicker && contextStore.tempLongitude === null);
@@ -487,7 +487,7 @@ onUnmounted(() => {
 .diy p { margin-top: 0.4rem; }
 .leave { position: fixed; z-index: 40; top: 1rem; right: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.9rem 0.55rem 1.1rem; border-radius: 99px; background: var(--way-fill); color: var(--way-tone); font: 500 0.85rem 'Poppins', system-ui, sans-serif; }
 .leave svg { width: 0.65rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-#day-view { --tutorial-rise: 6vh; --way-beside: calc(50% + var(--clock-size) / 2); } /* half the height of the words: the clock stands in the middle of what they leave */
-@media (max-height: 700px) and (orientation: portrait) { #day-view { --tutorial-rise: 9vh; } .has-bar #day-view { --tutorial-rise: 11vh; } }
+/* 238px: the longest words of the tutorial, and a little air. The clock rises as far as they ask, whatever the browser leaves of the screen; ClockComponent.vue keeps it small enough for that. */
+#day-view { --tutorial-rise: max(6vh, calc(238px + var(--clock-size) / 2 - (100dvh - var(--bar, 0px)) / 2)); --way-beside: calc(50% + var(--clock-size) / 2); }
 @media (max-height: 520px) and (orientation: landscape) { #day-view { --tutorial-rise: 0px; } }
 </style>

@@ -5,6 +5,7 @@
 				<component :is="Component"></component>
 			</transition>
 		</router-view>
+		<template v-if="isApp"><i v-for="edge in ['top', 'low']" :key="edge" class="edge" :class="[edge, { covered: configStore.clockActivePanel || configStore.spiralActivePanel }]" aria-hidden="true"></i></template>
 		<NavBar :away="!hasBar" />
     <!-- Global Language Picker listener without trigger (only when not on welcome page) -->
     <LanguageSwitcher v-if="!isWelcomePage" :render-trigger="false" />
@@ -113,6 +114,8 @@ onUnmounted(() => {
 @tailwind components;
 @tailwind utilities;
 
+	--wall: #EFE9DD; /* that of the first screen. The clock and the 13 moons give their own (useBarLight.js) */
+	background-color: var(--wall);
 :root{
 	--color-1: theme('colors.red.500');
 	--color-2: theme('colors.orange.500');
@@ -136,6 +139,12 @@ onUnmounted(() => {
 	--color-dark-6: theme('colors.indigo.900 / 75%');
 	--color-dark-7: theme('colors.violet.900 / 75%');
 }
+/* Safari paints what surrounds the page, behind the hour and its own bar, with the colour of what is fixed at the edges, and keeps the one it met during a transition.
+   These two lines never move nor fade: the wall on the wall, or the paper of the sheet that covers it on a phone (SidePanel.vue). */
+.edge { position: fixed; z-index: 39; top: -20px; left: 0; right: 0; height: 24px; background: var(--wall); pointer-events: none; } /* 4px are seen, but Safari does not believe a thinner one */
+.edge.low { top: auto; bottom: -20px; background: var(--wall-low, var(--wall)); }
+@media (max-width: 767px) { .edge.covered { background: #f6f2e8; } }
+
 
 .fade-enter-active, .fade-leave-active{
 	transition: .8s;

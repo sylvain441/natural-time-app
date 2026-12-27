@@ -398,7 +398,9 @@ const updateScale = () => {
 	// Alone with its few words, the clock takes the room they leave; on a low window they need more of it. Lying down, a phone has them beside.
 	const maxWidth = wrapperWidth * (props.large ? 0.88 : 0.85);
 	const maxHeight = !props.large ? (wrapperHeight > 520 ? Math.min(wrapperHeight * 0.55, wrapperHeight - 310) : wrapperHeight * 0.55) : wrapperHeight > 520 ? Math.min(wrapperHeight * 0.6, wrapperHeight * 1.05 - 310) : wrapperHeight * 0.6;
-	BASESIZE.value = props.bare ? Math.min(wrapperWidth, wrapperHeight) : Math.min(maxWidth, maxHeight);
+	// The words of the tutorial under it: 238px, as in ClockView.vue. A phone standing up in a browser has little height left.
+	const maxRoom = !props.large && (wrapperHeight > 520 || wrapperHeight > wrapperWidth) ? wrapperHeight - 248 : Infinity;
+	BASESIZE.value = props.bare ? Math.min(wrapperWidth, wrapperHeight) : Math.min(maxWidth, maxHeight, maxRoom);
 	emit('resize', BASESIZE.value);
 };
 watch(() => props.large, updateScale);
