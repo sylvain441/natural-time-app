@@ -1,346 +1,58 @@
 <template>
 	<div id="day-view"
-		class="flex flex-row min-h-dvh overflow-hidden bg-slate-200 bg-[url('@/assets/debut-light.png')]" @touchmove="handleTouchMove">
+		class="fixed inset-0 flex flex-row overflow-hidden touch-none" :style="[variables, wayColors, { '--clock-size': `${clockSize}px`, '--clock-rise': clockRise }]" @touchmove="handleTouchMove">
 
 		<div
-			:class="['relative h-full transition-all duration-300 ease-in-out', (clockActivePanel) ? 'md:block md:w-1/2 xl:w-2/3' : 'w-full']">
+			:class="['relative h-full transition-all duration-300 ease-in-out', clockActivePanel ? 'w-full md:w-1/2 xl:w-2/3' : 'w-full']">
 
-      <MainMenu />
-
-			<div class="fixed z-10 inset-0 h-full flex flex-col items-center justify-end transition-all duration-300 ease-in-out"
-				:class="clockTimeTravelMode || clockTutorialMode || clockDiyMode ? 'md:border-8 md:border-nt-yellow-light' : ''"
-				style="width: inherit;">
+			<!-- Everything here is handled by sliding: nothing may be selected on the way -->
+			<div class="absolute z-10 inset-0 h-[calc(100%-var(--bar,0px))] flex flex-col items-center justify-end select-none" @selectstart.prevent
+				:class="{ 'mode-frame': clockDiyMode }">
 
 				<!-- CLOCK COMPONENT -->
 				<ClockComponent class="absolute w-full h-full min-w-72"
-					:class="(clockWelcomeMode && !clockActivePanel) || clockTutorialMode || clockTimeTravelMode || clockDiyMode ? '-translate-y-8 md:-translate-y-14' : !clockSimplifiedMode ? '-translate-y-4 md:-translate-y-8' : '-translate-y-0 md:-translate-y-0'"
+					style="transform: translateY(calc(-1 * var(--clock-rise)))"
 					:context="context"
-					:diy-mode="clockDiyMode">
+					:diy-mode="clockDiyMode"
+					:turnable="showsInfo && !asksForPlace"
+					:large="!isSpecialMode"
+					@hold="travel.held.value = true" @turn="travel.turn" @release="travel.release"
+					@resize="clockSize = $event">
 				</ClockComponent>
 
-				<!-- FOOTER -->
-				<footer v-if="!clockSimplifiedMode || clockTimeTravelMode || clockTutorialMode || clockWelcomeMode || clockDiyMode"
-					class="z-20 text-center flex flex-col items-center p-6 pb-6 md:pb-10 w-full max-w-screen-sm">
-
-					<!-- TITLE -->
-					<Transition name="fade">
-					<div v-if="!clockTimeTravelMode">
-                        <h1 class="flex justify-center items-center font-extrabold text-base md:text-xl mt-1 mb-2 text-black">
-							<!-- Refresh geolocation button (left) - opacity 0 when geolocation disabled to keep title centered -->
-							<button
-								v-if="!clockTutorialMode && latitude && longitude && clockActivePanel !== AVAILABLE_PANELS.locationPicker"
-								@click.stop="enableGeolocation ? handleRefreshGeolocation() : null"
-								:disabled="isRefreshingGeolocation || !enableGeolocation"
-								:class="[
-									'p-1 mr-1 transition-opacity duration-500',
-									!enableGeolocation ? 'opacity-0 cursor-default' :
-									clockDiyMode || showLocationIcons ? 'opacity-100 hover:opacity-70' : 'opacity-0'
-								]"
-								:title="enableGeolocation ? $t('locationPicker.geolocation.refresh') : ''">
-								<component
-									:is="isRefreshingGeolocation ? spinIcon : refreshIcon"
-									:class="['w-5 h-5', locationIconColor, isRefreshingGeolocation ? 'animate-spin' : '']"
-								/>
-							</button>
-
-							<!-- Title -->
-							<div
-								v-if="clockActivePanel === AVAILABLE_PANELS.locationPicker && contextStore.tempLongitude === null"
-                                class="px-3 py-1 bg-nt-yellow-light">
-                                {{ $t('locationPicker.title') }}
-							</div>
-                            <div v-else-if="!clockTutorialMode && clockActivePanel === AVAILABLE_PANELS.locationPicker && contextStore.tempLongitude !== null" class="bg-nt-yellow-light px-3 py-1">
-								{{ getTempLongitudeString() }}
-							</div>
-                            <div v-else-if="!clockTutorialMode" class="bg-nt-yellow-light px-3 py-1">
-								<span>{{ location || $t('welcome.title') }}</span>
-								<span v-if="latitude && longitude" class="font-normal">
-									| {{ context.naturalDate.toLongitudeString() }}
-								</span>
-							</div>
-							<div v-else-if="clockSkin.titleText" class="px-3 py-1 bg-nt-yellow-light">
-								{{ clockSkin.titleText }}
-							</div>
-
-							<!-- Edit location button (right) -->
-							<button
-								v-if="!clockTutorialMode && latitude && longitude && clockActivePanel !== AVAILABLE_PANELS.locationPicker"
-								@click.stop="openPanel(AVAILABLE_PANELS.locationPicker)"
-								:class="[
-									'p-1 ml-1 transition-opacity duration-500',
-									clockDiyMode || showLocationIcons ? 'opacity-100 hover:opacity-70' : 'opacity-0'
-								]"
-								:title="$t('locationPicker.title')">
-								<component :is="editIcon" :class="['w-5 h-5', locationIconColor]" />
-							</button>
-						</h1>
-
-						<!-- SUBTITLE -->
-						<div
-							v-if="clockActivePanel === AVAILABLE_PANELS.locationPicker && contextStore.tempLongitude === null">
-                            <h2 class="text-slate-500 text-md md:text-xl">
-                                {{ $t('locationPicker.explanation') }}
-                            </h2>
-						</div>
-						<div v-else-if="clockDiyMode">
-							<h2 class="text-slate-500 font-medium text-sm md:text-xl">
-								{{ $t('clock.diy.subtitle') }}
-							</h2>
-						</div>
-						<div v-else-if="!clockTutorialMode && latitude && longitude">
-							<h2
-								class="flex justify-evenly items-center text-slate-400 font-medium text-sm md:text-xl space-x-4">
-                                <span
-                                    @click="toggleTimeTravel"
-                                    class="font-extrabold text-xl bg-black text-nt-yellow-light font-mono px-2 py-1 mb-3 cursor-pointer hover:bg-slate-900 transition-colors duration-200"
-                                    :title="$t('clock.timeTravel.title')">
-									{{ context.naturalDate.toTimeString() }}
-								</span>
-							</h2>
-						</div>
-						<div v-else>
-							<h2 class="text-slate-500 text-md md:text-xl">
-								{{ clockSkin.descriptionText }}
-							</h2>
-						</div>
-					</div>
-					</Transition>
-
-					<!-- TIME TRAVEL CONTROL PANEL -->
-					<Transition name="fade">
-					<div v-if="clockTimeTravelMode">
-						<div class="bg-white/80 w-fit mx-auto mb-2 py-1 px-4 rounded-lg shadow-lg">
-                            <p class="text-center text-gray-500 font-mono text-xs">
-                                <span class=" ">{{ new Date(context.naturalDate.unixTime).toLocaleDateString($t('display.dateFormat')) }}</span>&nbsp;
-                                <span class="font-extrabold text-lg">{{ new Date(context.naturalDate.unixTime).toLocaleTimeString($t('display.dateFormat'), {hour: '2-digit', minute: '2-digit'}) }}</span>&nbsp;
-								<span class="">UTC{{ new Date(context.naturalDate.unixTime).getTimezoneOffset() > 0 ? '-' : '+' }}{{ Math.abs(new Date(context.naturalDate.unixTime).getTimezoneOffset() / 60) }}</span>&nbsp;&nbsp;
-							</p>
-							<p class="text-center text-gray-900 font-mono text-xs">
-								<span class="">{{ context.naturalDate.toDateString() }}</span>&nbsp;
-								<span class="font-extrabold text-xl">{{ context.naturalDate.toTimeString(0) }}</span>&nbsp;
-								<span class="">{{ context.naturalDate.toLongitudeString() }}</span>&nbsp;&nbsp;
-							</p>
-						</div>
-
-						<div class="bg-nt-yellow-light max-w-md mx-auto font-extrabold py-3 px-8 rounded-full shadow-lg">
-							<div class="flex items-center justify-center space-x-4">
-								<button
-									@click.stop.prevent="decrementTime"
-									v-longclick="decrementTime"
-									class="w-8 h-8 flex items-center justify-center bg-white rounded-full transition duration-300 ease-in-out transform hover:bg-nt-yellow-lighter cursor-pointer select-none"
-								>
-									<minusIcon class="w-4 h-4" fill="currentColor" />
-								</button>
-
-								<div class="flex flex-col items-center justify-center space-y-2">
-									<select
-										id="speed-selector"
-										v-model="selectedSpeed"
-										class="bg-white border-none text-black text-sm rounded-lg focus:ring-nt-yellow-light focus:border-nt-yellow-light block w-full p-2.5 text-center"
-									>
-										<option value="" disabled>{{ $t('clock.timeTravel.speedSelector') }}</option>
-										<option v-for="(speed, index) in travelSpeeds" :key="index" :value="index" class="text-center">
-											{{ speed.label }} {{ speed.equivalentTo ? `(${speed.equivalentTo})` : '' }}
-										</option>
-									</select>
-								</div>
-
-								<button
-									@click.stop.prevent="incrementTime"
-									v-longclick="incrementTime"
-									class="w-8 h-8 flex items-center justify-center bg-white rounded-full transition duration-300 ease-in-out transform hover:bg-nt-yellow-lighter cursor-pointer select-none"
-								>
-									<plusIcon class="w-4 h-4" fill="currentColor" />
-								</button>
-							</div>
-						</div>
-					</div>
-					</Transition>
-
-					<!-- TUTORIAL CONTROL PANEL -->
-					<Transition name="fade">
-					<div v-if="clockTutorialMode && clockTutorialCurrentStep < clockTutorialStepsTotal"
-						class="flex justify-center items-center bg-white space-x-4 mt-3 w-fit mx-auto font-mono text-sm font-extrabold px-6 py-2 rounded-full shadow-lg relative">
-
-						<!-- Previous step -->
-						<arrowsIcon
-							@click.stop.prevent="clockTutorialCurrentStep > 0 ? clockTutorialCurrentStep-- : null"
-							fill="currentColor"
-							class="w-8 h-8 rotate-180 p-1 bg-nt-yellow-lighter rounded-full transition duration-300 ease-in-out transform disabled:opacity-10 select-none"
-							:class="clockTutorialCurrentStep > 0 ? 'text-black hover:bg-nt-yellow-lighter cursor-pointer' : 'opacity-20'" />
-
-						<!-- Tutorial step -->
-						<span v-if="clockTutorialMode" class="text-md text-slate-600">{{ $t('clock.tutorial.tutorialStep') }} <span class="">{{
-							String(clockTutorialCurrentStep + 1).padStart(2, '0') }}/{{
-									String(clockTutorialStepsTotal + 1).padStart(2, '0') }}</span></span>
-
-						<!-- Next step -->
-						<arrowsIcon
-							@click.stop.prevent="clockTutorialCurrentStep < clockTutorialStepsTotal ? clockTutorialCurrentStep++ : null"
-							fill="currentColor"
-							class="w-8 h-8 p-1 bg-nt-yellow-lighter rounded-full transition duration-300 ease-in-out transform disabled:opacity-10 select-none"
-							:class="clockTutorialCurrentStep < clockTutorialStepsTotal ? 'text-black hover:bg-nt-yellow-light cursor-pointer' : 'opacity-20'" />
-					</div>
-					</Transition>
-					<!-- BOTTOM BUTTONS -->
-					<div v-if="(clockWelcomeMode && !clockActivePanel) || (clockTutorialMode && clockTutorialCurrentStep == clockTutorialStepsTotal)"
-						class="flex flex-row items-center justify-center text-sm space-x-4 mt-3 mb-1">
-
-						<!-- Start tutorial -->
-						<button v-if="!clockTutorialMode" @click="clockTutorialMode = true"
-							class="flex item-center justify-center text-black bg-nt-yellow-light hover:bg-nt-yellow-lighter font-bold py-2 px-4 transition duration-300 ease-in-out transform rounded-lg">
-							{{ $t('clock.tutorial.startButton') }}
+				<!-- PLACE, DEGREE, SUN AND DATE -->
+				<ClockInfo v-if="showsInfo" class="z-20" :context="context" :now="now" :place-only="asksForPlace"
+					@open="startTimeTravel" @hold="travel.held.value = true" @turn="travel.turn" @run="travel.run" @release="travel.release" @day="travel.goToDay" @moon="travel.goToMoon" @now="travel.backToNow">
+					<template #place>
+						<button type="button" class="change" :title="$t('locationPicker.title')" @click.stop="openPanel(AVAILABLE_PANELS.locationPicker)"><component :is="editIcon" class="pencil" aria-hidden="true" />{{ location || $t('locationPicker.title') }} <span v-if="!asksForPlace" class="zone">{{ context.naturalDate.toLongitudeString() }}</span></button>
+						<button v-if="enableGeolocation" type="button" class="absolute p-1 ml-1 transition-opacity duration-500" :class="showLocationIcons ? 'opacity-100' : 'opacity-0'"
+							:disabled="isRefreshingGeolocation" :title="$t('locationPicker.geolocation.refresh')" @click.stop="handleRefreshGeolocation">
+							<component :is="isRefreshingGeolocation ? spinIcon : refreshIcon" class="w-5 h-5" :class="isRefreshingGeolocation ? 'animate-spin' : ''" />
 						</button>
+					</template>
+				</ClockInfo>
 
-						<!-- Configure -->
-						<button
-							v-if="!clockTutorialMode || clockTutorialMode && clockTutorialCurrentStep == clockTutorialStepsTotal"
-							@click="() => { clockTutorialMode = false; openPanel(AVAILABLE_PANELS.locationPicker); }"
-							class="flex items-center text-black hover:bg-slate-300 font-bold py-2 px-4 transition duration-300 ease-in-out transform rounded-lg"
-							:class="clockTutorialMode && clockTutorialCurrentStep == clockTutorialStepsTotal ? 'bg-nt-yellow-light' : 'bg-slate-200'">
-							{{ clockWelcomeMode && !clockTutorialMode ? $t('clock.tutorial.skipWelcomeButton') : $t('clock.tutorial.configureButton') }}
-						</button>
-					</div>
+				<TutorialWords v-if="clockTutorialMode" v-model:step="clockTutorialCurrentStep" class="z-20" :title="clockSkin.titleText" :text="clockSkin.descriptionText" :last="clockTutorialStepsTotal"
+					:has-place="hasPlace" :open-label="$t('welcome.naturalClock.cta.open')" @close="leaveTutorial" @place="openPanel(AVAILABLE_PANELS.locationPicker)" />
+
+				<!-- DIY: the angles to build a clock for this place -->
+				<footer v-else-if="clockDiyMode" class="diy z-20">
+					<h1>
+						<button type="button" :title="$t('locationPicker.title')" @click.stop="openPanel(AVAILABLE_PANELS.locationPicker)">{{ location || $t('welcome.title') }} <small>{{ context.naturalDate.toLongitudeString() }}</small><component :is="editIcon" aria-hidden="true" /></button>
+					</h1>
+					<p>{{ $t('clock.diy.subtitle') }}</p>
 				</footer>
 			</div>
 		</div>
 
-		<!-- RIGHT MODAL PANELS -->
-		<div v-if="clockActivePanel !== null"
-			class="z-30 transition-all duration-300 ease-in-out w-screen md:w-1/2 xl:w-1/3 md:relative md:p-8">
-
-			<!-- Close button -->
-			<div
-				class="overflow-hidden w-full h-[calc(100dvh-0px)] md:h-full bg-slate-800 md:rounded-2xl md:shadow-2xl">
-				<button v-if="clockActivePanel" @click="clockActivePanel = null"
-					class="absolute z-50 top-2 right-3 md:top-4 md:right-4 md:p-2 p-1 rounded-full bg-slate-600 text-slate-50 focus:outline-none transition-all duration-300 hover:bg-slate-700">
-					<closeIcon class="w-6 h-6" fill="currentColor" />
-				</button>
-
-				<div class="overflow-hidden h-full">
-					<!-- LOCATION PICKER -->
-					<LocationPicker viewType="clock" v-if="clockActivePanel === AVAILABLE_PANELS.locationPicker"
-						@save="() => { clockActivePanel = null; clockWelcomeMode = false; }" />
-					<!-- FAQ -->
-					<div class="h-full overflow-auto touch-pan-y">
-						<FAQAccordion v-if="clockActivePanel === AVAILABLE_PANELS.faq" :categories="[2]" />
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- TOP RIGHT MENU -->
-		<div v-if="!clockActivePanel && !clockWelcomeMode && !clockTutorialMode && !clockTimeTravelMode && !clockDiyMode"
-			class="fixed top-3 md:top-4 right-3 md:right-4 z-30">
-			<div class="relative flex gap-2">
-				<button
-					@click="toggleMenu"
-					class="p-2 rounded-full bg-nt-yellow-light text-black focus:outline-none transition-all duration-300 hover:bg-nt-yellow-lighter"
-					:aria-expanded="isMenuOpen"
-					:aria-label="$t('navigation.openSettings')"
-				>
-					<svg class="w-6 h-6 transition-transform duration-300" :class="isMenuOpen ? 'rotate-45' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.33 4.317c.426-1.756 2.914-1.756 3.34 0a1.72 1.72 0 0 0 2.573 1.065c1.544-.967 3.303.793 2.337 2.337a1.72 1.72 0 0 0 1.065 2.573c1.756.426 1.756 2.914 0 3.34a1.72 1.72 0 0 0-1.065 2.573c.966 1.544-.793 3.303-2.337 2.337a1.72 1.72 0 0 0-2.573 1.065c-.426 1.756-2.914 1.756-3.34 0a1.72 1.72 0 0 0-2.573-1.065c-1.544.966-3.303-.793-2.337-2.337a1.72 1.72 0 0 0-1.065-2.573c-1.756-.426-1.756-2.914 0-3.34A1.72 1.72 0 0 0 5.423 7.72c-.966-1.544.793-3.304 2.337-2.337a1.72 1.72 0 0 0 2.573-1.065Z" />
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-					</svg>
-				</button>
-				<div v-if="isMenuOpen"
-					class="absolute right-0 mt-12 w-[212px] max-w-screen rounded-md shadow-lg bg-slate-800 ring-1 ring-black ring-opacity-5">
-					<div class="pt-1 pb-2" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
-						<!-- SETTINGS -->
-						<div class="px-4 pt-2 pb-0 text-sm text-nt-yellow-dark font-bold">{{ $t('clock.menu.settings') }}
-						</div>
-                        <!-- Location Picker -->
-                        <a @click="openPanel(AVAILABLE_PANELS.locationPicker)"
-                            class="px-4 py-2 cursor-pointer text-sm text-slate-300 hover:bg-slate-700 flex items-center"
-                            role="menuitem">
-                            <mapIcon class="w-6 h-6 mr-2" fill="currentColor" />{{ $t('clock.menu.locationPicker') }}
-                        </a>
-                        <!-- Language Picker (just after location) -->
-                        <a @click="openLanguagePicker"
-                            class="px-4 py-2 cursor-pointer text-sm text-slate-300 hover:bg-slate-700 flex items-center"
-                            role="menuitem">
-                            <span class="text-xl mr-2">{{ getCurrentLanguageFlag() }}</span>{{ $t('common.selectLanguage') }}
-                        </a>
-
-						<!-- HELP SECTION -->
-						<div class="px-4 pt-3 pb-0 text-sm text-nt-yellow-dark font-bold">{{ $t('clock.menu.understanding') }}</div>
-						<!-- Tutorial -->
-						<a @click="toggleTutorial"
-							class="px-4 py-2 cursor-pointer text-sm text-slate-300 hover:bg-nt-yellow-darker hover:bg-opacity-30 flex items-center"
-							role="menuitem">
-							<learnIcon class="w-6 h-6 mr-2" fill="currentColor" />{{ $t('clock.menu.startTutorial') }}
-						</a>
-                        <!-- FAQ -->
-                        <a @click="openPanel(AVAILABLE_PANELS.faq)"
-                            class="px-4 py-2 cursor-pointer text-sm text-slate-300 hover:bg-slate-700 flex items-center"
-                            role="menuitem">
-                            <faqIcon class="w-6 h-6 mr-2" fill="currentColor" />{{ $t('clock.menu.faq') }}
-                        </a>
-
-
-						<!-- SPECIAL MODES -->
-						<div class="px-4 pt-3 pb-0 text-sm text-nt-yellow-dark font-bold">{{ $t('clock.menu.specialMode') }}</div>
-						<!-- Time Travel -->
-							<a @click="toggleTimeTravel"
-								class="px-4 py-2 cursor-pointer text-sm text-slate-300 hover:bg-nt-yellow-darker hover:bg-opacity-30 flex items-center"
-								:class="clockTimeTravelMode ? 'bg-nt-yellow-ultralight' : ''" role="menuitem">
-								<timeTravelIcon class="w-6 h-6 mr-2" fill="currentColor" />{{ $t('clock.menu.timeTravel') }}
-							</a>
-							<!-- DIY mode -->
-							<a @click="toggleDiyMode"
-								class="px-4 py-2 cursor-pointer text-sm text-slate-300 hover:bg-nt-yellow-darker hover:bg-opacity-30 flex items-center"
-								:class="clockDiyMode ? 'bg-nt-yellow-ultralight' : ''" role="menuitem">
-								<compassIcon class="w-6 h-6 mr-2 text-white" fill="currentColor" />{{ $t('clock.menu.diyMode') }}
-							</a>
-						<!-- Simplified mode -->
-						<a @click="toggleSimplifiedMode"
-							class="px-4 py-2 cursor-pointer text-sm text-slate-300 hover:bg-slate-700 flex items-center"
-							:class="clockSimplifiedMode ? 'bg-slate-700 bg-opacity-50' : ''"
-							role="menuitem">
-							<component
-								:is="clockSimplifiedMode ? advancedClockIcon : simpleClockIcon"
-								class="w-6 h-6 mr-2 bg-white/90 p-0.5 rounded-full text-black"
-								fill="currentColor"
-							/>
-							{{ clockSimplifiedMode ? $t('clock.menu.simplifiedMode.fullMode') : $t('clock.menu.simplifiedMode.title') }}
-						</a>
-					</div>
-				</div>
-			</div>
-			<!-- Add overlay -->
-			<div v-if="isMenuOpen"
-				@click="toggleMenu"
-				class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[-1]">
-			</div>
-		</div>
-
-		<!-- TUTORIAL CLOSE BUTTON -->
-		<button v-if="clockTutorialMode" @click="clockTutorialMode = false"
-			class="absolute z-40 top-4 right-4 flex items-center justify-center space-x-2 bg-nt-yellow-light text-black hover:bg-nt-yellow-lighter text-xs md:text-sm py-2 pl-4 pr-2 rounded transition duration-300 ease-in-out transform">
-			<span>{{ $t('clock.tutorial.skipButton') }}</span>
-			<closeIcon class="w-4 h-4 bg-black rounded-full text-nt-yellow-light" fill="currentColor" />
-		</button>
-
-		<!-- TIME TRAVEL CLOSE BUTTON -->
-		<button v-if="clockTimeTravelMode" @click="closeTimeTravel"
-			class="absolute z-40 top-4 right-4 flex items-center justify-center space-x-2 bg-nt-yellow-light text-black hover:bg-nt-yellow-lighter text-xs md:text-sm py-2 pl-4 pr-2 rounded transition duration-300 ease-in-out transform">
-			<span>{{ $t('clock.timeTravel.exitButton') }}</span>
-			<closeIcon class="w-4 h-4 bg-black rounded-full text-nt-yellow-light" fill="currentColor" />
-		</button>
+		<!-- BESIDE THE CLOCK -->
+		<SidePanel v-if="clockActivePanel" :title="$t(clockActivePanel === AVAILABLE_PANELS.faq ? 'faq.title' : 'locationPicker.title')" @close="clockActivePanel = null">
+			<FAQAccordion v-if="clockActivePanel === AVAILABLE_PANELS.faq" :chapter="2" />
+			<LocationPicker v-else view-type="clock" @save="() => { clockActivePanel = null; clockWelcomeMode = false; }" />
+		</SidePanel>
 
 		<!-- DIY MODE CLOSE BUTTON -->
-		<button v-if="clockDiyMode && !clockActivePanel" @click="closeDiyMode"
-			class="absolute z-40 top-4 right-4 flex items-center justify-center space-x-2 bg-nt-yellow-light text-black hover:bg-nt-yellow-lighter text-xs md:text-sm py-2 pl-4 pr-2 rounded transition duration-300 ease-in-out transform">
-			<span>{{ $t('clock.diy.exitButton') }}</span>
-			<closeIcon class="w-4 h-4 bg-black rounded-full text-nt-yellow-light" fill="currentColor" />
-		</button>
-
-		<!-- TIME TRAVEL RESET BUTTON -->
-		<button v-if="clockTimeTravelMode" :disabled="!timeDelta" @click="resetTime"
-			class="block absolute z-40 top-16 right-4 bg-slate-200 hover:bg-slate-300 text-xs text-black font-bold py-2 px-4 rounded transition duration-300 ease-in-out disabled:opacity-0">
-			{{ $t('clock.timeTravel.resetButton') }}
-		</button>
+		<button v-if="clockDiyMode && !clockActivePanel" type="button" class="leave" @click="closeDiyMode">{{ $t('clock.diy.exitButton') }}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
 
 		<!-- NOTIFICATION: Geolocation refresh result -->
 		<transition name="fade">
@@ -363,7 +75,7 @@
 		<!-- NOTIFICATION: Geolocation changed -->
 		<transition name="fade">
 			<div v-if="contextStore.newPlaceName && contextStore.positionChanged && clockActivePanel !== AVAILABLE_PANELS.locationPicker"
-				class="fixed bottom-4 right-4 z-50 bg-white shadow-lg rounded-lg overflow-hidden max-w-sm">
+				class="fixed bottom-[calc(1rem+var(--bar,0px))] right-4 z-50 bg-white shadow-lg rounded-lg overflow-hidden max-w-sm">
 				<div class="p-4">
 					<p class="text-sm text-gray-700 mb-3">
 						{{ $t('clock.notifications.geolocation.title') }}: <span class="font-semibold">{{ contextStore.newPlaceName }}</span>
@@ -386,7 +98,7 @@
 		<!-- NOTIFICATION: Southern Hemisphere -->
 		<transition name="fade">
 			<div v-if="context.hemisphere === -1 && (!hemisphereNotificationDismissed || shouldShowHemisphereNotification)"
-				class="fixed bottom-4 left-4 right-4 md:left-4 md:right-auto z-20 bg-white shadow-lg rounded-lg overflow-hidden max-w-sm mx-auto md:mx-0">
+				class="fixed bottom-[calc(1rem+var(--bar,0px))] left-4 right-4 md:left-4 md:right-auto z-20 bg-white shadow-lg rounded-lg overflow-hidden max-w-sm mx-auto md:mx-0">
 				<div class="p-4">
 					<p class="text-sm text-gray-700 mb-3">
 						🔄 <strong>{{ $t('clock.notifications.southernHemisphere.title') }}:</strong> {{ $t('clock.notifications.southernHemisphere.description') }}
@@ -400,15 +112,6 @@
 				</div>
 			</div>
 		</transition>
-
-		<!-- DEFINE GLOBAL CSS VARS -->
-		<component :is="'style'">
-			:root {
-			--hemisphere: {{ context.hemisphere }};
-			--day-progression: {{ context.dayProgression }};
-			--abs-day-progression: {{ Math.abs(context.dayProgression * 2 - 1) }}; /* close to sunrise and sunset */
-			}
-		</component>
 	</div>
 </template>
 
@@ -421,8 +124,13 @@ import { storeToRefs } from 'pinia'
 import { NaturalDate } from 'natural-time-js';
 import { NaturalSunAltitude, NaturalSunEvents, NaturalMoonPosition, NaturalMoonEvents, MustachesRange } from 'natural-time-js';
 import { useI18n } from 'vue-i18n'
-import { createApp } from 'vue';
-import { showModalNotification, hideModalNotification } from '@/utils/notificationManager';
+import { evenSun } from '@/utils/evenSun';
+import { clockVariables } from '@/utils/clockLight';
+import { DARK_INK } from '@/utils/hourWall';
+import { useBarLight } from '@/composables/useBarLight';
+import { useMoment } from '@/composables/useMoment';
+import { useTimeTravel } from '@/composables/useTimeTravel';
+import { useTutorial } from '@/composables/useTutorial';
 
 // Store imports
 import { useContextStore } from '@/stores/contextStore'
@@ -430,26 +138,16 @@ import { useConfigStore, AVAILABLE_PANELS } from '@/stores/configStore'
 
 // Component imports
 import ClockComponent from '@/components/ClockComponent.vue';
-import FAQAccordion from '@/components/FAQAccordion.vue';
-import MainMenu from '@/components/MainMenu.vue';
+import ClockInfo from '@/components/ClockInfo.vue';
+import TutorialWords from '@/components/TutorialWords.vue';
+import SidePanel from '@/components/SidePanel.vue';
 import RouteLocationModal from '@/components/RouteLocationModal.vue';
 
 // Lazy loaded components
+const FAQAccordion = defineAsyncComponent(() => import('@/components/FAQAccordion.vue'));
 const LocationPicker = defineAsyncComponent(() => import('@/components/LocationPicker.vue'));
-const ModalNotification = defineAsyncComponent(() => import('@/components/ModalNotification.vue'));
 
 // Icon imports
-import mapIcon from '@/assets/icon/map-icon.svg';
-import faqIcon from '@/assets/icon/faq-icon.svg';
-import learnIcon from '@/assets/icon/learn-icon.svg';
-import arrowsIcon from '@/assets/icon/arrows-icon.svg';
-import closeIcon from '@/assets/icon/close-icon.svg';
-import timeTravelIcon from '@/assets/icon/time-travel-icon.svg';
-import minusIcon from '@/assets/icon/minus-icon.svg';
-import plusIcon from '@/assets/icon/plus-icon.svg';
-import simpleClockIcon from '@/assets/icon/simple-clock-icon.svg';
-import advancedClockIcon from '@/assets/icon/advanced-clock-icon.svg';
-import compassIcon from '@/assets/icon/compass-icon.svg';
 import refreshIcon from '@/assets/icon/refresh-icon.svg';
 import spinIcon from '@/assets/icon/spin-icon.svg';
 import editIcon from '@/assets/icon/edit-icon.svg';
@@ -460,38 +158,16 @@ const contextStore = useContextStore()
 contextStore.init();
 
 const configStore = useConfigStore()
-const { clockSkin: rawClockSkin, clockWelcomeMode, clockTutorialMode, clockTutorialStepsTotal, clockTutorialCurrentStep, clockTimeTravelMode, clockDiyMode, clockActivePanel, clockSimplifiedMode, hemisphereNotificationDismissed, hemisphereNotificationDismissedAt } = storeToRefs(configStore);
+const { clockSkin: rawClockSkin, clockWelcomeMode, clockTutorialMode, clockTutorialStepsTotal, clockTutorialCurrentStep, clockTimeTravelMode, clockDiyMode, clockActivePanel, hemisphereNotificationDismissed, hemisphereNotificationDismissedAt } = storeToRefs(configStore);
 
 // I18n setup
 const i18n = useI18n();
-import { languageService } from '../i18n/i18n';
 const route = useRoute();
 const router = useRouter();
-
-// Get current language flag
-const getCurrentLanguageFlag = () => {
-  const flags = {
-    fr: '🇫🇷',
-    en: '🇬🇧',
-    es: '🇪🇸',
-    'es-419': '🌎',
-    pt: '🇵🇹',
-    'pt-BR': '🇧🇷',
-    de: '🇩🇪',
-    it: '🇮🇹',
-    ru: '🇷🇺',
-    el: '🇬🇷',
-    zh: '🇨🇳',
-    ja: '🇯🇵'
-  };
-  const currentLang = languageService.getCurrentLanguage();
-  return flags[currentLang] || currentLang.toUpperCase();
-};
 
 // Refs and computed properties first
 let { latitude, longitude, location, currentTime, geolocationNotificationDismissedAt, positionChanged, enableGeolocation, geolocationStatus } = storeToRefs(contextStore);
 let showPositionChangedNotification = ref(false);
-const isMenuOpen = ref(false);
 const isRefreshingGeolocation = ref(false);
 
 // Location icons visibility (show on mouse move / touch, hide after delay)
@@ -531,14 +207,6 @@ const showGeolocationNotification = (type, message) => {
 	}, 4000);
 };
 
-// Get temp longitude string for LocationPicker display
-const getTempLongitudeString = () => {
-	if (contextStore.tempLongitude !== null) {
-		return `Longitude ${new NaturalDate(Date.now(), contextStore.tempLongitude).toLongitudeString()}`;
-	}
-	return '';
-};
-
 // Refresh geolocation handler
 const handleRefreshGeolocation = async () => {
 	isRefreshingGeolocation.value = true;
@@ -560,28 +228,27 @@ const handleRefreshGeolocation = async () => {
 	}
 };
 
-// Time travel setup
-const travelSpeeds = computed(() => [
-	{ value: 1000 * 60 * 4, label: i18n.t('clock.timeTravel.speeds[0].value'), equivalentTo: i18n.t('clock.timeTravel.speeds[0].equivalentTo') },
-	{ value: 1000 * 60 * 20, label: i18n.t('clock.timeTravel.speeds[1].value'), equivalentTo: i18n.t('clock.timeTravel.speeds[1].equivalentTo') },
-	{ value: 1000 * 60 * 40, label: i18n.t('clock.timeTravel.speeds[2].value'), equivalentTo: i18n.t('clock.timeTravel.speeds[2].equivalentTo') },
-	{ value: 1000 * 60 * 60 * 24, label: i18n.t('clock.timeTravel.speeds[3].value'), equivalentTo: i18n.t('clock.timeTravel.speeds[3].equivalentTo') },
-	{ value: 1000 * 60 * 60 * 24 * 7, label: i18n.t('clock.timeTravel.speeds[4].value'), equivalentTo: i18n.t('clock.timeTravel.speeds[4].equivalentTo') },
-	{ value: 1000 * 60 * 60 * 24 * 28, label: i18n.t('clock.timeTravel.speeds[5].value'), equivalentTo: i18n.t('clock.timeTravel.speeds[5].equivalentTo') },
-]);
-const selectedSpeed = ref(1);
-const timeDelta = ref(0);
+// Time travel: the finger moves the clock itself, there is no other panel
+// It counts from where the clock is going, not from the image on its way there: two quick clicks must add up.
+const travel = useTimeTravel(clockTimeTravelMode, () => ({ time: currentTime.value + timeDelta.value, longitude: longitude.value }));
+const { timeDelta } = travel;
 
 // Computed property to get the translated skin
 const clockSkin = computed(() => {
 	return configStore.getTranslatedClockSkin(i18n.t);
 });
 
+// The moment and the place to show. The whole page is computed from it, so moving it is the only animation there is.
+const travelSeconds = () => travel.held.value ? 0 : travel.returning.value ? 0.9 : clockTimeTravelMode.value ? 0.35 : null;
+const moment = useMoment(() => ({
+	time: clockSkin.value.context?.currentTime ? clockSkin.value.context.currentTime.getTime() : currentTime.value + timeDelta.value,
+	latitude: clockSkin.value.context?.latitude ?? latitude.value,
+	longitude: clockSkin.value.context?.longitude ?? longitude.value,
+}), () => travelSeconds() ?? clockSkin.value.animationSpeed ?? 0);
+
 // Context computed property
 const context = computed(() => {
-	let theCurrentTime = clockSkin.value.context?.currentTime ? clockSkin.value.context.currentTime : currentTime.value + timeDelta.value;
-	let theLatitude = clockSkin.value.context?.latitude != null ? clockSkin.value.context.latitude : latitude.value;
-	let theLongitude = clockSkin.value.context?.longitude != null ? clockSkin.value.context.longitude : longitude.value;
+	const { time: theCurrentTime, latitude: theLatitude, longitude: theLongitude } = moment.value;
 
 	const naturalDate = new NaturalDate(new Date(theCurrentTime), theLongitude);
 
@@ -598,6 +265,7 @@ const context = computed(() => {
 	};
 
 	let mustaches = MustachesRange(naturalDate, theLatitude);
+	if (clockTutorialMode.value) sun = evenSun(sun, naturalDate, theLatitude);
 
 	let hemisphere = theLatitude >= 0 ? 1 : -1;
 
@@ -626,11 +294,32 @@ const context = computed(() => {
 	};
 });
 
-// Icon color based on day/night mode
-const locationIconColor = computed(() => {
-	// dayProgression > 0.5 means it's day, use dark color; otherwise use yellow
-	return context.value.dayProgression > 0.5 ? 'text-slate-700' : 'text-nt-yellow-dark';
+// The present, to compare with, while the clock shows another moment
+const now = computed(() => clockTimeTravelMode.value ? new NaturalDate(new Date(currentTime.value), longitude.value) : null);
+
+// TUTORIAL
+const { closeTutorial } = useTutorial('time', { isOpen: clockTutorialMode, step: clockTutorialCurrentStep, last: clockTutorialStepsTotal, isFirst: clockWelcomeMode, panel: clockActivePanel });
+const hasPlace = computed(() => contextStore.storedLatitude != null && contextStore.storedLongitude != null);
+// The way out is the way in: the place first, if it is not known
+const leaveTutorial = () => {
+	if (!hasPlace.value) return openPanel(AVAILABLE_PANELS.locationPicker);
+	clockWelcomeMode.value = false;
+	closeTutorial();
+};
+
+// Every colour, shadow and position of the page, as CSS variables
+const variables = computed(() => clockVariables(context.value, clockSkin.value.moonDisplay));
+// The words of the tutorial stand on the sky, and their buttons are those of the home page: black by day, yellow by night
+const wayColors = computed(() => {
+	const isDark = variables.value['--ink-bottom'] !== DARK_INK;
+	return { '--way-ink': 'var(--ink-bottom)', '--way-fill': isDark ? '#f0c43f' : DARK_INK, '--way-tone': isDark ? DARK_INK : '#f3c843' };
 });
+useBarLight(() => variables.value['--ink-top'], () => variables.value['--dial-face']);
+const clockSize = ref(0);
+const isSpecialMode = computed(() => clockWelcomeMode.value && !clockActivePanel.value || clockTutorialMode.value || clockDiyMode.value);
+const asksForPlace = computed(() => clockActivePanel.value === AVAILABLE_PANELS.locationPicker && contextStore.tempLongitude === null);
+const showsInfo = computed(() => !isSpecialMode.value);
+const clockRise = computed(() => showsInfo.value ? '2.1vh' : clockTutorialMode.value ? 'var(--tutorial-rise)' : '3.5vh');
 
 // SEO Meta tags - MOVED AFTER context is defined
 const metaTitle = i18n.t('clock.meta.title');
@@ -642,7 +331,7 @@ const pageTitle = computed(() => {
 	if (clockWelcomeMode.value || clockTutorialMode.value || clockTimeTravelMode.value || clockDiyMode.value) {
 		return metaTitle;
 	}
-	return `${context.value.naturalDate.toTimeString(2, 1)} ${context.value.naturalDate.toLongitudeString()} ${location.value ? " | " + location.value : ""} | ${context.value.naturalDate.toDateString()} | ${i18n.t('welcome.title')}`;
+	return `${context.value.naturalDate.toTimeString(0)} ${context.value.naturalDate.toLongitudeString()} ${location.value ? " | " + location.value : ""} | ${context.value.naturalDate.toDateString()} | ${i18n.t('welcome.title')}`;
 });
 
 useHead({
@@ -665,11 +354,6 @@ const shouldShowNotification = computed(() => {
 	return (new Date() - new Date(geolocationNotificationDismissedAt.value)) > oneDay;
 });
 
-const hasConfiguredLocation = computed(() =>
-	contextStore.hasRouteLocation ||
-	(contextStore.storedLatitude != null && contextStore.storedLongitude != null)
-);
-
 // Computed property to check if notification should be shown
 const shouldShowHemisphereNotification = computed(() => {
 	// Don't show notification during welcome mode
@@ -683,41 +367,18 @@ const shouldShowHemisphereNotification = computed(() => {
 });
 
 // Methods
-const toggleMenu = () => {
-	isMenuOpen.value = !isMenuOpen.value;
-};
-
-const toggleTutorial = () => {
-	clockTutorialMode.value = !clockTutorialMode.value;
-	isMenuOpen.value = false;
+const startTimeTravel = () => {
+	clockActivePanel.value = null;
+	clockWelcomeMode.value = false;
 	clockDiyMode.value = false;
-	closeTimeTravel();
-};
-
-const toggleTimeTravel = () => {
-	clockTimeTravelMode.value = !clockTimeTravelMode.value;
-	isMenuOpen.value = false;
-    if (clockTimeTravelMode.value) {
-		clockActivePanel.value = null;
-		clockTutorialMode.value = false;
-		clockDiyMode.value = false;
-
-      // Show time travel welcome notification through manager
-      showModalNotification({
-        title: i18n.t('tutorials.timeTravel.notification.title'),
-        message: i18n.t('tutorials.timeTravel.notification.message'),
-        type: 'clock'
-      }, i18n);
-	}
+	clockTimeTravelMode.value = true;
 };
 
 const openPanel = (panel) => {
+	closeTutorial();
 	clockActivePanel.value = panel;
-	isMenuOpen.value = false;
-	clockTutorialMode.value = false;
     closeNotification();
 	closeTimeTravel();
-    hideModalNotification();
 };
 
 const preventNotificationForOneDay = () => {
@@ -730,60 +391,24 @@ const closeNotification = () => {
 };
 
 const closeTimeTravel = () => {
-	clockTimeTravelMode.value = false;
-	timeDelta.value = 0;
-    hideModalNotification();
+	travel.backToNow();
 };
 
-// Sync the URL with DIY mode state so the link is shareable.
-// When entering DIY: write ?mode=diy&lat=...&lng=...
-// When leaving DIY: strip those params (only if they're present, never touch other queries)
-const setDiyQuery = (enabled) => {
-	const query = { ...route.query };
-	if (enabled) {
-		query.mode = 'diy';
-		query.lat = Number(latitude.value).toFixed(5);
-		query.lng = Number(longitude.value).toFixed(5);
-		delete query.lon;
-	} else if (query.mode === 'diy') {
-		delete query.mode;
-		delete query.lat;
-		delete query.lng;
-		delete query.lon;
-	} else {
-		return; // nothing to update
-	}
-	router.replace({ query });
-};
+// Both are also opened from the bar of the site (NavBar.vue)
+watch([clockTutorialMode, clockActivePanel], opened => { if (opened.some(Boolean)) closeTimeTravel(); });
 
-const toggleDiyMode = () => {
-	isMenuOpen.value = false;
-	if (clockDiyMode.value) {
-		closeDiyMode();
-		return;
-	}
-	if (!hasConfiguredLocation.value) {
-		openPanel(AVAILABLE_PANELS.locationPicker);
-		return;
-	}
-
-	clockDiyMode.value = true;
-	clockWelcomeMode.value = false;
-	clockTutorialMode.value = false;
-	closeTimeTravel();
-	hideModalNotification();
-	setDiyQuery(true);
+// DIY mode is entered by its shareable link only, ?mode=diy&lat=...&lng=..., read in router.js. Leaving it cleans the
+// address, without touching other queries.
+const clearDiyQuery = () => {
+	const { mode, lat, lng, lon, ...query } = route.query;
+	if (mode === 'diy') router.replace({ query });
 };
 
 const closeDiyMode = () => {
 	clockDiyMode.value = false;
 	clockActivePanel.value = null;
-	setDiyQuery(false);
+	clearDiyQuery();
 };
-
-const incrementTime = () => timeDelta.value += travelSpeeds.value[selectedSpeed.value].value;
-const decrementTime = () => timeDelta.value -= travelSpeeds.value[selectedSpeed.value].value;
-const resetTime = () => timeDelta.value = 0;
 
 // Method to dismiss notification
 const dismissHemisphereNotification = () => {
@@ -791,21 +416,9 @@ const dismissHemisphereNotification = () => {
 	hemisphereNotificationDismissedAt.value = new Date().toISOString();
 };
 
-// Add new method
-const toggleSimplifiedMode = () => {
-	clockSimplifiedMode.value = !clockSimplifiedMode.value;
-	isMenuOpen.value = false;
-};
-
-// Open global language picker overlay
-const openLanguagePicker = () => {
-  isMenuOpen.value = false;
-  window.dispatchEvent(new CustomEvent('open-language-picker'));
-};
-
 // Add touch event handler
 const handleTouchMove = (event) => {
-  // Allow scrolling if we're in the FAQ panel
+  // Allow scrolling in the panel
   if (event.target.closest('.overflow-auto')) {
     return;
   }
@@ -824,15 +437,6 @@ onMounted(() => {
 		}, 10000);
 	}
 
-	// Show tutorial welcome notification if tutorial mode is active
-	if (clockTutorialMode.value && clockTutorialCurrentStep.value === 0) {
-		showModalNotification({
-			title: i18n.t('tutorials.clock.notification.title'),
-			message: i18n.t('tutorials.clock.notification.message'),
-			type: 'clock'
-		}, i18n);
-	}
-
 	// Add event listeners for location icons visibility
 	document.addEventListener('mousemove', handleMouseMove);
 	document.addEventListener('touchstart', handleTouchStart);
@@ -841,17 +445,6 @@ onMounted(() => {
 	watch([() => clockSkin.value.animationSpeed, () => clockTimeTravelMode.value], ([newSpeed, newTimeTravelMode]) => {
 		document.documentElement.style.setProperty('--nt-animation-speed', newSpeed && !newTimeTravelMode ? `${newSpeed}s` : '0s');
 	}, { immediate: true });
-
-	// Watch for tutorial mode changes to show welcome notification
-	watch(() => clockTutorialMode.value, (newValue) => {
-		if (newValue && clockTutorialCurrentStep.value === 0) {
-			showModalNotification({
-				title: i18n.t('tutorials.clock.notification.title'),
-				message: i18n.t('tutorials.clock.notification.message'),
-				type: 'clock'
-			}, i18n);
-		}
-	});
 });
 
 onUnmounted(() => {
@@ -868,44 +461,10 @@ onUnmounted(() => {
 
 <style lang="scss">
 #day-view {
-	position: fixed;
-	width: 100%;
-	height: 100%;
-	overscroll-behavior: none;
-	-webkit-overflow-scrolling: none;
-	touch-action: none;
-
-	&::before,
-	&::after {
+	// Over the sky, which would hide a plain border
+	.mode-frame::after {
 		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		transition: var(--nt-animation-speed) ease-out;
-	}
-
-	// Night gradient
-	&::before {
-		background: radial-gradient(circle at center, #171a26, #01000a);
-		opacity: calc((1 - var(--day-progression)) * 0.95);
-	}
-
-	// Day gradient
-	&::after {
-		background: radial-gradient(circle at center, #ffffff, #d5f7fd);
-		opacity: calc(var(--day-progression) *0.5);
-	}
-}
-
-#faq {
-	.faq-question {
-		@apply text-sm;
-	}
-
-	.faq-answer {
-		@apply text-sm;
+		@apply hidden md:block absolute inset-0 border-8 border-[#f3c843] pointer-events-none;
 	}
 }
 
@@ -919,4 +478,17 @@ onUnmounted(() => {
 .fade-icon-leave-to {
 	opacity: 0;
 }
+</style>
+
+<style scoped>
+.diy { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 1.5rem clamp(1.5rem, 6vh, 3.5rem); text-align: center; color: var(--way-ink); font-family: 'Poppins', system-ui, sans-serif; }
+.diy h1 { font: 700 clamp(1.3rem, 3.4vw, 2rem) / 1.2 'Playfair Display', Georgia, serif; }
+.diy small { font: 400 0.6em 'Poppins', system-ui, sans-serif; opacity: 0.6; }
+.diy svg { display: inline; width: 0.7em; height: 0.7em; margin-left: 0.5em; opacity: 0.6; }
+.diy p { margin-top: 0.4rem; }
+.leave { position: fixed; z-index: 40; top: 1rem; right: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.9rem 0.55rem 1.1rem; border-radius: 99px; background: var(--way-fill); color: var(--way-tone); font: 500 0.85rem 'Poppins', system-ui, sans-serif; }
+.leave svg { width: 0.65rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+#day-view { --tutorial-rise: 6vh; --way-beside: calc(50% + var(--clock-size) / 2); } /* half the height of the words: the clock stands in the middle of what they leave */
+@media (max-height: 700px) and (orientation: portrait) { #day-view { --tutorial-rise: 9vh; } .has-bar #day-view { --tutorial-rise: 11vh; } }
+@media (max-height: 520px) and (orientation: landscape) { #day-view { --tutorial-rise: 0px; } }
 </style>
