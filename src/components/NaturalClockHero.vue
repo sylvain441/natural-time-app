@@ -1,7 +1,7 @@
 <!-- description: The home hero: the sun hung on a bare wall falls in the evening with its shadow, day after day, beside its words. The drawing is in SunScene.vue. -->
 <template>
   <section class="clock-hero" ref="heroEl">
-    <SunScene ref="scene" />
+    <SunScene ref="scene" :start="handAngle(START)" />
 
     <HeroCopy ref="copy" tag="h1" :title="[$t('welcome.clockHero.titleLine1'), $t('welcome.clockHero.titleLine2')]" :subtitle="$t('welcome.clockHero.subtitle')"
       :main="{ to: tutorialRoute, label: $t('welcome.clockHero.cta.howToRead') }"
@@ -18,6 +18,7 @@ import SunScene from '@/components/SunScene.vue';
 import { getLocalizedRouteName } from '@/i18n/config';
 import { TUTORIAL } from '@/composables/useTutorial';
 import { smoothstep } from '@/utils/color';
+import { lettersOf, placeSun } from '@/utils/heroPlace';
 
 const props = defineProps({ asleep: { type: Boolean, default: false } }); // the tutorial is open, over it
 const { locale } = useI18n();
@@ -44,41 +45,13 @@ function pace(position) {
   const phase = (position - START + LOOP) % LOOP;
   return 1.15 - 0.62 * (phase < 9.42 ? 1 - smoothstep(6.62, 9.42, phase) : smoothstep(9.42, LOOP, phase));
 }
-const STILL_ANGLE = 222; // when animations are not wanted
-
 const heroEl = ref(null), scene = ref(null), copy = ref(null);
-let angle = STILL_ANGLE, position = START, last = 0, frame = 0, moving = false, onScreen = true, observers = [];
+let angle = handAngle(START), position = START, last = 0, frame = 0, speed = 0, moving = false, onScreen = true, observers = [];
 
-// The clock is composed with the text, whatever its language or size. Two promises: the hand and the moustaches are
-// never cut by the edge of the screen (REACH), and the plate goes behind the text a little, never its moustaches.
-const REACH = 0.86;
-function textEdge(origin) {
-  const range = document.createRange(), walker = document.createTreeWalker(copy.value.$el, NodeFilter.SHOW_TEXT);
-  let right = 0;
-  while (walker.nextNode()) {
-    range.selectNodeContents(walker.currentNode);
-    for (const line of range.getClientRects()) right = Math.max(right, line.right);
-  }
-  return right - origin;
-}
 function compose() {
-  if (!heroEl.value) return;
-  const box = heroEl.value.getBoundingClientRect(), { width, height } = box;
-  if (!width || !height) return;
-  let x, y, radius;
-  if (width / height < 1.05) { // upright: under the text, a little wider than the screen
-    const under = copy.value.$el.getBoundingClientRect().bottom - box.top;
-    radius = Math.min(0.6 * width, (height - under) / (REACH + 0.75));
-    x = width / 2;
-    y = Math.min(under + 1.1 * radius, height - REACH * radius);
-    y += Math.max(0, height - REACH * radius - y) * 0.2;
-  } else { // beside the text
-    const right = textEdge(box.left);
-    radius = Math.min(0.53 * height, (width - right) / (2 * REACH));
-    x = Math.max(right + REACH * radius, Math.min(width - REACH * radius, 0.71 * width));
-    y = height / 2 + 0.13 * radius;
-  }
-  scene.value.place(x, y, Math.round(radius), height);
+  const at = heroEl.value && placeSun(heroEl.value, copy.value.$el);
+  if (!at) return;
+  scene.value.place(at.x, at.y, at.r, at.height);
   render();
 }
 
@@ -87,7 +60,8 @@ function render() {
 }
 
 function step(now) {
-  position = (position + pace(position) * Math.min(50, now - last) / 1000) % LOOP;
+  speed = Math.min(1, speed + Math.min(50, now - last) / 1500); // the hand sets off slowly from the first image
+  position = (position + speed * pace(position) * Math.min(50, now - last) / 1000) % LOOP;
   last = now;
   angle = handAngle(position) % 360;
   render();
@@ -110,7 +84,12 @@ onMounted(() => {
   visibility.observe(heroEl.value);
   observers = [resize, visibility];
   document.fonts?.ready.then(compose);
-  if (moving) angle = handAngle(position);
+  const hero = heroEl.value;
+  if (hero.early) hero.early.disconnect(); // of heroPlace.js: from here on the app does it
+  else { // the page was not made in advance: the installed app, or another page of the site before
+    hero.classList.add('is-coming');
+    lettersOf(copy.value.$el).then(() => { if (heroEl.value) { compose(); hero.classList.remove('is-coming'); } });
+  }
   compose();
   play();
 });
@@ -136,6 +115,10 @@ onBeforeUnmount(() => {
   position: absolute; left: 6.5vw; top: 50%; transform: translateY(-50%);
   max-width: 46vw;
 }
+/* On a slow connection, until the letters are there (heroPlace.js) */
+.clock-hero .hero-copy { transition: color .7s, opacity .6s; }
+.clock-hero .sun-scene__axis { transition: opacity .6s; }
+:is(.waking .clock-hero:not(.is-set), .clock-hero.is-coming) :is(.hero-copy, .sun-scene__axis) { opacity: 0; transition: none; }
 .clock-hero.is-night .hero-copy { color: #F2EFE6; }
 .clock-hero.is-night .hero-copy__main { background: #F0C43F; color: #1A1917; }
 

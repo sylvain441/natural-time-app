@@ -142,10 +142,10 @@ const box = computed(() => {
 const px = values => Object.fromEntries(Object.entries(values).map(([key, value]) => [key, `${value}px`]));
 const place = computed(() => {
 	const b = box.value;
-	if (!b) return { root: { visibility: 'hidden' } };
+	if (!b) return { root: { visibility: 'hidden', opacity: 0 } };
 	const { u, x, y, v, s, form } = b, pocket = kind.value === 'pocket', reach = pocket ? 6 : 0; // a finger is larger than the small year
 	return {
-		root: { visibility: isReady.value ? '' : 'hidden' }, isReadable: u >= 18,
+		root: isReady.value ? {} : { visibility: 'hidden', opacity: 0 }, isReadable: u >= 18,
 		yearCanvas: px({ left: x - MARGIN * u, top: y - MARGIN * u, width: (WIDTH + 2 * MARGIN) * u }),
 		moonCanvas: v && px({ left: b.mx - MARGIN * v, top: b.my - MARGIN * v, width: (MOON_WIDTH + 2 * MARGIN) * v }),
 		year: px({ left: x - reach, top: y - reach, width: WIDTH * u + 2 * reach, height: form.height * u + 2 * reach }),
@@ -321,6 +321,7 @@ onBeforeUnmount(() => { resizing?.disconnect(); cancelAnimationFrame(frame); can
 	color: var(--ink);
 	font-family: 'Poppins', system-ui, sans-serif;
 	font-weight: 500;
+	transition: opacity 0.5s;
 	user-select: none;
 	-webkit-user-select: none;
 	-webkit-tap-highlight-color: transparent;

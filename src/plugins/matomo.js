@@ -14,6 +14,8 @@ export const setupMatomo = (app, router) => {
     const url = window.location.origin + pathOf(to)
     for (const order of [['setCustomUrl', url], ['setDocumentTitle', pathOf(to)], ['trackPageView'], ['setReferrerUrl', url]]) window._paq.push(order)
   }
+  const before = sessionStorage.getItem('came-from') // the root of the site sends each language to its page: index.html
+  if (before !== null) { window._paq.push(['setReferrerUrl', before]); sessionStorage.removeItem('came-from') }
   track(router.currentRoute.value)
   if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) count('App', 'open', 'installed')
   router.afterEach((to, from) => { if (pathOf(to) !== pathOf(from)) track(to) })

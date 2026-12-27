@@ -233,10 +233,10 @@ export const languageService = {
       if (persistPreference) {
         saveLanguagePreference(lang);
       }
-      
-      // Update HTML lang attribute
-      setHtmlLangAttribute(lang);
     }
+
+    // Always: the page the installed app starts from is written in English, even when the app already speaks another language
+    setHtmlLangAttribute(lang);
   },
   
   /**

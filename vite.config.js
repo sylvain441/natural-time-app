@@ -9,6 +9,31 @@ import svgLoader from 'vite-svg-loader'
 import { VitePWA } from 'vite-plugin-pwa'
 
 import 'vite-ssg'
+import { readdirSync, writeFileSync } from 'node:fs'
+import { lettersOf, placeSun, showSun } from './src/utils/heroPlace.js'
+
+// The letters of the first words are asked for with the page, not once its style has come; the home sets its sun by itself (src/utils/heroPlace.js)
+const OTHER_LETTERS = { ru: ['playfair-display-cyrillic'], hi: ['poppins-devanagari'], el: [], zh: [], ja: [], ko: [], th: [] };
+function prepareFirstImage(route, html) {
+  if (route === '/') writeFileSync('dist/shell.html', bareWall(html));
+  if (route.startsWith('/startpwa')) return bareWall(html);
+  const isHome = html.includes('class="clock-hero"');
+  if (!isHome && !/id="(day|moons)-view"/.test(html)) return html;
+  const letters = OTHER_LETTERS[route.split('/')[1]] ?? ['playfair-display-latin', 'poppins-latin'];
+  const files = readdirSync('dist/assets').filter(file => file.endsWith('.woff2'));
+  const links = letters.flatMap(font => (font.startsWith('playfair') ? [isHome ? 900 : 700] : isHome ? [400, 500] : [500]).map(weight => files.find(file => file.startsWith(`${font}-${weight}-normal-`)))).filter(Boolean)
+    .map(file => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}">`).join('');
+  const ready = html.replace('</title>', () => `</title>${links}`);
+  return isHome ? ready.replace('</section>', () => `</section><script>{ ${placeSun}; ${lettersOf}; (${showSun})(placeSun, lettersOf) }</script>`) : ready;
+}
+
+// The page without anything on it. The service worker answers with it whatever the address, and the installed app starts from it: anything written there would be seen before the right page
+function bareWall(html) {
+  const from = html.indexOf('<div id="app"'), to = html.indexOf('<script>window.__INITIAL_STATE__', from);
+  if (from < 0 || to < 0) throw new Error('The page has changed: bareWall() in vite.config.js cannot empty it');
+  return `${html.slice(0, from)}<div id="app"></div>${html.slice(to)}`.replace('<!--app-lang-->', DEFAULT_LANGUAGE)
+    .replace(/<title>.*?<\/title>/s, '<title>Natural Time</title><meta name="robots" content="noindex" />').replace(/<link rel="preload"[^>]*>|<script type="application\/ld\+json">.*?<\/script>/gs, '');
+}
 
 // Function to generate routes for all languages
 function generateRoutesForAllLanguages() {
@@ -208,8 +233,10 @@ export default defineConfig({
         workbox: {
         // Precache essential assets
         globPatterns: [
-          '**/*.{js,css,ico,jpg,png,webp,svg,ttf}', // Inclure les polices TTF
+          '**/*.{js,css,ico,jpg,png,webp,svg,ttf}',
+          '**/*-latin-*-normal-*.woff2', // the letters of the first words. The others are kept as they are met
           'index.html',
+          'shell.html',
           'startpwa/index.html',
           'manifest.webmanifest'
         ],
@@ -222,6 +249,7 @@ export default defineConfig({
           // Exclude all HTML files in language directories (e.g., fr/**/*.html)
           ...AVAILABLE_LANGUAGES.map(lang => `${lang}/**/*.html`)
         ],
+        navigateFallback: 'shell.html',
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
@@ -270,10 +298,10 @@ export default defineConfig({
         short_name: 'Natural time',
         start_url: `/startpwa/`,
         description: 'Natural time is a fresh, elegant, and coherent way of measuring the movements of time here on the Earth. This new time standard is based on common sense and the observation of natural cycles',
-        theme_color: '#000000',
-        background_color: '#000000',
+        theme_color: '#EFE9DD',
+        background_color: '#EFE9DD', // the wall, while the app opens
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         icons: [
           {
             src: 'naturaltime-pwa-64x64.png',
@@ -329,6 +357,7 @@ export default defineConfig({
     includedRoutes(paths, routes) {
       return generateRoutesForAllLanguages()
     },
+    onPageRendered: prepareFirstImage,
     async onFinished() {
       // Fix language tags in HTML files
       try {

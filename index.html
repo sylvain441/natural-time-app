@@ -11,6 +11,28 @@
     <link rel="icon" href="/favicon.png" sizes="48x48">
     <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- Until the app is awake, what the page made in advance cannot know: which page is asked for, who comes back, whether it is night. App.vue shows them -->
+    <script>
+      {
+        const page = document.documentElement.classList, kept = name => JSON.parse(localStorage.getItem(name)) || {};
+        const [first, second] = location.pathname.split('/').filter(Boolean), isMoons = /13/.test(second);
+        page.add('waking');
+        page.toggle('on-moons', isMoons);
+        try {
+          // The root of the site is written in English: who reads another language goes to its page at once, by the links there are for search engines. matomo.js counts where they came from
+          const own = !first && [localStorage.getItem('user-language'), navigator.language.split('-')[0]].map(code => code && document.querySelector(`link[hreflang="${code}"]`)).find(Boolean);
+          if (own && own.hreflang !== 'en') {
+            page.add('is-foreign');
+            sessionStorage.setItem('came-from', document.referrer);
+            location.replace(new URL(own.href).pathname + location.search + location.hash);
+          }
+          const place = kept('contextStore'), isBack = (second || first === 'startpwa' && place.storedLatitude) && kept('appConfig')[isMoons ? 'spiralWelcomeMode' : 'clockWelcomeMode'] === false;
+          const hour = (Date.now() / 36e5 + (place.storedLongitude || 0) / 15 + 24) % 24; // near enough: the app knows better
+          page.toggle('is-back', Boolean(isBack));
+          page.toggle('is-dark', Boolean(isBack) && (hour < 6 || hour > 18.5));
+        } catch {}
+      }
+    </script>
     <!--app-head-->
   </head>
 

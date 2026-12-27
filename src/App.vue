@@ -61,6 +61,9 @@ let keydownHandler = null;
 // In client, use language service to ensure URL-based language is set correctly
 
 onMounted(() => {
+  // The page made in advance gives way to the app
+  requestAnimationFrame(() => document.documentElement.classList.remove('waking'));
+
   // Use language service to determine and set language based on URL
   const detectedLang = languageService.determineAndSetLanguage({
     pathname: window.location.pathname
@@ -138,6 +141,15 @@ onUnmounted(() => {
 	--color-dark-6: theme('colors.indigo.900 / 75%');
 	--color-dark-7: theme('colors.violet.900 / 75%');
 }
+
+/* WAKING: on a slow connection the page is there before the app (index.html). On a first visit its words are read on the wall, and the clock comes when it has its size.
+   Who has been here before would see the tutorial again, who leaves the root of the site its English words: only the wall, then what is theirs. */
+.waking.on-moons { --wall: #8CCFDC; }
+.waking.is-dark { --wall: #141C27; }
+#app, .clock-wrapper .clock-box { transition: opacity .5s; }
+.waking .clock-wrapper .clock-box,
+.waking.is-foreign #app,
+.waking.is-back:has(#day-view, #moons-view) #app { opacity: 0; transition: none; }
 
 /* Safari paints what surrounds the page, behind the hour and its own bar, with the colour of what is fixed at the edges, and keeps the one it met during a transition.
    These two lines never move nor fade: the wall on the wall, or the paper of the sheet that covers it on a phone (SidePanel.vue). */

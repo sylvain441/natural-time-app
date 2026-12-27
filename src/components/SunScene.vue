@@ -3,37 +3,37 @@
   <div class="sun-scene" ref="sceneEl" aria-hidden="true">
     <!-- The wall at four moments, one over the other -->
     <div class="sun-scene__wall wall-night"></div>
-    <div class="sun-scene__wall wall-dusk" data-moment="dusk"></div>
-    <div class="sun-scene__wall wall-low" data-moment="low"></div>
-    <div class="sun-scene__wall wall-day" data-moment="day"></div>
+    <div class="sun-scene__wall wall-dusk" data-moment="dusk" :style="first.dusk"></div>
+    <div class="sun-scene__wall wall-low" data-moment="low" :style="first.low"></div>
+    <div class="sun-scene__wall wall-day" data-moment="day" :style="first.day"></div>
     <div class="sun-scene__axis" data-part="axis">
-      <div class="sun-scene__lamp wall-lamp" data-part="lamp"></div>
-      <div class="sun-scene__ember" data-part="ember"></div>
+      <div class="sun-scene__lamp wall-lamp" data-part="lamp" :style="first.lamp"></div>
+      <div class="sun-scene__ember" data-part="ember" :style="first.ember"></div>
       <slot name="wall" />
       <!-- What stands above the horizon, and sinks into it when there is one -->
       <div class="sun-scene__sky" data-part="sky">
         <!-- Painted at two sizes: the big one, shrunk to the tip of the hand, would have a ragged edge -->
         <template v-for="[name, painted] in [['big', 1], ['small', PAINTED]]" :key="name">
-          <div class="sun-scene__shadow" :data-part="`${name}Shadow`" :style="{ '--painted': painted }"></div>
-          <div class="sun-scene__disc sun-scene__plate" :data-part="`${name}Plate`" :style="{ '--painted': painted }">
-            <i class="is-sunset" data-part="sunset"></i><i class="is-gold" data-part="gold"></i><i class="is-edge"></i>
+          <div class="sun-scene__shadow" :data-part="`${name}Shadow`" :style="[{ '--painted': painted }, first[`${name}Shadow`]]"></div>
+          <div class="sun-scene__disc sun-scene__plate" :data-part="`${name}Plate`" :style="[{ '--painted': painted }, first[`${name}Plate`]]">
+            <i class="is-sunset" data-part="sunset" :style="first.sunset"></i><i class="is-gold" data-part="gold" :style="first.gold"></i><i class="is-edge"></i>
           </div>
         </template>
       </div>
       <!-- Dug into whatever is behind, the sun by day, the wall by night: they never shine -->
-      <svg class="sun-scene__holes" data-part="holes" viewBox="-100 -100 200 200">
+      <svg class="sun-scene__holes" data-part="holes" :style="first.holes" viewBox="-100 -100 200 200">
         <g v-for="layer in ['lip', 'hole']" :key="layer" :class="`is-${layer}`">
           <circle v-for="(hole, i) in HOLES" :key="i" :cx="hole.x" :cy="hole.y" r="1.85" />
           <rect x="-42" y="-1.15" width="84" height="2.3" rx="1.15" />
         </g>
       </svg>
-      <div class="sun-scene__hand is-shadow" data-part="handShadow"><i class="rod"></i><i class="hub"></i></div>
-      <div class="sun-scene__hand is-dark" data-part="dark"><i class="rod"></i><i class="hub"></i></div>
-      <div class="sun-scene__hand is-moonlit" data-part="moonlit"><i class="rod"></i><i class="hub"></i></div>
+      <div class="sun-scene__hand is-shadow" data-part="handShadow" :style="first.handShadow"><i class="rod"></i><i class="hub"></i></div>
+      <div class="sun-scene__hand is-dark" data-part="dark" :style="first.dark"><i class="rod"></i><i class="hub"></i></div>
+      <div class="sun-scene__hand is-moonlit" data-part="moonlit" :style="first.moonlit"><i class="rod"></i><i class="hub"></i></div>
       <!-- Against the sun the hand stays dark: a second one, seen through a porthole that falls with the plate -->
-      <div class="sun-scene__disc sun-scene__porthole" data-part="porthole">
-        <div class="sun-scene__still" data-part="still">
-          <div class="sun-scene__hand is-dark" data-part="against"><i class="rod"></i><i class="hub"></i></div>
+      <div class="sun-scene__disc sun-scene__porthole" data-part="porthole" :style="first.porthole">
+        <div class="sun-scene__still" data-part="still" :style="first.still">
+          <div class="sun-scene__hand is-dark" data-part="against" :style="first.against"><i class="rod"></i><i class="hub"></i></div>
         </div>
       </div>
     </div>
@@ -65,10 +65,13 @@ const HOLES = [[1, 1], [1, -1], [-1, 1], [-1, -1]].flatMap(([sideX, sideY]) => A
 const SMALL_SUN = 0.1; // of the radius: the sun once it has gone to the tip of the hand
 const PAINTED = 2 * SMALL_SUN;
 
-const sceneEl = ref(null);
-let parts = {}, written = {}, radius = 0, bottom = 0;
+const props = defineProps({ start: { type: Number, default: 210 } }); // the angle of the hand on the first image
+
+const sceneEl = ref(null), first = {};
+let parts = {}, written = {}, radius = 0, bottom = 0, isFirst = false;
 
 function write(name, property, value) {
+  if (isFirst) { (first[name] ||= {})[property] = value; return; }
   const key = `${name}.${property}`;
   if (written[key] === value) return;
   written[key] = value;
@@ -82,7 +85,7 @@ function set(name, opacity, transform) {
   write(name, 'opacity', opacity.toFixed(3));
   if (transform) write(name, 'transform', transform);
 }
-const at = (dx, dy) => `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+const at = (dx, dy) => isFirst ? `translate(${[dx, dy].map(d => `calc(var(--r) * ${d.toFixed(4)})`)})` : `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
 
 /** Everything is painted for this place: the axis of the hand and the radius of the plate, in pixels, in a box of that height. */
 function place(x, y, r, height) {
@@ -143,9 +146,14 @@ function draw({ angle, light = angle, out = 0, sun = 1, marks = 1, hand = 1, asi
   set('porthole', crossing, at(0, drop));
   set('still', crossing, at(0, -drop));
   set('against', crossing * hand, rotated);
-  lastScene.angle = angle;
+  if (!isFirst) lastScene.angle = angle;
   return height;
 }
+
+// The first image is in the page itself, made in advance, before any script: in radii, since its size is not known yet
+radius = 1; bottom = 9; isFirst = true;
+draw({ angle: props.start });
+isFirst = false;
 
 onMounted(() => {
   // Several nodes may share a name. Whatever is painted for a moment, here or by what is put in the scene, fades with the wall.
