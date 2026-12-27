@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Gizlilik",
+    "lead": "Bu sayfa naturaltime.app sitesiyle ilgilidir.",
+    "data": {
+      "title": "Kısaca",
+      "text": "Hesap yok, reklam yok, reklam takibi yok. Hiçbir veri satılmaz."
+    },
+    "place": {
+      "title": "Konum",
+      "text": "Seçtiğiniz yer, güneşin konumunu hesaplamak için kullanılır. Tüm hesaplamaların yapıldığı cihazınızda saklanır. naturaltime.app sunucusuna asla gönderilmez.\n\nSilmek için: ana sayfanın altındaki sürüm numarasına dokunun."
+    },
+    "services": {
+      "title": "Dış hizmetler",
+      "text": "Haritayı göstermek, bir şehir aramak ve bir yerin adını bulmak dış hizmetlerle yapılır: OpenStreetMap ve Photon. Aramayı veya koordinatları ve IP adresinizi alırlar.\n\nYalnızca bir yer seçtiğinizde veya konum belirleme açıkken kullanılırlar."
+    },
+    "visits": {
+      "title": "Ziyaret istatistikleri",
+      "text": "Site, görüntülenen sayfaları ve birkaç eylemi (bir eğitimi izlemek, yer seçmek, bir soruyu açmak, bir bağlantıya gitmek) kendi sunucumuzdaki Matomo ile sayar ve konumunuzu asla eklemez. Yalnızca bu siteye ait bir çerez, cihazı bir ziyaretten diğerine en fazla 13 ay boyunca tanır. Hiçbir reklam için kullanılmaz. Tarayıcının ilettiği bilgiler (dil, cihaz türü, ülke) yalnızca istatistikler için kullanılır.",
+      "optOut": "Ziyaretlerimi istatistiklerde sayma",
+      "optedOut": "Bu cihazdan yaptığınız ziyaretler artık istatistiklerde sayılmıyor.",
+      "optIn": "Ziyaretlerimi yeniden say"
+    },
+    "contact": {
+      "title": "İletişim",
+      "text": "Natural Time, Biquette olarak da bilinen Sylvain tarafından yayımlanır. Her türlü soru veya istek için: {mail}. Sitenin kodu {code} üzerinde herkese açıktır."
+    },
+    "updated": "Güncelleme: {date}."
+  },
   "welcome": {
     "title": "Doğal Zaman",
     "subtitle": "Yeni bir zaman anlayışı",
@@ -60,7 +88,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Doğal Zaman bir ürün değildir.",
-      "statement": "Bu, **metre, litre ya da gram gibi** kamuya ait **bir ölçüm standardıdır**. Kimseye ait değildir, onu kullanan herkese aittir.",
+      "statement": "Bu, metre, litre ya da gram gibi __kamuya ait__ **bir ölçüm standardıdır**. Kimseye ait değildir, onu kullanan herkese aittir.",
       "cta": "GitHub'da Doğal Zaman",
       "author": "Doğal Zaman, «Biquette» olarak da bilinen Sylvain tarafından yaratıldı. Her şey basit bir düşünceyle başladı: zamanı bölme biçimimiz gereksiz yere karmaşık. Saatlerimizin yapay ritmi bizi canlı dünyanın ritminden koparıyor.",
       "links": {
@@ -133,6 +161,9 @@
   },
   "navigation": {
     "home": "Ana sayfa",
+    "clock": "Saat",
+    "moons": "13 ay",
+    "language": "Dil",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
     "mainMenu": "Ana menü",
@@ -146,6 +177,9 @@
       "notification": {
         "title": "Doğal Saat Eğitimi",
         "message": "Hoş geldiniz! Bu görsel kılavuz, 360° doğal saatin nasıl çalıştığını bir çırpıda açıklıyor"
+      },
+      "intro": {
+        "title": "Doğal bir saat nasıl çalışır?"
       },
       "step1": {
         "title": "Ben doğal bir saatim",
@@ -210,11 +244,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Tamamen doğal döngülere dayanan evrensel bir takvim olan 13 Ay Spiralini keşfedin"
+        "description": "Doğanın ritmine ayarlı bir yıl, 28 günlük 13 ayda"
       },
       "notification": {
         "title": "13 Ay Eğitimi",
         "message": "Hoş geldiniz! Bu görsel kılavuz, 13 ay takviminin nasıl çalıştığını bir çırpıda açıklıyor"
+      },
+      "intro": {
+        "title": "13 Ay Spirali nasıl çalışır?"
       },
       "step1": {
         "title": "Ben 28 günlük 13 aylık bir takvimim",
@@ -281,6 +318,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "güneş {angle}° sonra batıyor",
+      "sunrise": "güneş {angle}° sonra doğuyor",
+      "midnightSun": "bugün güneş batmıyor",
+      "polarNight": "bugün güneş doğmuyor",
+      "ahead": "{angle}° sonra",
+      "ago": "{angle}° önce",
+      "equivalent": "karş. {date}"
+    },
     "title": "Doğal Zaman Saati",
     "subtitle": "Güneşle senkronize tek bir yelkovan",
     "meta": {
@@ -290,6 +336,7 @@
       "ogUrl": "https://naturaltime.app/tr/dogal-zaman-saati/"
     },
     "timeTravel": {
+      "now": "Şimdiye dön",
       "title": "Zaman Yolculuğu",
       "speedSelector": "Yolculuk hızı",
       "resetButton": "Sıfırla",
@@ -331,16 +378,9 @@
     "menu": {
       "settings": "Ayarlar",
       "locationPicker": "Konum seç",
-      "simplifiedMode": {
-        "title": "Basitleştirilmiş tasarım",
-        "fullMode": "Tam tasarım"
-      },
       "understanding": "Anlama",
       "startTutorial": "Eğitimi başlat",
-      "faq": "Sıkça sorulan sorular",
-      "specialMode": "Özel mod",
-      "timeTravel": "Zaman yolculuğu",
-      "diyMode": "DIY modu"
+      "faq": "Sıkça sorulan sorular"
     },
     "diy": {
       "exitButton": "DIY modundan çık",

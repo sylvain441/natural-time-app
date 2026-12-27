@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "隐私",
+    "lead": "本页适用于网站 naturaltime.app。",
+    "data": {
+      "title": "简而言之",
+      "text": "无需账户，没有广告，没有广告追踪。不出售任何数据。"
+    },
+    "place": {
+      "title": "位置",
+      "text": "你选择的地点用于计算太阳的位置。它保存在你的设备上，所有计算也都在那里进行，绝不会发送到 naturaltime.app 的服务器。\n\n如需删除：点按主页底部的版本号。"
+    },
+    "services": {
+      "title": "外部服务",
+      "text": "显示地图、搜索城市和查找地点名称需要借助外部服务：OpenStreetMap 和 Photon。它们会收到搜索内容或坐标，以及你的 IP 地址。\n\n只有在你选择地点或开启定位时才会使用这些服务。"
+    },
+    "visits": {
+      "title": "访问统计",
+      "text": "网站使用安装在我们自己服务器上的 Matomo，统计页面浏览量和少量操作（查看教程、选择地点、打开问题、打开链接），绝不附带你的位置。一个仅属于本网站的 Cookie 会在两次访问之间识别设备，最长 13 个月，不用于任何广告。浏览器传送的信息（语言、设备类型、国家）仅用于统计。",
+      "optOut": "不要将我的访问计入统计",
+      "optedOut": "你在此设备上的访问不再计入统计。",
+      "optIn": "重新计入我的访问"
+    },
+    "contact": {
+      "title": "联系方式",
+      "text": "Natural Time 由 Sylvain（又名 Biquette）发布。如有任何问题或请求：{mail}。网站代码公开于 {code}。"
+    },
+    "updated": "更新于 {date}。"
+  },
   "welcome": {
     "title": "自然时间",
     "subtitle": "一种全新的时间约定",
@@ -60,7 +88,7 @@
     "commons": {
       "kicker": "开源",
       "lead": "自然时间不是一件商品。",
-      "statement": "它是一种属于公共领域的**计时约定**，**就像米、升或克一样**。它不属于任何人，也属于每一位使用它的人。",
+      "statement": "它是一种属于__公共领域__的**计时约定**，就像米、升或克一样。它不属于任何人，也属于每一位使用它的人。",
       "cta": "在 GitHub 上查看 Natural Time",
       "author": "自然时间由 Sylvain（网名“Biquette”）创立。一切源于一个简单的直觉：我们日常划分时间的方式复杂得毫无必要。 我们钟表的人工节奏，正把我们与生命世界的节律错开。",
       "links": {
@@ -133,6 +161,9 @@
   },
   "navigation": {
     "home": "主页",
+    "clock": "时钟",
+    "moons": "13 月",
+    "language": "语言",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
     "mainMenu": "主菜单",
@@ -144,6 +175,9 @@
       "notification": {
         "title": "自然时钟教程",
         "message": "欢迎！这份图解指南将一目了然地说明 360° 自然时钟如何运作"
+      },
+      "intro": {
+        "title": "自然时钟是如何运作的？"
       },
       "step1": { "title": "我是一座自然时钟", "description": "我始终指向太阳的位置" },
       "step2": { "title": "我唯一的指针", "description": "一天只完成一圈，非常缓慢" },
@@ -162,8 +196,11 @@
       "end": { "title": "教程结束！", "description": "继续之前，应用需要配置地理位置" }
     },
     "spiral": {
-      "welcome": { "description": "探索 13 月螺旋——一套 100% 基于自然的通用日历" },
+      "welcome": { "description": "与自然同步的一年，13 个月，每月 28 天" },
       "notification": { "title": "13 月教程", "message": "欢迎！这份图解指南将一目了然地说明 13 月日历如何运作" },
+      "intro": {
+        "title": "13 月螺旋是如何运作的？"
+      },
       "step1": { "title": "我是一部 13 个月、每月 28 天的日历", "description": "我被称为“13 月螺旋”" },
       "step2": { "title": "1 月 = 4 周 × 7 天", "description": "恰好 28 天，无一例外" },
       "step3": { "title": "每天以一种颜色命名", "description": "第 1 天 = 红" },
@@ -188,6 +225,15 @@
   }
   ,
   "clock": {
+    "info": {
+      "sunset": "日落还有 {angle}°",
+      "sunrise": "日出还有 {angle}°",
+      "midnightSun": "今天太阳不落",
+      "polarNight": "今天太阳不升",
+      "ahead": "{angle}° 后",
+      "ago": "{angle}° 前",
+      "equivalent": "相当于 {date}"
+    },
     "title": "自然时间时钟",
     "subtitle": "与太阳同步的单指针",
     "meta": {
@@ -197,6 +243,7 @@
       "ogUrl": "https://naturaltime.app/zh/ziran-shijian-shizhong/"
     },
     "timeTravel": {
+      "now": "回到现在",
       "title": "时间旅行",
       "speedSelector": "旅行速度",
       "resetButton": "重置",
@@ -220,13 +267,9 @@
     "menu": {
       "settings": "设置",
       "locationPicker": "选择位置",
-      "simplifiedMode": { "title": "极简设计", "fullMode": "完整设计" },
       "understanding": "了解",
       "startTutorial": "开始教程",
-      "faq": "常见问题",
-      "specialMode": "特殊模式",
-      "timeTravel": "时间旅行",
-      "diyMode": "DIY 模式"
+      "faq": "常见问题"
     },
     "diy": {
       "exitButton": "退出 DIY 模式",

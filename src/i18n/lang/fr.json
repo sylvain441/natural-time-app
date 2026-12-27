@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Confidentialité",
+    "lead": "Cette page concerne le site naturaltime.app.",
+    "data": {
+      "title": "En bref",
+      "text": "Pas de compte, pas de publicité, pas de suivi publicitaire. Aucune donnée n'est vendue."
+    },
+    "place": {
+      "title": "Position",
+      "text": "Le lieu que tu choisis sert à calculer la position du soleil. Il est enregistré sur ton appareil, où se font tous les calculs. Il n'est jamais envoyé au serveur de naturaltime.app.\n\nPour l'effacer : touche le numéro de version en bas de l'accueil."
+    },
+    "services": {
+      "title": "Services extérieurs",
+      "text": "Afficher la carte, chercher une ville et retrouver le nom d'un lieu passent par des services extérieurs : OpenStreetMap et Photon. Ils reçoivent la recherche ou les coordonnées, ainsi que ton adresse IP.\n\nIls ne sont sollicités que lorsque tu choisis un lieu ou que la géolocalisation est activée."
+    },
+    "visits": {
+      "title": "Mesure d'audience",
+      "text": "Le site compte les pages vues et quelques gestes (suivre un tutoriel, choisir un lieu, ouvrir une question, suivre un lien) avec Matomo, installé sur notre propre serveur, sans jamais y joindre la position. Un cookie, propre à ce site, reconnaît l'appareil d'une visite à l'autre, pendant 13 mois au plus. Il ne sert à aucune publicité. Ce que transmet le navigateur (langue, type d'appareil, pays) ne sert qu'aux statistiques.",
+      "optOut": "Ne pas compter mes visites dans les statistiques",
+      "optedOut": "Tes visites depuis cet appareil ne sont plus comptées dans les statistiques.",
+      "optIn": "Compter à nouveau mes visites"
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "Natural Time est édité par Sylvain, alias Biquette. Pour toute question ou demande : {mail}. Le code du site est public, sur {code}."
+    },
+    "updated": "Mis à jour le {date}."
+  },
   "welcome": {
     "title": "Temps Naturel",
     "subtitle": "Une nouvelle convention du temps",
@@ -11,8 +39,8 @@
       }
     },
     "moonsHero": {
-      "titleLine1": "Je suis une",
-      "titleLine2": "spirale de 13 lunes",
+      "titleLine1": "Je suis ~~un calendrier~~",
+      "titleLine2": "une spirale de 13 lunes",
       "subtitle": "Une année : 13 mois de 28 jours + le jour arc-en-ciel",
       "cta": {
         "howToRead": "Comment ça marche ?"
@@ -25,8 +53,7 @@
       "moonWord": "lune",
       "sameWord": "13 mois identiques",
       "links": {
-        "spiral": "Ouvrir les 13 lunes",
-        "faq": "FAQ"
+        "spiral": "Ouvrir les 13 lunes"
       }
     },
     "intro": {
@@ -35,20 +62,7 @@
       "handWord": "une seule aiguille",
       "dialWord": "cadran de 360°",
       "sunWord": "soleil",
-      "referenceWord": "référence universelle",
-      "video": {
-        "label": "Tout comprendre en vidéo",
-        "offline": "La vidéo revient dès que tu es en ligne."
-      },
-      "links": {
-        "clock": "Démarrer l'horloge",
-        "faq": "FAQ"
-      }
-    },
-    "turn": {
-      "line1": "Le Temps Naturel n'est pas qu'une horloge.",
-      "line2": "C'est aussi un « {spiral} ».",
-      "spiral": "calendrier"
+      "referenceWord": "référence universelle"
     },
     "topbar": {
       "before": "Le Temps Naturel a gagné un concours de cadrans de Pebble ",
@@ -60,7 +74,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Le temps naturel n'est pas un produit.",
-      "statement": "C'est **une convention**\nappartenant au domaine public,\n**comme le mètre**, le litre ou le gramme.\nElle n'est la propriété de personne,\nsinon de ceux qui s'en servent\nau quotidien.",
+      "statement": "C'est **une convention**\n__appartenant au domaine public__,\ncomme le mètre, le litre ou le gramme.\nElle n'est la propriété de personne,\nsinon de ceux qui s'en servent\nau quotidien.",
       "cta": "Natural Time sur GitHub",
       "author": "Le temps naturel a été créé par Sylvain, alias « Biquette ». Tout est né d'une intuition : notre façon de découper le temps est absurdement complexe. Ce système devait nous simplifier la vie. Il nous a coupés du monde vivant.",
       "links": {
@@ -128,8 +142,9 @@
   },
   "navigation": {
     "home": "Accueil",
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu",
+    "clock": "Horloge",
+    "moons": "13 lunes",
+    "language": "Langue",
     "mainMenu": "Menu principal",
     "openSettings": "Ouvrir les réglages"
   },
@@ -140,7 +155,10 @@
       },
       "notification": {
         "title": "Tutoriel horloge naturelle",
-        "message": "Bienvenue ! Ce guide visuel explique en un clin d'œil le fonctionnement de l'horloge naturelle"
+        "message": "Bienvenue ! Ce guide visuel explique en un clin d'œil le fonctionnement de l'horloge naturelle"
+      },
+      "intro": {
+        "title": "Comment fonctionne une horloge naturelle ?"
       },
       "step1": {
         "title": "Je suis une horloge naturelle",
@@ -187,8 +205,8 @@
         "description": "La durée du jour est égale à celle de la nuit"
       },
       "step12": {
-        "title": "On ne dit plus \"Quelle heure est-il ?\"",
-        "description": "Mais \"Où est le soleil dans le ciel ?\""
+        "title": "On ne dit plus \"Quelle heure est-il ?\"",
+        "description": "Mais \"Où est le soleil dans le ciel ?\""
       },
       "step13": {
         "title": "Le soleil est à 222°",
@@ -199,17 +217,20 @@
         "description": "L'horloge naturelle est avant tout une expérience visuelle"
       },
       "end": {
-        "title": "Tutoriel terminé !",
+        "title": "Tutoriel terminé !",
         "description": "Pour continuer, l'application a besoin de configurer une position géographique"
       }
     },
     "spiral": {
       "welcome": {
-        "description": "Découvrir la Spirale des 13 lunes, calendrier universel 100% basé sur la nature"
+        "description": "Une année réglée sur la nature, en 13 lunes de 28 jours"
       },
       "notification": {
         "title": "Tutoriel 13 lunes",
-        "message": "Bienvenue ! Ce guide visuel explique en un clin d'œil le fonctionnement du calendrier des 13 lunes"
+        "message": "Bienvenue ! Ce guide visuel explique en un clin d'œil le fonctionnement du calendrier des 13 lunes"
+      },
+      "intro": {
+        "title": "Comment fonctionne la spirale des 13 lunes ?"
       },
       "step1": {
         "title": "Je suis un calendrier de 13 mois de 28 jours",
@@ -225,7 +246,7 @@
       },
       "step4": {
         "title": "Puis Orange, Jaune, Vert, Bleu, Indigo",
-        "description": "Et enfin le 7ème jour : Violet"
+        "description": "Et enfin le 7ème jour : Violet"
       },
       "step5": {
         "title": "Les 13 lunes sont disposées en spirale",
@@ -236,11 +257,11 @@
         "description": "Par exemple..."
       },
       "step7": {
-        "title": "Et ici : le 11ème jour de la lune 11",
+        "title": "Et ici : le 11ème jour de la lune 11",
         "description": "Un jour vert, quelle que soit l'année ou le siècle"
       },
       "step8": {
-        "title": "Le savais-tu ? 13 × 28 = 364 jours 🤩",
+        "title": "Le savais-tu ? 13 × 28 = 364 jours 🤩",
         "description": "Ajoutons un jour pour atteindre 365"
       },
       "step9": {
@@ -252,7 +273,7 @@
         "description": "C'est l'occasion de fêter deux jours consécutifs en dehors du temps"
       },
       "step11": {
-        "title": "Une date naturelle s'écrit : ANNÉE ) LUNE ) JOUR",
+        "title": "Une date naturelle s'écrit : ANNÉE ) LUNE ) JOUR",
         "description": "Format qui permet un tri alphabétique"
       },
       "step12": {
@@ -264,7 +285,7 @@
         "description": "Les 28 jours diffèrent du cycle lunaire de 29,53 jours (voir FAQ)"
       },
       "end": {
-        "title": "Tutoriel terminé !",
+        "title": "Tutoriel terminé !",
         "description": "Pour continuer, l'application a besoin de configurer une position géographique"
       }
     },
@@ -285,6 +306,7 @@
       "ogUrl": "https://naturaltime.app/fr/horloge-temps-naturel/"
     },
     "timeTravel": {
+      "now": "Revenir à maintenant",
       "title": "Voyage temporel",
       "speedSelector": "Vitesse de voyage",
       "resetButton": "Remettre à zéro",
@@ -323,20 +345,6 @@
       "configureButton": "Configurer",
       "skipWelcomeButton": "Passer"
     },
-    "menu": {
-      "settings": "Paramètres",
-      "locationPicker": "Choisir un lieu",
-      "simplifiedMode": {
-        "title": "Design épuré",
-        "fullMode": "Design complet"
-      },
-      "understanding": "Comprendre",
-      "startTutorial": "Lancer le tutoriel",
-      "faq": "Foire aux questions",
-      "specialMode": "Mode spécial",
-      "timeTravel": "Voyage temporel",
-      "diyMode": "Mode DIY"
-    },
     "diy": {
       "exitButton": "Quitter le mode DIY",
       "subtitle": "Angles pour régler votre horloge naturelle",
@@ -371,6 +379,15 @@
         "description": "L'horloge tourne dans le sens inverse (de droite à gauche) car c'est ainsi que se déplace le soleil dans cet hémisphère.",
         "dismissButton": "Okay, compris"
       }
+    },
+    "info": {
+      "sunset": "le soleil se couche dans {angle}°",
+      "sunrise": "le soleil se lève dans {angle}°",
+      "midnightSun": "le soleil ne se couche pas aujourd'hui",
+      "polarNight": "le soleil ne se lève pas aujourd'hui",
+      "ahead": "dans {angle}°",
+      "ago": "il y a {angle}°",
+      "equivalent": "eq. {date}"
     },
     "component": {
       "title": "Temps Naturel"
@@ -408,19 +425,6 @@
       "tutorialStep": "Tutoriel",
       "configureButton": "Configurer",
       "skipWelcomeButton": "Passer"
-    },
-    "menu": {
-      "settings": "Paramètres",
-      "locationPicker": "Choisir un lieu",
-      "viewMode": {
-        "spiralTitle": "Afficher en spirale",
-        "verticalTitle": "Afficher en vertical"
-      },
-      "understanding": "Comprendre",
-      "startTutorial": "Lancer le tutoriel",
-      "faq": "Foire aux questions",
-      "specialMode": "Mode spécial",
-      "timeTravel": "Voyage temporel"
     },
     "notifications": {
       "geolocation": {

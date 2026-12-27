@@ -375,9 +375,9 @@ Kim của đồng hồ thời gian tự nhiên chỉ vị trí của mặt trờ
 
 #### Dữ liệu người dùng được quản lý và bảo vệ như thế nào?
 
-Các tính toán thiên văn được thực hiện hoàn toàn trên thiết bị của bạn. Không có dữ liệu cá nhân nào được ghi lại. Ứng dụng hoạt động hoàn hảo ngoại tuyến (ngoại trừ bản đồ tương tác).
+Các tính toán thiên văn được thực hiện hoàn toàn trên thiết bị của bạn. Địa điểm bạn chọn không bao giờ được gửi đến máy chủ của chúng tôi. Ứng dụng hoạt động hoàn hảo ngoại tuyến (ngoại trừ bản đồ tương tác).
 
-Để có ý tưởng về lưu lượng truy cập của ứng dụng, một máy chủ Matomo tự lưu trữ (tương đương mã nguồn mở của Google Analytics) được sử dụng. Máy chủ này chỉ ghi lại số lượng khách truy cập duy nhất và số lượt xem trang. Không có dữ liệu cá nhân nào được ghi lại.
+Để có ý tưởng về lưu lượng truy cập của ứng dụng, một máy chủ Matomo tự lưu trữ (tương đương mã nguồn mở của Google Analytics) được sử dụng. Máy chủ này đếm số lượt xem trang và một vài thao tác, không bao giờ đếm vị trí của bạn. Mọi thứ được giải thích trên trang [Quyền riêng tư](/vi/quyen-rieng-tu/), nơi bạn cũng có thể chọn không bị tính.
 
 #### Thời Gian Tự Nhiên trên đồng hồ thông minh Pebble
 

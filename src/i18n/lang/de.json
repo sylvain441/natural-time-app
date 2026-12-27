@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Datenschutz",
+    "lead": "Diese Seite betrifft die Website naturaltime.app.",
+    "data": {
+      "title": "Kurz gesagt",
+      "text": "Kein Konto, keine Werbung, kein Werbetracking. Es werden keine Daten verkauft."
+    },
+    "place": {
+      "title": "Standort",
+      "text": "Der Ort, den du wählst, dient dazu, den Stand der Sonne zu berechnen. Er wird auf deinem Gerät gespeichert, wo auch alle Berechnungen stattfinden. Er wird nie an den Server von naturaltime.app gesendet.\n\nZum Löschen: Tippe auf die Versionsnummer unten auf der Startseite."
+    },
+    "services": {
+      "title": "Externe Dienste",
+      "text": "Die Karte anzeigen, eine Stadt suchen und den Namen eines Ortes finden: Das läuft über externe Dienste, OpenStreetMap und Photon. Sie erhalten die Suche oder die Koordinaten sowie deine IP-Adresse.\n\nSie werden nur genutzt, wenn du einen Ort wählst oder die Standortbestimmung aktiviert ist."
+    },
+    "visits": {
+      "title": "Besucherstatistik",
+      "text": "Die Website zählt Seitenaufrufe und einige Handlungen (einem Tutorial folgen, einen Ort wählen, eine Frage öffnen, einem Link folgen) mit Matomo auf unserem eigenen Server, nie zusammen mit deinem Standort. Ein Cookie, das nur für diese Website gilt, erkennt das Gerät von Besuch zu Besuch wieder, höchstens 13 Monate lang. Es dient keinerlei Werbung. Was der Browser übermittelt (Sprache, Gerätetyp, Land), wird nur für die Statistik verwendet.",
+      "optOut": "Meine Besuche nicht in der Statistik zählen",
+      "optedOut": "Deine Besuche von diesem Gerät werden nicht mehr in der Statistik gezählt.",
+      "optIn": "Meine Besuche wieder zählen"
+    },
+    "contact": {
+      "title": "Kontakt",
+      "text": "Natural Time wird von Sylvain, alias Biquette, herausgegeben. Bei Fragen oder Anliegen: {mail}. Der Code der Website ist öffentlich, auf {code}."
+    },
+    "updated": "Aktualisiert am {date}."
+  },
   "welcome": {
     "title": "Natürliche Zeit",
     "subtitle": "Eine neue Zeitkonvention",
@@ -47,7 +75,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Die Natürliche Zeit ist kein Produkt.",
-      "statement": "Sie ist **eine Konvention** und gehört zum Gemeingut, **wie der Meter**, der Liter oder das Gramm. Sie gehört niemandem und zugleich allen, die sie nutzen.",
+      "statement": "Sie ist **eine Konvention** und __gehört zum Gemeingut__, wie der Meter, der Liter oder das Gramm. Sie gehört niemandem und zugleich allen, die sie nutzen.",
       "cta": "Natürliche Zeit auf GitHub",
       "author": "Die Natürliche Zeit wurde von Sylvain (alias „Biquette“) entwickelt. Am Anfang stand eine einfache Ahnung: Unsere Einteilung der Zeit ist unnötig kompliziert. Der künstliche Rhythmus unserer Uhren bringt uns aus dem Takt mit der lebendigen Welt.",
       "links": { "site": "Weitere Projekte des Autors", "shop": "Eine Uhr kaufen", "donate": "Spenden" },
@@ -116,6 +144,9 @@
   },
   "navigation": {
     "home": "Start",
+    "clock": "Uhr",
+    "moons": "13 Monde",
+    "language": "Sprache",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "mainMenu": "Hauptmenü",
@@ -129,6 +160,9 @@
       "notification": {
         "title": "Tutorial Natürliche Uhr",
         "message": "Willkommen! Dieser visuelle Guide erklärt im Handumdrehen, wie die Natürliche Uhr funktioniert"
+      },
+      "intro": {
+        "title": "Wie funktioniert eine natürliche Uhr?"
       },
       "step1": {
         "title": "Ich bin eine natürliche Uhr",
@@ -193,11 +227,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Entdecke die Spirale der 13 Monde – ein universelles, 100% natürliches Kalendersystem"
+        "description": "Ein Jahr im Takt der Natur, in 13 Monden zu je 28 Tagen"
       },
       "notification": {
         "title": "Tutorial 13 Monde",
         "message": "Willkommen! Dieser visuelle Guide erklärt im Handumdrehen, wie der Kalender der 13 Monde funktioniert"
+      },
+      "intro": {
+        "title": "Wie funktioniert die Spirale der 13 Monde?"
       },
       "step1": {
         "title": "Ich bin ein Kalender mit 13 Monaten zu 28 Tagen",
@@ -265,6 +302,15 @@
   }
   ,
   "clock": {
+    "info": {
+      "sunset": "die Sonne geht in {angle}° unter",
+      "sunrise": "die Sonne geht in {angle}° auf",
+      "midnightSun": "die Sonne geht heute nicht unter",
+      "polarNight": "die Sonne geht heute nicht auf",
+      "ahead": "in {angle}°",
+      "ago": "vor {angle}°",
+      "equivalent": "entspr. {date}"
+    },
     "title": "Uhr der Natürlichen Zeit",
     "subtitle": "Ein einziger Zeiger, synchron mit der Sonne",
     "meta": {
@@ -274,6 +320,7 @@
       "ogUrl": "https://naturaltime.app/de/uhr-natuerliche-zeit/"
     },
     "timeTravel": {
+      "now": "Zurück zu jetzt",
       "title": "Zeitreise",
       "speedSelector": "Reisegeschwindigkeit",
       "resetButton": "Zurücksetzen",
@@ -297,16 +344,9 @@
     "menu": {
       "settings": "Einstellungen",
       "locationPicker": "Ort wählen",
-      "simplifiedMode": {
-        "title": "Reduziertes Design",
-        "fullMode": "Vollständiges Design"
-      },
       "understanding": "Verstehen",
       "startTutorial": "Tutorial starten",
-      "faq": "Häufige Fragen",
-      "specialMode": "Spezialmodus",
-      "timeTravel": "Zeitreise",
-      "diyMode": "DIY-Modus"
+      "faq": "Häufige Fragen"
     },
     "diy": {
       "exitButton": "DIY-Modus verlassen",

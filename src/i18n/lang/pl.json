@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Prywatność",
+    "lead": "Ta strona dotyczy witryny naturaltime.app.",
+    "data": {
+      "title": "W skrócie",
+      "text": "Bez konta, bez reklam, bez śledzenia reklamowego. Żadne dane nie są sprzedawane."
+    },
+    "place": {
+      "title": "Lokalizacja",
+      "text": "Wybrane miejsce służy do obliczania położenia słońca. Jest zapisywane na twoim urządzeniu, gdzie odbywają się wszystkie obliczenia. Nigdy nie jest wysyłane na serwer naturaltime.app.\n\nAby je usunąć: dotknij numeru wersji na dole strony głównej."
+    },
+    "services": {
+      "title": "Usługi zewnętrzne",
+      "text": "Wyświetlanie mapy, wyszukiwanie miasta i odnajdywanie nazwy miejsca odbywa się przez usługi zewnętrzne: OpenStreetMap i Photon. Otrzymują one wyszukiwane hasło lub współrzędne oraz twój adres IP.\n\nSą używane tylko wtedy, gdy wybierasz miejsce lub gdy geolokalizacja jest włączona."
+    },
+    "visits": {
+      "title": "Statystyki odwiedzin",
+      "text": "Witryna zlicza wyświetlenia stron i kilka czynności (śledzenie samouczka, wybór miejsca, otwarcie pytania, przejście do linku) za pomocą Matomo na naszym własnym serwerze, nigdy nie dołączając twojej lokalizacji. Jeden plik cookie, należący tylko do tej witryny, rozpoznaje urządzenie między wizytami, najwyżej przez 13 miesięcy. Nie służy do żadnych reklam. To, co przesyła przeglądarka (język, typ urządzenia, kraj), służy wyłącznie statystykom.",
+      "optOut": "Nie licz moich wizyt w statystykach",
+      "optedOut": "Twoje wizyty z tego urządzenia nie są już liczone w statystykach.",
+      "optIn": "Licz znowu moje wizyty"
+    },
+    "contact": {
+      "title": "Kontakt",
+      "text": "Natural Time wydaje Sylvain, znany też jako Biquette. Pytania i prośby: {mail}. Kod witryny jest publiczny, na {code}."
+    },
+    "updated": "Zaktualizowano: {date}."
+  },
   "welcome": {
     "title": "Czas Naturalny",
     "subtitle": "Nowa konwencja czasu",
@@ -43,7 +71,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Czas Naturalny nie jest produktem.",
-      "statement": "To **konwencja** należąca do domeny publicznej, **podobnie jak metr**, litr czy gram. Nie należy do nikogo, a zarazem do wszystkich, którzy z niej korzystają.",
+      "statement": "To **konwencja** __należąca do domeny publicznej__, podobnie jak metr, litr czy gram. Nie należy do nikogo, a zarazem do wszystkich, którzy z niej korzystają.",
       "cta": "Czas Naturalny na GitHubie",
       "author": "Czas Naturalny stworzył Sylvain, znany także jako \"Biquette\". Wszystko zaczęło się od prostej myśli: sposób, w jaki dzielimy czas, jest niepotrzebnie skomplikowany. Sztuczny rytm naszych zegarów rozstraja nas z rytmem żywego świata.",
       "links": { "site": "Inne projekty autora", "shop": "Kup zegar", "donate": "Przekaż darowiznę" },
@@ -112,6 +140,9 @@
   },
   "navigation": {
     "home": "Strona główna",
+    "clock": "Zegar",
+    "moons": "13 księżyców",
+    "language": "Język",
     "openMenu": "Otwórz menu",
     "closeMenu": "Zamknij menu",
     "mainMenu": "Menu główne",
@@ -125,6 +156,9 @@
       "notification": {
         "title": "Samouczek Naturalnego Zegara",
         "message": "Witamy! Ten wizualny przewodnik wyjaśnia, jak działa naturalny zegar 360° w mgnieniu oka"
+      },
+      "intro": {
+        "title": "Jak działa naturalny zegar?"
       },
       "step1": {
         "title": "Jestem naturalnym zegarem",
@@ -189,11 +223,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Odkryj Spiralę 13 Księżyców, uniwersalny kalendarz całkowicie oparty na naturalnych cyklach"
+        "description": "Rok w rytmie natury, w 13 księżycach po 28 dni"
       },
       "notification": {
         "title": "Samouczek 13 Księżyców",
         "message": "Witamy! Ten wizualny przewodnik wyjaśnia, jak działa kalendarz 13 księżyców w mgnieniu oka"
+      },
+      "intro": {
+        "title": "Jak działa Spirala 13 Księżyców?"
       },
       "step1": {
         "title": "Jestem kalendarzem z 13 miesiącami po 28 dni",
@@ -260,6 +297,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "słońce zachodzi za {angle}°",
+      "sunrise": "słońce wschodzi za {angle}°",
+      "midnightSun": "słońce dziś nie zachodzi",
+      "polarNight": "słońce dziś nie wschodzi",
+      "ahead": "za {angle}°",
+      "ago": "{angle}° temu",
+      "equivalent": "odp. {date}"
+    },
     "title": "Zegar Czasu Naturalnego",
     "subtitle": "Jedna wskazówka zsynchronizowana ze słońcem",
     "meta": {
@@ -269,6 +315,7 @@
       "ogUrl": "https://naturaltime.app/pl/zegar-czasu-naturalnego/"
     },
     "timeTravel": {
+      "now": "Wróć do teraz",
       "title": "Podróż w Czasie",
       "speedSelector": "Prędkość podróży",
       "resetButton": "Resetuj",
@@ -310,16 +357,9 @@
     "menu": {
       "settings": "Ustawienia",
       "locationPicker": "Wybierz lokalizację",
-      "simplifiedMode": {
-        "title": "Uproszczony design",
-        "fullMode": "Pełny design"
-      },
       "understanding": "Zrozumienie",
       "startTutorial": "Rozpocznij samouczek",
-      "faq": "Często zadawane pytania",
-      "specialMode": "Tryb specjalny",
-      "timeTravel": "Podróż w czasie",
-      "diyMode": "Tryb DIY"
+      "faq": "Często zadawane pytania"
     },
     "diy": {
       "exitButton": "Opuść tryb DIY",

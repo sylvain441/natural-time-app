@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Privasi",
+    "lead": "Halaman ini berlaku untuk situs naturaltime.app.",
+    "data": {
+      "title": "Singkatnya",
+      "text": "Tanpa akun, tanpa iklan, tanpa pelacakan iklan. Tidak ada data yang dijual."
+    },
+    "place": {
+      "title": "Lokasi",
+      "text": "Tempat yang Anda pilih dipakai untuk menghitung posisi matahari. Tempat itu disimpan di perangkat Anda, tempat semua perhitungan dilakukan, dan tidak pernah dikirim ke server naturaltime.app.\n\nUntuk menghapusnya: ketuk nomor versi di bagian bawah beranda."
+    },
+    "services": {
+      "title": "Layanan luar",
+      "text": "Menampilkan peta, mencari kota, dan menemukan nama suatu tempat dilakukan melalui layanan luar: OpenStreetMap dan Photon. Mereka menerima pencarian atau koordinat, beserta alamat IP Anda.\n\nLayanan ini hanya dipakai saat Anda memilih tempat atau saat geolokasi aktif."
+    },
+    "visits": {
+      "title": "Statistik kunjungan",
+      "text": "Situs ini menghitung halaman yang dilihat dan beberapa tindakan (mengikuti tutorial, memilih tempat, membuka pertanyaan, mengikuti tautan) dengan Matomo di server kami sendiri, tanpa pernah menyertakan lokasi Anda. Satu cookie, khusus untuk situs ini, mengenali perangkat dari satu kunjungan ke kunjungan berikutnya, paling lama 13 bulan. Cookie itu tidak dipakai untuk iklan apa pun. Yang dikirim peramban (bahasa, jenis perangkat, negara) hanya dipakai untuk statistik.",
+      "optOut": "Jangan hitung kunjungan saya dalam statistik",
+      "optedOut": "Kunjungan Anda dari perangkat ini tidak lagi dihitung dalam statistik.",
+      "optIn": "Hitung lagi kunjungan saya"
+    },
+    "contact": {
+      "title": "Kontak",
+      "text": "Natural Time diterbitkan oleh Sylvain, alias Biquette. Untuk pertanyaan atau permintaan: {mail}. Kode situs ini terbuka untuk umum, di {code}."
+    },
+    "updated": "Diperbarui pada {date}."
+  },
   "welcome": {
     "title": "Waktu Alami",
     "subtitle": "Konvensi waktu baru",
@@ -60,7 +88,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Waktu Alami bukan produk.",
-      "statement": "Ini adalah **sebuah konvensi** dalam domain publik, **seperti meter**, liter, atau gram. Konvensi ini bukan milik siapa pun, sekaligus milik semua orang yang menggunakannya.",
+      "statement": "Ini adalah **sebuah konvensi** __dalam domain publik__, seperti meter, liter, atau gram. Konvensi ini bukan milik siapa pun, sekaligus milik semua orang yang menggunakannya.",
       "cta": "Natural Time di GitHub",
       "author": "Waktu Alami diciptakan oleh Sylvain (alias “Biquette”). Semuanya berawal dari firasat sederhana: cara kita membagi waktu sehari-hari terlalu rumit tanpa alasan. Irama buatan jam-jam kita membuat kita tidak lagi selaras dengan dunia yang hidup.",
       "links": {
@@ -133,6 +161,9 @@
   },
   "navigation": {
     "home": "Beranda",
+    "clock": "Jam",
+    "moons": "13 bulan",
+    "language": "Bahasa",
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu",
     "mainMenu": "Menu utama",
@@ -146,6 +177,9 @@
       "notification": {
         "title": "Tutorial Jam Alami",
         "message": "Selamat datang! Panduan visual ini menjelaskan cara kerja jam alami 360° dalam sekejap"
+      },
+      "intro": {
+        "title": "Bagaimana cara kerja jam alami?"
       },
       "step1": {
         "title": "Saya adalah jam alami",
@@ -210,11 +244,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Temukan Spiral 13 Bulan, kalender universal yang sepenuhnya berdasarkan siklus alami"
+        "description": "Satu tahun yang selaras dengan alam, dalam 13 bulan masing-masing 28 hari"
       },
       "notification": {
         "title": "Tutorial 13 Bulan",
         "message": "Selamat datang! Panduan visual ini menjelaskan cara kerja kalender 13 bulan dalam sekejap"
+      },
+      "intro": {
+        "title": "Bagaimana cara kerja Spiral 13 Bulan?"
       },
       "step1": {
         "title": "Saya adalah kalender dengan 13 bulan dari 28 hari",
@@ -281,6 +318,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "matahari terbenam dalam {angle}°",
+      "sunrise": "matahari terbit dalam {angle}°",
+      "midnightSun": "matahari tidak terbenam hari ini",
+      "polarNight": "matahari tidak terbit hari ini",
+      "ahead": "dalam {angle}°",
+      "ago": "{angle}° yang lalu",
+      "equivalent": "setara {date}"
+    },
     "title": "Jam Waktu Alami",
     "subtitle": "Satu jarum yang sinkron dengan matahari",
     "meta": {
@@ -290,6 +336,7 @@
       "ogUrl": "https://naturaltime.app/id/jam-waktu-alami/"
     },
     "timeTravel": {
+      "now": "Kembali ke sekarang",
       "title": "Perjalanan Waktu",
       "speedSelector": "Kecepatan perjalanan",
       "resetButton": "Reset",
@@ -331,16 +378,9 @@
     "menu": {
       "settings": "Pengaturan",
       "locationPicker": "Pilih lokasi",
-      "simplifiedMode": {
-        "title": "Desain sederhana",
-        "fullMode": "Desain lengkap"
-      },
       "understanding": "Pemahaman",
       "startTutorial": "Mulai tutorial",
-      "faq": "Pertanyaan yang sering diajukan",
-      "specialMode": "Mode khusus",
-      "timeTravel": "Perjalanan waktu",
-      "diyMode": "Mode DIY"
+      "faq": "Pertanyaan yang sering diajukan"
     },
     "diy": {
       "exitButton": "Keluar dari mode DIY",

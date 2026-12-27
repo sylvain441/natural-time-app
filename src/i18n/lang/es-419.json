@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Privacidad",
+    "lead": "Esta página se refiere al sitio naturaltime.app.",
+    "data": {
+      "title": "En resumen",
+      "text": "Sin cuenta, sin publicidad, sin seguimiento publicitario. No se vende ningún dato."
+    },
+    "place": {
+      "title": "Ubicación",
+      "text": "El lugar que eliges sirve para calcular la posición del sol. Se guarda en tu dispositivo, donde se hacen todos los cálculos. Nunca se envía al servidor de naturaltime.app.\n\nPara borrarlo: toca el número de versión al pie de la página de inicio."
+    },
+    "services": {
+      "title": "Servicios externos",
+      "text": "Mostrar el mapa, buscar una ciudad y encontrar el nombre de un lugar pasan por servicios externos: OpenStreetMap y Photon. Reciben la búsqueda o las coordenadas, así como tu dirección IP.\n\nSolo se usan cuando eliges un lugar o cuando la geolocalización está activada."
+    },
+    "visits": {
+      "title": "Medición de audiencia",
+      "text": "El sitio cuenta las páginas vistas y algunas acciones (seguir un tutorial, elegir un lugar, abrir una pregunta, seguir un enlace) con Matomo, instalado en nuestro propio servidor, sin añadir nunca la ubicación. Una cookie, propia de este sitio, reconoce el dispositivo de una visita a otra, durante 13 meses como máximo. No sirve para ninguna publicidad. Lo que transmite el navegador (idioma, tipo de dispositivo, país) solo se usa para las estadísticas.",
+      "optOut": "No contar mis visitas en las estadísticas",
+      "optedOut": "Tus visitas desde este dispositivo ya no se cuentan en las estadísticas.",
+      "optIn": "Volver a contar mis visitas"
+    },
+    "contact": {
+      "title": "Contacto",
+      "text": "Natural Time está editado por Sylvain, alias Biquette. Para cualquier pregunta o solicitud: {mail}. El código del sitio es público, en {code}."
+    },
+    "updated": "Actualizado el {date}."
+  },
   "welcome": {
     "title": "Tiempo Natural",
     "subtitle": "Una nueva convención del tiempo",
@@ -47,7 +75,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Tiempo Natural no es un producto.",
-      "statement": "Es **una convención** de dominio público, **como el metro**, el litro o el gramo. No pertenece a nadie y pertenece a todas las personas que lo usan.",
+      "statement": "Es **una convención** __de dominio público__, como el metro, el litro o el gramo. No pertenece a nadie y pertenece a todas las personas que lo usan.",
       "cta": "Tiempo Natural en GitHub",
       "author": "Tiempo Natural fue creado por Sylvain (alias «Biquette»). Todo empezó con una intuición sencilla: nuestra forma de dividir el tiempo es innecesariamente complicada. El ritmo artificial de nuestros relojes nos desincroniza del mundo vivo.",
       "links": { "site": "Otros proyectos del autor", "shop": "Comprar un reloj", "donate": "Hacer una donación" },
@@ -106,6 +134,9 @@
   },
   "navigation": {
     "home": "Inicio",
+    "clock": "Reloj",
+    "moons": "13 lunas",
+    "language": "Idioma",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "mainMenu": "Menú principal",
@@ -119,6 +150,9 @@
       "notification": {
         "title": "Tutorial del Reloj Natural",
         "message": "¡Bienvenido! Esta guía visual explica el reloj natural de 360° en un abrir y cerrar de ojos"
+      },
+      "intro": {
+        "title": "¿Cómo funciona un reloj natural?"
       },
       "step1": {
         "title": "Soy un reloj natural",
@@ -183,11 +217,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Descubre la Espiral de 13 Lunas, un calendario universal basado 100% en ciclos naturales"
+        "description": "Un año al ritmo de la naturaleza, en 13 lunas de 28 días"
       },
       "notification": {
         "title": "Tutorial 13 Lunas",
         "message": "¡Bienvenido! Esta guía visual explica cómo funciona el calendario de 13 lunas"
+      },
+      "intro": {
+        "title": "¿Cómo funciona la Espiral de 13 Lunas?"
       },
       "step1": {
         "title": "Soy un calendario de 13 meses de 28 días",
@@ -254,6 +291,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "el sol se pone en {angle}°",
+      "sunrise": "el sol sale en {angle}°",
+      "midnightSun": "el sol no se pone hoy",
+      "polarNight": "el sol no sale hoy",
+      "ahead": "en {angle}°",
+      "ago": "hace {angle}°",
+      "equivalent": "eq. {date}"
+    },
     "title": "Reloj de Tiempo Natural",
     "subtitle": "Una sola aguja sincronizada con el sol",
     "meta": {
@@ -263,6 +309,7 @@
       "ogUrl": "https://naturaltime.app/es-419/reloj-tiempo-natural/"
     },
     "timeTravel": {
+      "now": "Volver a ahora",
       "title": "Viaje en el tiempo",
       "speedSelector": "Velocidad de viaje",
       "resetButton": "Restablecer",
@@ -277,7 +324,7 @@
       ]
     },
     "tutorial": { "startButton": "Iniciar tutorial", "skipButton": "Saltar tutorial", "tutorialStep": "Tutorial", "configureButton": "Configurar", "skipWelcomeButton": "Saltar" },
-    "menu": { "settings": "Ajustes", "locationPicker": "Elegir ubicación", "simplifiedMode": { "title": "Diseño simplificado", "fullMode": "Diseño completo" }, "understanding": "Comprender", "startTutorial": "Iniciar tutorial", "faq": "Preguntas frecuentes", "specialMode": "Modo especial", "timeTravel": "Viaje en el tiempo", "diyMode": "Modo DIY" },
+    "menu": { "settings": "Ajustes", "locationPicker": "Elegir ubicación", "understanding": "Comprender", "startTutorial": "Iniciar tutorial", "faq": "Preguntas frecuentes" },
     "diy": {
       "exitButton": "Salir del modo DIY",
       "subtitle": "Ángulos para ajustar tu reloj natural",

@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Privatësia",
+    "lead": "Kjo faqe ka të bëjë me sitin naturaltime.app.",
+    "data": {
+      "title": "Shkurt",
+      "text": "Pa llogari, pa reklama, pa gjurmim reklamues. Asnjë e dhënë nuk shitet."
+    },
+    "place": {
+      "title": "Vendndodhja",
+      "text": "Vendi që zgjedh shërben për të llogaritur pozicionin e diellit. Ai ruhet në pajisjen tënde, ku bëhen të gjitha llogaritjet. Nuk dërgohet kurrë te serveri i naturaltime.app.\n\nPër ta fshirë: prek numrin e versionit në fund të faqes kryesore."
+    },
+    "services": {
+      "title": "Shërbime të jashtme",
+      "text": "Shfaqja e hartës, kërkimi i një qyteti dhe gjetja e emrit të një vendi kalojnë përmes shërbimeve të jashtme: OpenStreetMap dhe Photon. Ato marrin kërkimin ose koordinatat, si edhe adresën tënde IP.\n\nPërdoren vetëm kur zgjedh një vend ose kur gjeolokalizimi është i aktivizuar."
+    },
+    "visits": {
+      "title": "Matja e vizitave",
+      "text": "Siti numëron faqet e shikuara dhe disa veprime (ndjekja e një udhëzuesi, zgjedhja e një vendi, hapja e një pyetjeje, ndjekja e një lidhjeje) me Matomo, të instaluar në serverin tonë, pa i bashkuar kurrë vendndodhjen. Një cookie, vetëm e këtij siti, e njeh pajisjen nga një vizitë në tjetrën, për të shumtën 13 muaj. Nuk shërben për asnjë reklamë. Ajo që dërgon shfletuesi (gjuha, lloji i pajisjes, vendi) përdoret vetëm për statistika.",
+      "optOut": "Mos i numëro vizitat e mia në statistika",
+      "optedOut": "Vizitat e tua nga kjo pajisje nuk numërohen më në statistika.",
+      "optIn": "Numëroji sërish vizitat e mia"
+    },
+    "contact": {
+      "title": "Kontakt",
+      "text": "Natural Time botohet nga Sylvain, i njohur edhe si Biquette. Për çdo pyetje ose kërkesë: {mail}. Kodi i sitit është publik, në {code}."
+    },
+    "updated": "Përditësuar më {date}."
+  },
   "welcome": {
     "title": "Koha Natyrale",
     "subtitle": "Një konventë e re kohe",
@@ -60,7 +88,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Koha Natyrore nuk është produkt.",
-      "statement": "Është **një konventë** në domenin publik, **si metri**, litri ose grami. Nuk i përket askujt dhe njëkohësisht u përket të gjithëve që e përdorin.",
+      "statement": "Është **një konventë** __në domenin publik__, si metri, litri ose grami. Nuk i përket askujt dhe njëkohësisht u përket të gjithëve që e përdorin.",
       "cta": "Koha Natyrore në GitHub",
       "author": "Koha Natyrore u krijua nga Sylvain, i njohur edhe si «Biquette». Gjithçka nisi nga një ide e thjeshtë: mënyra se si e ndajmë kohën është pa nevojë e ndërlikuar. Ritmi artificial i orëve tona na shkëput nga ritmi i botës së gjallë.",
       "links": {
@@ -133,6 +161,9 @@
   },
   "navigation": {
     "home": "Ballina",
+    "clock": "Ora",
+    "moons": "13 hëna",
+    "language": "Gjuha",
     "openMenu": "Hap menynë",
     "closeMenu": "Mbyll menynë",
     "mainMenu": "Menyja kryesore",
@@ -146,6 +177,9 @@
       "notification": {
         "title": "Tutorial i Orës Natyrale",
         "message": "Mirësevjen! Ky udhëzues vizual shpjegon si funksionon ora natyrale 360° në një çast"
+      },
+      "intro": {
+        "title": "Si funksionon një orë natyrale?"
       },
       "step1": {
         "title": "Unë jam një orë natyrale",
@@ -210,11 +244,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Zbulo Spiralen e 13 Hënave, një kalendar universal i bazuar tërësisht në ciklet natyrale"
+        "description": "Një vit në ritmin e natyrës, në 13 hëna me nga 28 ditë"
       },
       "notification": {
         "title": "Tutorial i 13 Hënave",
         "message": "Mirësevjen! Ky udhëzues vizual shpjegon si funksionon kalendari i 13 hënave në një çast"
+      },
+      "intro": {
+        "title": "Si funksionon Spiralja e 13 Hënave?"
       },
       "step1": {
         "title": "Unë jam një kalendar me 13 muaj nga 28 ditë",
@@ -281,6 +318,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "dielli perëndon pas {angle}°",
+      "sunrise": "dielli lind pas {angle}°",
+      "midnightSun": "dielli nuk perëndon sot",
+      "polarNight": "dielli nuk lind sot",
+      "ahead": "pas {angle}°",
+      "ago": "{angle}° më parë",
+      "equivalent": "ekuiv. {date}"
+    },
     "title": "Ora e Kohës Natyrale",
     "subtitle": "Një akrep i vetëm në sinkron me diellin",
     "meta": {
@@ -290,6 +336,7 @@
       "ogUrl": "https://naturaltime.app/sq/ora-e-kohes-natyrale/"
     },
     "timeTravel": {
+      "now": "Kthehu te tani",
       "title": "Udhëtim në Kohë",
       "speedSelector": "Shpejtësia e udhëtimit",
       "resetButton": "Rivendos",
@@ -331,16 +378,9 @@
     "menu": {
       "settings": "Cilësimet",
       "locationPicker": "Zgjidh vendndodhjen",
-      "simplifiedMode": {
-        "title": "Dizajn i thjeshtuar",
-        "fullMode": "Dizajn i plotë"
-      },
       "understanding": "Kuptimi",
       "startTutorial": "Fillo tutorialin",
-      "faq": "Pyetjet e bëra shpesh",
-      "specialMode": "Mënyra speciale",
-      "timeTravel": "Udhëtim në kohë",
-      "diyMode": "Modaliteti DIY"
+      "faq": "Pyetjet e bëra shpesh"
     },
     "diy": {
       "exitButton": "Dil nga modaliteti DIY",

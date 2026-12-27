@@ -375,9 +375,9 @@ Jangan lupa mengubah posisi geografis saat Anda bepergian. Anda juga dapat menga
 
 #### Bagaimana data pengguna dikelola dan dilindungi?
 
-Perhitungan astronomi sepenuhnya dilakukan di perangkat Anda. Tidak ada data pribadi yang dicatat. Aplikasi ini bekerja dengan sempurna secara offline (kecuali peta interaktif).
+Perhitungan astronomi sepenuhnya dilakukan di perangkat Anda. Tempat yang Anda pilih tidak pernah dikirim ke server kami. Aplikasi ini bekerja dengan sempurna secara offline (kecuali peta interaktif).
 
-Untuk mendapatkan gambaran lalu lintas aplikasi, server Matomo yang di-host sendiri (setara sumber terbuka dari Google Analytics) digunakan. Server ini hanya mencatat jumlah pengunjung unik dan jumlah tampilan halaman. Tidak ada data pribadi yang dicatat.
+Untuk mendapatkan gambaran lalu lintas aplikasi, server Matomo yang di-host sendiri (setara sumber terbuka dari Google Analytics) digunakan. Server ini menghitung halaman yang dilihat dan beberapa tindakan, tidak pernah lokasi Anda. Semuanya dijelaskan di halaman [Privasi](/id/privasi/), tempat Anda juga bisa memilih untuk tidak dihitung.
 
 #### Waktu Alami di jam tangan pintar Pebble
 

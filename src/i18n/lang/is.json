@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Persónuvernd",
+    "lead": "Þessi síða á við um vefinn naturaltime.app.",
+    "data": {
+      "title": "Í stuttu máli",
+      "text": "Enginn aðgangur, engar auglýsingar, engin auglýsingarakning. Engin gögn eru seld."
+    },
+    "place": {
+      "title": "Staðsetning",
+      "text": "Staðurinn sem þú velur er notaður til að reikna stöðu sólar. Hann er vistaður á tækinu þínu, þar sem allir útreikningar fara fram. Hann er aldrei sendur á netþjón naturaltime.app.\n\nTil að eyða honum: ýttu á útgáfunúmerið neðst á forsíðunni."
+    },
+    "services": {
+      "title": "Ytri þjónustur",
+      "text": "Að birta kortið, leita að bæ og finna nafn staðar fer í gegnum ytri þjónustur: OpenStreetMap og Photon. Þær fá leitina eða hnitin ásamt IP-tölunni þinni.\n\nÞær eru aðeins notaðar þegar þú velur stað eða þegar kveikt er á staðsetningu."
+    },
+    "visits": {
+      "title": "Mæling á heimsóknum",
+      "text": "Vefurinn telur síðuflettingar og nokkrar aðgerðir (fylgja leiðsögn, velja stað, opna spurningu, fylgja tengli) með Matomo á okkar eigin netþjóni, og staðsetningin fylgir aldrei með. Ein vafrakaka, sem tilheyrir aðeins þessum vef, þekkir tækið milli heimsókna, í mesta lagi í 13 mánuði. Hún er ekki notuð í auglýsingaskyni. Það sem vafrinn sendir (tungumál, gerð tækis, land) er aðeins notað í tölfræði.",
+      "optOut": "Ekki telja heimsóknir mínar með í tölfræðinni",
+      "optedOut": "Heimsóknir þínar úr þessu tæki eru ekki lengur taldar með í tölfræðinni.",
+      "optIn": "Telja heimsóknir mínar aftur"
+    },
+    "contact": {
+      "title": "Hafa samband",
+      "text": "Natural Time er gefið út af Sylvain, einnig þekktur sem Biquette. Spurningar og beiðnir: {mail}. Kóði vefsins er opinn á {code}."
+    },
+    "updated": "Uppfært {date}."
+  },
   "welcome": {
     "title": "Náttúrulegur Tími",
     "subtitle": "Ný tímavenja",
@@ -43,7 +71,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Náttúrulegur Tími er ekki vara.",
-      "statement": "Hann er **samkomulag** í almenningseigu, **rétt eins og metrinn**, lítrinn eða grammið. Hann tilheyrir engum og öllum sem nota hann.",
+      "statement": "Hann er **samkomulag** __í almenningseigu__, rétt eins og metrinn, lítrinn eða grammið. Hann tilheyrir engum og öllum sem nota hann.",
       "cta": "Náttúrulegur Tími á GitHub",
       "author": "Sylvain, einnig þekktur sem \"Biquette\", skapaði Náttúrulegan Tíma. Allt hófst með einfaldri hugmynd: Það er óþarflega flókið hvernig við skiptum tímanum. Gervitaktur klukknanna okkar færir okkur úr takti við lifandi heiminn.",
       "links": { "site": "Önnur verkefni höfundarins", "shop": "Kaupa klukku", "donate": "Styrkja verkefnið" },
@@ -112,6 +140,9 @@
   },
   "navigation": {
     "home": "Heim",
+    "clock": "Klukka",
+    "moons": "13 tungl",
+    "language": "Tungumál",
     "openMenu": "Opna valmynd",
     "closeMenu": "Loka valmynd",
     "mainMenu": "Aðalvalmynd",
@@ -125,6 +156,9 @@
       "notification": {
         "title": "Leiðbeiningar Náttúrulegrar Klukku",
         "message": "Velkomin! Þessi sjónræna leiðsögn útskýrir hvernig 360° náttúrulega klukkan virkar á augabragði"
+      },
+      "intro": {
+        "title": "Hvernig virkar náttúruleg klukka?"
       },
       "step1": {
         "title": "Ég er náttúruleg klukka",
@@ -189,11 +223,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Uppgötvaðu 13 Tungla Spírallinn, algilt dagatal byggt alfarið á náttúrulegum hringrásum"
+        "description": "Ár í takti við náttúruna, í 13 tunglum með 28 dögum"
       },
       "notification": {
         "title": "13 Tungla Leiðbeiningar",
         "message": "Velkomin! Þessi sjónræna leiðsögn útskýrir hvernig 13 tungla dagatalið virkar á augabragði"
+      },
+      "intro": {
+        "title": "Hvernig virkar 13 Tungla Spírallinn?"
       },
       "step1": {
         "title": "Ég er dagatal með 13 mánuðum af 28 dögum",
@@ -260,6 +297,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "sólin sest eftir {angle}°",
+      "sunrise": "sólin rís eftir {angle}°",
+      "midnightSun": "sólin sest ekki í dag",
+      "polarNight": "sólin rís ekki í dag",
+      "ahead": "eftir {angle}°",
+      "ago": "fyrir {angle}°",
+      "equivalent": "jafng. {date}"
+    },
     "title": "Náttúrulegs Tíma Klukka",
     "subtitle": "Einn vísir í takt við sólina",
     "meta": {
@@ -269,6 +315,7 @@
       "ogUrl": "https://naturaltime.app/is/natturulegt-tima-klukka/"
     },
     "timeTravel": {
+      "now": "Aftur til núna",
       "title": "Tímaferð",
       "speedSelector": "Ferðahraði",
       "resetButton": "Endurstilla",
@@ -310,16 +357,9 @@
     "menu": {
       "settings": "Stillingar",
       "locationPicker": "Velja staðsetningu",
-      "simplifiedMode": {
-        "title": "Einfölduð hönnun",
-        "fullMode": "Full hönnun"
-      },
       "understanding": "Skilningur",
       "startTutorial": "Byrja leiðbeiningar",
-      "faq": "Algengar spurningar",
-      "specialMode": "Sérstök stilling",
-      "timeTravel": "Tímaferð",
-      "diyMode": "DIY-stilling"
+      "faq": "Algengar spurningar"
     },
     "diy": {
       "exitButton": "Hætta í DIY-stillingu",

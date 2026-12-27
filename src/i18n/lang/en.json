@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Privacy",
+    "lead": "This page covers the website naturaltime.app.",
+    "data": {
+      "title": "In short",
+      "text": "No account, no ads, no ad tracking. No data is sold."
+    },
+    "place": {
+      "title": "Location",
+      "text": "The place you choose is used to calculate the position of the sun. It is stored on your device, where all calculations are made. It is never sent to the naturaltime.app server.\n\nTo erase it: tap the version number at the bottom of the home page."
+    },
+    "services": {
+      "title": "Outside services",
+      "text": "Showing the map, searching for a town and finding the name of a place rely on outside services: OpenStreetMap and Photon. They receive the search or the coordinates, along with your IP address.\n\nThey are only used when you choose a place or when geolocation is on."
+    },
+    "visits": {
+      "title": "Audience",
+      "text": "The website counts page views and a few actions (following a tutorial, choosing a place, opening a question, following a link) with Matomo, running on our own server, and never sends your location. One cookie, for this site only, recognises the device from one visit to the next, for 13 months at most. It is never used for advertising. What the browser sends (language, type of device, country) is only used for statistics.",
+      "optOut": "Do not count my visits in the statistics",
+      "optedOut": "Your visits from this device are no longer counted in the statistics.",
+      "optIn": "Count my visits again"
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "Natural Time is published by Sylvain, also known as Biquette. For any question or request: {mail}. The code of the website is public, on {code}."
+    },
+    "updated": "Updated on {date}."
+  },
   "welcome": {
     "title": "Natural Time",
     "subtitle": "A new time convention",
@@ -11,8 +39,8 @@
       }
     },
     "moonsHero": {
-      "titleLine1": "I am a",
-      "titleLine2": "spiral of 13 moons",
+      "titleLine1": "I am ~~a calendar~~",
+      "titleLine2": "a spiral of 13 moons",
       "subtitle": "One year: 13 equal months of 28 days, plus Rainbow Day",
       "cta": {
         "howToRead": "How does it work?"
@@ -25,8 +53,7 @@
       "moonWord": "moon",
       "sameWord": "13 identical months",
       "links": {
-        "spiral": "Open the 13 moons",
-        "faq": "FAQ"
+        "spiral": "Open the 13 moons"
       }
     },
     "intro": {
@@ -35,20 +62,7 @@
       "handWord": "a single hand",
       "dialWord": "360° dial",
       "sunWord": "sun",
-      "referenceWord": "universal reference",
-      "video": {
-        "label": "Watch the introduction",
-        "offline": "The video comes back as soon as you are online."
-      },
-      "links": {
-        "clock": "Start the clock",
-        "faq": "FAQ"
-      }
-    },
-    "turn": {
-      "line1": "Natural Time is more than a clock.",
-      "line2": "It is also a “{spiral}”.",
-      "spiral": "calendar"
+      "referenceWord": "universal reference"
     },
     "topbar": {
       "before": "Natural Time won a Pebble ",
@@ -60,7 +74,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Natural Time is not a product.",
-      "statement": "It is **a convention** in the public domain, **like the metre**, the litre or the gram. It belongs to no one, and to everyone who uses it.",
+      "statement": "It is **a convention** __in the public domain__, like the metre, the litre or the gram. It belongs to no one, and to everyone who uses it.",
       "cta": "Natural Time on GitHub",
       "author": "Natural Time was created by Sylvain, alias “Biquette”. It began with a simple hunch: the way we cut up time is absurdly complex. This system was meant to make life simpler. Instead, it cut us off from the living world.",
       "links": {
@@ -128,8 +142,9 @@
   },
   "navigation": {
     "home": "Home",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
+    "clock": "Clock",
+    "moons": "13 moons",
+    "language": "Language",
     "mainMenu": "Main menu",
     "openSettings": "Open settings"
   },
@@ -141,6 +156,9 @@
       "notification": {
         "title": "Natural Clock Tutorial",
         "message": "Welcome! This visual guide explains how the 360° natural clock works in the blink of an eye"
+      },
+      "intro": {
+        "title": "How does a natural clock work?"
       },
       "step1": {
         "title": "I am a natural clock",
@@ -205,11 +223,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Discover the 13 Moons Spiral, a universal calendar entirely based on natural cycles"
+        "description": "A year set to nature, in 13 moons of 28 days"
       },
       "notification": {
         "title": "13 Moons Tutorial",
         "message": "Welcome! This visual guide explains how the 13 moons calendar works in the blink of an eye"
+      },
+      "intro": {
+        "title": "How does the 13 Moons Spiral work?"
       },
       "step1": {
         "title": "I am a calendar with 13 months of 28 days",
@@ -285,6 +306,7 @@
       "ogUrl": "https://naturaltime.app/en/natural-time-clock/"
     },
     "timeTravel": {
+      "now": "Back to now",
       "title": "Time Travel",
       "speedSelector": "Travel speed",
       "resetButton": "Reset",
@@ -323,20 +345,6 @@
       "configureButton": "Configure",
       "skipWelcomeButton": "Skip"
     },
-    "menu": {
-      "settings": "Settings",
-      "locationPicker": "Choose location",
-      "simplifiedMode": {
-        "title": "Simplified design",
-        "fullMode": "Full design"
-      },
-      "understanding": "Understanding",
-      "startTutorial": "Start tutorial",
-      "faq": "Frequently asked questions",
-      "specialMode": "Special mode",
-      "timeTravel": "Time travel",
-      "diyMode": "DIY mode"
-    },
     "diy": {
       "exitButton": "Exit DIY mode",
       "subtitle": "Angles to set your natural clock",
@@ -371,6 +379,15 @@
         "description": "In this hemisphere, the clock rotates counterclockwise (right to left) to match the sun's movement in the sky.",
         "dismissButton": "Got it"
       }
+    },
+    "info": {
+      "sunset": "the sun sets in {angle}°",
+      "sunrise": "the sun rises in {angle}°",
+      "midnightSun": "the sun does not set today",
+      "polarNight": "the sun does not rise today",
+      "ahead": "in {angle}°",
+      "ago": "{angle}° ago",
+      "equivalent": "eq. {date}"
     },
     "component": {
       "title": "Natural Time"
@@ -408,19 +425,6 @@
       "tutorialStep": "Tutorial",
       "configureButton": "Configure",
       "skipWelcomeButton": "Skip"
-    },
-    "menu": {
-      "settings": "Settings",
-      "locationPicker": "Choose location",
-      "viewMode": {
-        "spiralTitle": "Show as spiral",
-        "verticalTitle": "Show vertically"
-      },
-      "understanding": "Understanding",
-      "startTutorial": "Start tutorial",
-      "faq": "Frequently asked questions",
-      "specialMode": "Special mode",
-      "timeTravel": "Time travel"
     },
     "notifications": {
       "geolocation": {

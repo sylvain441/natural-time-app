@@ -383,9 +383,9 @@ Vergiss nicht, die Position bei Reisen zu ändern. Du kannst auch die Geolokalis
 
 #### Wie werden Nutzerdaten verwaltet und geschützt?
 
-Die astronomischen Berechnungen erfolgen vollständig auf deinem Gerät. Es werden keine personenbezogenen Daten gespeichert. Die App funktioniert übrigens auch perfekt offline (außer der interaktiven Karte).
+Die astronomischen Berechnungen erfolgen vollständig auf deinem Gerät. Der Ort, den du wählst, wird nie an unseren Server gesendet. Die App funktioniert übrigens auch perfekt offline (außer der interaktiven Karte).
 
-Um eine Vorstellung von der Nutzung der Anwendung zu bekommen, wird ein selbst gehosteter Matomo‑Server (Open‑Source‑Pendant zu Google Analytics) verwendet. Dieser Server erfasst nur die Zahl eindeutiger Besucher und die Seitenaufrufe. Personenbezogene Daten werden nicht gespeichert.
+Um eine Vorstellung von der Nutzung der Anwendung zu bekommen, wird ein selbst gehosteter Matomo‑Server (Open‑Source‑Pendant zu Google Analytics) verwendet. Dieser Server zählt Seitenaufrufe und einige Handlungen, nie deinen Standort. Alles ist auf der Seite [Datenschutz](/de/datenschutz/) erklärt, wo du dich auch von der Zählung ausnehmen kannst.
 
 #### Natürliche Zeit auf der Pebble-Smartwatch
 

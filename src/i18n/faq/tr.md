@@ -375,9 +375,9 @@ Seyahat ederken coğrafi konumu değiştirmeyi unutmayın. Uygulamanın konumunu
 
 #### Kullanıcı verileri nasıl yönetiliyor ve korunuyor?
 
-Astronomik hesaplamalar tamamen cihazınızda gerçekleştirilir. Hiçbir kişisel veri kaydedilmez. Uygulama zaten mükemmel çevrimdışı çalışır (etkileşimli harita hariç).
+Astronomik hesaplamalar tamamen cihazınızda gerçekleştirilir. Seçtiğiniz yer asla sunucumuza gönderilmez. Uygulama zaten mükemmel çevrimdışı çalışır (etkileşimli harita hariç).
 
-Uygulamanın trafiği hakkında fikir edinmek için, kendi kendine barındırılan bir Matomo sunucusu (Google Analytics'in açık kaynak eşdeğeri) kullanılmaktadır. Bu sunucu yalnızca benzersiz ziyaretçi sayısını ve sayfa görüntüleme sayısını kaydeder. Hiçbir kişisel veri kaydedilmez.
+Uygulamanın trafiği hakkında fikir edinmek için, kendi kendine barındırılan bir Matomo sunucusu (Google Analytics'in açık kaynak eşdeğeri) kullanılmaktadır. Bu sunucu sayfa görüntülemelerini ve birkaç eylemi sayar, konumunuzu asla. Her şey [Gizlilik](/tr/gizlilik/) sayfasında açıklanır; orada sayılmamayı da seçebilirsiniz.
 
 #### Pebble akıllı saatinde Doğal Zaman
 

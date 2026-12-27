@@ -12,7 +12,7 @@ import 'vite-ssg'
 
 // Function to generate routes for all languages
 function generateRoutesForAllLanguages() {
-  const routes = ['/', '/startpwa/']
+  const routes = ['/', '/startpwa/', '/404']
   
   AVAILABLE_LANGUAGES.forEach(lang => {
     // Add the base route for each language
@@ -40,17 +40,13 @@ function generateSitemapXml() {
     // Add the base route for each language
     xml += `  <url>\n`
     xml += `    <loc>${baseUrl}/${lang}/</loc>\n`
-    xml += `    <changefreq>weekly</changefreq>\n`
-    xml += `    <priority>1.0</priority>\n`
     xml += `  </url>\n`
     
     // Add routes for each page type defined in ROUTE_PATHS
     Object.keys(ROUTE_PATHS).forEach(routeKey => {
       if (ROUTE_PATHS[routeKey][lang]) {
         xml += `  <url>\n`
-        xml += `    <loc>${baseUrl}/${lang}/${ROUTE_PATHS[routeKey][lang]}</loc>\n`
-        xml += `    <changefreq>weekly</changefreq>\n`
-        xml += `    <priority>0.8</priority>\n`
+        xml += `    <loc>${baseUrl}/${lang}/${encodeURI(ROUTE_PATHS[routeKey][lang])}/</loc>\n`
         xml += `  </url>\n`
       }
     })
@@ -58,6 +54,28 @@ function generateSitemapXml() {
   
   xml += '</urlset>'
   return xml
+}
+
+// What a home page says of itself to the machines that read it, taken from its own words: the site, the app, and each question with its answer
+function structuredData(content, lang) {
+  const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const meta = name => plain(content.match(new RegExp(`<meta\\s+(?:name|property)="${name}"\\s+content="([^"]*)"`))?.[1] ?? '');
+  const url = `https://naturaltime.app/${lang}/`, author = { '@type': 'Person', name: 'Sylvain', alternateName: 'Biquette', url: 'https://biquette.xyz' };
+  const questions = [...content.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>([\s\S]*?)(?=<h[34][ >]|<\/div>)/g)].map(([, question, answer]) => ({ '@type': 'Question', name: plain(question), acceptedAnswer: { '@type': 'Answer', text: plain(answer) } }));
+  const graph = [
+    { '@type': 'WebSite', '@id': `${url}#site`, url, name: meta('og:title').split(' - ')[0], description: meta('description'), inLanguage: lang, author },
+    { '@type': 'WebApplication', name: 'Natural Time', url, description: meta('description'), inLanguage: lang, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, license: 'https://github.com/sylvain441/natural-time-app/blob/main/LICENSE', author },
+    ...(questions.length ? [{ '@type': 'FAQPage', '@id': `${url}#FAQ`, inLanguage: lang, mainEntity: questions }] : []),
+  ];
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+}
+
+// For the assistants that look for it: the pages and the questions, as Markdown, in English
+async function generateLlmsTxt(fs) {
+  const read = path => fs.promises.readFile(fileURLToPath(new URL(path, import.meta.url)), 'utf8');
+  const en = JSON.parse(await read('./src/i18n/lang/en.json')), faq = await read('./src/i18n/faq/en.md');
+  const page = (key, meta) => `- [${meta.title}](https://naturaltime.app/en/${key ? `${ROUTE_PATHS[key].en}/` : ''}): ${meta.description}`;
+  return `# ${en.welcome.title}\n\n> ${en.welcome.meta.description}\n\n${[page('', en.welcome.meta), page('time', en.clock.meta), page('13moons', en.spiral.meta)].join('\n')}\n- [Source code](https://github.com/sylvain441/natural-time-app)\n\n## ${en.faq.title}\n\n${faq}`;
 }
 
 // Function to inject SEO meta tags
@@ -138,7 +156,8 @@ async function injectSEOTags(filePath, lang) {
                     .replace(/<meta charset[^>]*>/g, '');
     
     // Insert the tags after the opening head tag
-    content = content.replace(/<head>/, `<head>${seoTags}`);
+    const isHome = canonicalPath === `${lang}/`;
+    content = content.replace(/<head>/, () => `<head>${seoTags}${isHome ? `\n    ${structuredData(content, lang)}` : ''}`);
     
     await fs.promises.writeFile(filePath, content, 'utf8');
   } catch (err) {
@@ -189,7 +208,7 @@ export default defineConfig({
         workbox: {
         // Precache essential assets
         globPatterns: [
-          '**/*.{js,css,ico,jpg,png,svg,ttf}', // Inclure les polices TTF
+          '**/*.{js,css,ico,jpg,png,webp,svg,ttf}', // Inclure les polices TTF
           'index.html',
           'startpwa/index.html',
           'manifest.webmanifest'
@@ -320,24 +339,14 @@ export default defineConfig({
         const sitemapContent = generateSitemapXml();
         await fs.promises.writeFile(path.join(distDir, 'sitemap.xml'), sitemapContent, 'utf8');
         
-        // Generate robots.txt with additional SEO-friendly directives
-        const robotsContent = `User-agent: *
-Allow: /
-Disallow: /startpwa
+        await fs.promises.writeFile(path.join(distDir, 'llms.txt'), await generateLlmsTxt(fs), 'utf8');
 
-# Crawl-delay: 10
-# Allow crawling of JavaScript and CSS
-Allow: *.js
-Allow: *.css
-Allow: *.jpg
-Allow: *.jpeg
-Allow: *.gif
-Allow: *.png
-Allow: *.svg
+        // What GitHub Pages shows for an address that does not exist, in place of its own page
+        await fs.promises.rename(path.join(distDir, '404', 'index.html'), path.join(distDir, '404.html'));
+        await fs.promises.rmdir(path.join(distDir, '404'));
+        const notFound = await fs.promises.readFile(path.join(distDir, '404.html'), 'utf8');
+        await fs.promises.writeFile(path.join(distDir, '404.html'), notFound.replace('<!--app-lang-->', DEFAULT_LANGUAGE).replace('<head>', '<head>\n    <meta name="robots" content="noindex" />'), 'utf8');
 
-Sitemap: https://naturaltime.app/sitemap.xml`;
-        await fs.promises.writeFile(path.join(distDir, 'robots.txt'), robotsContent, 'utf8');
-        
         // Fix lang attribute and inject SEO tags in each HTML file
         async function fixLangAttribute(filePath, targetLang) {
           try {
@@ -355,9 +364,6 @@ Sitemap: https://naturaltime.app/sitemap.xml`;
           const langDir = path.join(distDir, lang);
           
           if (fs.existsSync(langDir)) {
-            // Fix the main index.html for this language
-            await fixLangAttribute(path.join(langDir, 'index.html'), lang);
-            
             // Process HTML files in this language directory
             const files = await fs.promises.readdir(langDir);
             for (const file of files) {

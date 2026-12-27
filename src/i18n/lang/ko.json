@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "개인정보 보호",
+    "lead": "이 페이지는 naturaltime.app 웹사이트에 관한 내용입니다.",
+    "data": {
+      "title": "요약",
+      "text": "계정도, 광고도, 광고 추적도 없습니다. 어떤 데이터도 판매하지 않습니다."
+    },
+    "place": {
+      "title": "위치",
+      "text": "선택한 장소는 태양의 위치를 계산하는 데 사용됩니다. 장소는 사용자의 기기에 저장되며 모든 계산도 기기에서 이루어집니다. naturaltime.app 서버로 전송되는 일은 없습니다.\n\n삭제하려면 홈 화면 맨 아래의 버전 번호를 누르세요."
+    },
+    "services": {
+      "title": "외부 서비스",
+      "text": "지도 표시, 도시 검색, 장소 이름 찾기에는 외부 서비스인 OpenStreetMap과 Photon을 사용합니다. 이 서비스들은 검색어 또는 좌표와 IP 주소를 받습니다.\n\n장소를 선택하거나 위치 정보가 켜져 있을 때만 사용됩니다."
+    },
+    "visits": {
+      "title": "방문 통계",
+      "text": "이 사이트는 조회된 페이지와 몇 가지 동작(튜토리얼 보기, 장소 선택, 질문 열기, 링크 열기)을 자체 서버에 설치된 Matomo로 집계하며, 위치는 절대 포함하지 않습니다. 이 사이트 전용 쿠키 하나가 최대 13개월 동안 다음 방문에서도 같은 기기를 알아봅니다. 광고에는 사용하지 않습니다. 브라우저가 전송하는 정보(언어, 기기 종류, 국가)는 통계에만 사용됩니다.",
+      "optOut": "내 방문을 통계에 포함하지 않기",
+      "optedOut": "이 기기에서의 방문은 더 이상 통계에 포함되지 않습니다.",
+      "optIn": "내 방문을 다시 포함하기"
+    },
+    "contact": {
+      "title": "연락처",
+      "text": "Natural Time은 Biquette라고도 불리는 Sylvain이 운영합니다. 질문이나 요청: {mail}. 사이트의 코드는 {code}에 공개되어 있습니다."
+    },
+    "updated": "업데이트: {date}"
+  },
   "welcome": {
     "title": "자연 시간",
     "subtitle": "새로운 시간 개념",
@@ -60,7 +88,7 @@
     "commons": {
       "kicker": "오픈소스",
       "lead": "자연 시간은 상품이 아닙니다.",
-      "statement": "자연 시간은 **미터나 리터, 그램처럼** 퍼블릭 도메인에 속한 **시간 체계**입니다. 누구의 소유도 아니며, 사용하는 모든 사람의 것입니다.",
+      "statement": "자연 시간은 미터나 리터, 그램처럼 __퍼블릭 도메인__에 속한 **시간 체계**입니다. 누구의 소유도 아니며, 사용하는 모든 사람의 것입니다.",
       "cta": "GitHub에서 Natural Time 보기",
       "author": "자연 시간은 Sylvain(별명 “Biquette”)이 만들었습니다. 모든 것은 단순한 직감에서 시작했습니다. 우리가 시간을 나누는 방식은 쓸데없이 복잡하고, 시계가 만드는 인공적인 리듬은 우리를 생명 세계와 어긋나게 합니다.",
       "links": {
@@ -133,6 +161,9 @@
   },
   "navigation": {
     "home": "홈",
+    "clock": "시계",
+    "moons": "13달",
+    "language": "언어",
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기",
     "mainMenu": "메인 메뉴",
@@ -146,6 +177,9 @@
       "notification": {
         "title": "자연 시계 튜토리얼",
         "message": "환영합니다! 이 시각적 가이드는 360° 자연 시계의 작동 방식을 한눈에 설명합니다"
+      },
+      "intro": {
+        "title": "자연 시계는 어떻게 작동하나요?"
       },
       "step1": {
         "title": "저는 자연 시계입니다",
@@ -210,11 +244,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "자연 주기에 완전히 기반한 보편적 달력인 13달 나선을 발견하세요"
+        "description": "자연의 리듬에 맞춘 한 해, 28일씩 13달"
       },
       "notification": {
         "title": "13달 튜토리얼",
         "message": "환영합니다! 이 시각적 가이드는 13달 달력의 작동 방식을 한눈에 설명합니다"
+      },
+      "intro": {
+        "title": "13달 나선은 어떻게 작동하나요?"
       },
       "step1": {
         "title": "저는 28일씩 13개월로 된 달력입니다",
@@ -281,6 +318,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "일몰까지 {angle}°",
+      "sunrise": "일출까지 {angle}°",
+      "midnightSun": "오늘은 해가 지지 않습니다",
+      "polarNight": "오늘은 해가 뜨지 않습니다",
+      "ahead": "{angle}° 후",
+      "ago": "{angle}° 전",
+      "equivalent": "{date}에 해당"
+    },
     "title": "자연 시간 시계",
     "subtitle": "태양과 동기화된 단일 시침",
     "meta": {
@@ -290,6 +336,7 @@
       "ogUrl": "https://naturaltime.app/ko/jayeon-sigan-sigye/"
     },
     "timeTravel": {
+      "now": "지금으로 돌아가기",
       "title": "시간 여행",
       "speedSelector": "여행 속도",
       "resetButton": "초기화",
@@ -331,16 +378,9 @@
     "menu": {
       "settings": "설정",
       "locationPicker": "위치 선택",
-      "simplifiedMode": {
-        "title": "간소화된 디자인",
-        "fullMode": "전체 디자인"
-      },
       "understanding": "이해하기",
       "startTutorial": "튜토리얼 시작",
-      "faq": "자주 묻는 질문",
-      "specialMode": "특수 모드",
-      "timeTravel": "시간 여행",
-      "diyMode": "DIY 모드"
+      "faq": "자주 묻는 질문"
     },
     "diy": {
       "exitButton": "DIY 모드 종료",

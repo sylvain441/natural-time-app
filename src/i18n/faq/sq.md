@@ -375,9 +375,9 @@ Mos harroni të ndryshoni pozicionin gjeografik kur udhëtoni. Mund të aktivizo
 
 #### Si menaxhohen dhe mbrohen të dhënat e përdoruesve?
 
-Llogaritjet astronomike kryhen tërësisht në pajisjen tuaj. Asnjë e dhënë personale nuk regjistrohet. Aplikacioni funksionon perfektisht jashtë linje gjithashtu (përveç hartës interaktive).
+Llogaritjet astronomike kryhen tërësisht në pajisjen tuaj. Vendi që zgjidhni nuk dërgohet kurrë te serveri ynë. Aplikacioni funksionon perfektisht jashtë linje gjithashtu (përveç hartës interaktive).
 
-Për të pasur një ide të trafikut të aplikacionit, përdoret një server Matomo i vetë-strehuar (ekuivalenti me burim të hapur i Google Analytics). Ky server regjistron vetëm numrin e vizitorëve unikë dhe numrin e faqeve të shikuara. Asnjë e dhënë personale nuk regjistrohet.
+Për të pasur një ide të trafikut të aplikacionit, përdoret një server Matomo i vetë-strehuar (ekuivalenti me burim të hapur i Google Analytics). Ky server numëron faqet e shikuara dhe disa veprime, kurrë vendndodhjen tuaj. Gjithçka shpjegohet në faqen [Privatësia](/sq/privatesia/), ku mund të kërkoni edhe të mos numëroheni.
 
 #### Koha Natyrore në orën inteligjente Pebble
 

@@ -375,9 +375,9 @@ Ekki gleyma að breyta landfræðilegri staðsetningu þegar þú ferðast. Þú
 
 #### Hvernig er gögnum notenda stjórnað og verndað?
 
-Stjörnufræðilegir útreikningar eru gerðir alveg á tækinu þínu. Engin persónuleg gögn eru skráð. Forritið virkar reyndar fullkomlega án nettengingar (nema gagnvirka kortið).
+Stjörnufræðilegir útreikningar eru gerðir alveg á tækinu þínu. Staðurinn sem þú velur er aldrei sendur á netþjóninn okkar. Forritið virkar reyndar fullkomlega án nettengingar (nema gagnvirka kortið).
 
-Til að fá hugmynd um umferð forritsins er sjálfhýst Matomo þjónn (opinn hugbúnaður sem jafngildir Google Analytics) notuð. Þessi þjónn skráir aðeins fjölda einstakra gesta og fjölda síðuflettinga. Engin persónuleg gögn eru skráð.
+Til að fá hugmynd um umferð forritsins er sjálfhýst Matomo þjónn (opinn hugbúnaður sem jafngildir Google Analytics) notuð. Þessi þjónn telur síðuflettingar og nokkrar aðgerðir, aldrei staðsetningu þína. Allt er útskýrt á síðunni [Persónuvernd](/is/personuvernd/), þar sem þú getur líka valið að vera ekki talin með.
 
 #### Natural Time á Pebble-snjallúrinu
 

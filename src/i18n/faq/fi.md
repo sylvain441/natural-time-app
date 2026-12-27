@@ -375,9 +375,9 @@ Muista vaihtaa maantieteellinen sijainti matkustaessasi. Voit myös aktivoida pa
 
 #### Miten käyttäjätietoja hallinnoidaan ja suojataan?
 
-Tähtitieteelliset laskelmat suoritetaan kokonaan laitteellasi. Henkilötietoja ei tallenneta. Sovellus toimii muuten täydellisesti offline-tilassa (paitsi interaktiivinen kartta).
+Tähtitieteelliset laskelmat suoritetaan kokonaan laitteellasi. Valitsemaasi paikkaa ei koskaan lähetetä palvelimellemme. Sovellus toimii muuten täydellisesti offline-tilassa (paitsi interaktiivinen kartta).
 
-Saadakseen käsityksen sovelluksen liikenteestä käytetään itse ylläpidettyä Matomo-palvelinta (Google Analyticsin avoimen lähdekoodin vastine). Tämä palvelin tallentaa vain yksilöllisten vierailijoiden määrän ja sivunäyttöjen määrän. Henkilötietoja ei tallenneta.
+Saadakseen käsityksen sovelluksen liikenteestä käytetään itse ylläpidettyä Matomo-palvelinta (Google Analyticsin avoimen lähdekoodin vastine). Palvelin laskee sivunäytöt ja muutaman toiminnon, ei koskaan sijaintiasi. Kaikki on selitetty sivulla [Tietosuoja](/fi/tietosuoja/), jossa voit myös valita, ettei käyntejäsi lasketa.
 
 #### Natural Time Pebble-älykellossa
 

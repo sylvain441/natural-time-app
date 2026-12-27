@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Quyền riêng tư",
+    "lead": "Trang này nói về trang web naturaltime.app.",
+    "data": {
+      "title": "Tóm tắt",
+      "text": "Không tài khoản, không quảng cáo, không theo dõi quảng cáo. Không dữ liệu nào bị bán."
+    },
+    "place": {
+      "title": "Vị trí",
+      "text": "Địa điểm bạn chọn được dùng để tính vị trí của mặt trời. Nó được lưu trên thiết bị của bạn, nơi thực hiện mọi phép tính. Nó không bao giờ được gửi đến máy chủ của naturaltime.app.\n\nĐể xóa: chạm vào số phiên bản ở cuối trang chủ."
+    },
+    "services": {
+      "title": "Dịch vụ bên ngoài",
+      "text": "Việc hiển thị bản đồ, tìm một thành phố và tìm tên một địa điểm đi qua các dịch vụ bên ngoài: OpenStreetMap và Photon. Các dịch vụ này nhận nội dung tìm kiếm hoặc tọa độ, cùng địa chỉ IP của bạn.\n\nChúng chỉ được dùng khi bạn chọn một địa điểm hoặc khi bật định vị."
+    },
+    "visits": {
+      "title": "Thống kê truy cập",
+      "text": "Trang web đếm số trang được xem và một vài thao tác (theo dõi hướng dẫn, chọn địa điểm, mở câu hỏi, mở liên kết) bằng Matomo trên máy chủ của chính chúng tôi, không bao giờ kèm theo vị trí của bạn. Một cookie, chỉ thuộc trang web này, nhận ra thiết bị giữa các lần truy cập, tối đa 13 tháng. Nó không phục vụ quảng cáo nào. Những gì trình duyệt gửi (ngôn ngữ, loại thiết bị, quốc gia) chỉ dùng cho thống kê.",
+      "optOut": "Không tính lượt truy cập của tôi vào thống kê",
+      "optedOut": "Lượt truy cập của bạn từ thiết bị này không còn được tính vào thống kê.",
+      "optIn": "Tính lại lượt truy cập của tôi"
+    },
+    "contact": {
+      "title": "Liên hệ",
+      "text": "Natural Time do Sylvain, còn gọi là Biquette, phát hành. Mọi câu hỏi hoặc yêu cầu: {mail}. Mã nguồn của trang web được công khai trên {code}."
+    },
+    "updated": "Cập nhật ngày {date}."
+  },
   "welcome": {
     "title": "Thời Gian Tự Nhiên",
     "subtitle": "Một quy ước thời gian mới",
@@ -60,7 +88,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Thời Gian Tự Nhiên không phải là một sản phẩm.",
-      "statement": "Đó là **một quy ước** thuộc phạm vi công cộng, **giống như mét**, lít hay gam. Nó không thuộc về riêng ai mà thuộc về tất cả những người sử dụng nó.",
+      "statement": "Đó là **một quy ước** __thuộc phạm vi công cộng__, giống như mét, lít hay gam. Nó không thuộc về riêng ai mà thuộc về tất cả những người sử dụng nó.",
       "cta": "Natural Time trên GitHub",
       "author": "Thời Gian Tự Nhiên do Sylvain, biệt danh “Biquette”, sáng tạo. Mọi thứ bắt đầu từ một linh cảm đơn giản: cách chúng ta chia thời gian hằng ngày phức tạp một cách không cần thiết. Nhịp điệu nhân tạo của đồng hồ khiến chúng ta lệch nhịp với thế giới sống.",
       "links": {
@@ -133,6 +161,9 @@
   },
   "navigation": {
     "home": "Trang chủ",
+    "clock": "Đồng hồ",
+    "moons": "13 trăng",
+    "language": "Ngôn ngữ",
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "mainMenu": "Menu chính",
@@ -146,6 +177,9 @@
       "notification": {
         "title": "Hướng Dẫn Đồng Hồ Tự Nhiên",
         "message": "Chào mừng! Hướng dẫn trực quan này giải thích cách hoạt động của đồng hồ tự nhiên 360° trong nháy mắt"
+      },
+      "intro": {
+        "title": "Đồng hồ tự nhiên hoạt động như thế nào?"
       },
       "step1": {
         "title": "Tôi là đồng hồ tự nhiên",
@@ -210,11 +244,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Khám phá Xoắn Ốc 13 Trăng, một lịch phổ quát hoàn toàn dựa trên các chu kỳ tự nhiên"
+        "description": "Một năm theo nhịp thiên nhiên, trong 13 trăng, mỗi trăng 28 ngày"
       },
       "notification": {
         "title": "Hướng Dẫn 13 Trăng",
         "message": "Chào mừng! Hướng dẫn trực quan này giải thích cách hoạt động của lịch 13 trăng trong nháy mắt"
+      },
+      "intro": {
+        "title": "Xoắn Ốc 13 Trăng hoạt động như thế nào?"
       },
       "step1": {
         "title": "Tôi là lịch có 13 tháng với 28 ngày",
@@ -281,6 +318,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "mặt trời lặn sau {angle}°",
+      "sunrise": "mặt trời mọc sau {angle}°",
+      "midnightSun": "hôm nay mặt trời không lặn",
+      "polarNight": "hôm nay mặt trời không mọc",
+      "ahead": "sau {angle}°",
+      "ago": "{angle}° trước",
+      "equivalent": "tương đương {date}"
+    },
     "title": "Đồng Hồ Thời Gian Tự Nhiên",
     "subtitle": "Một kim đồng bộ với mặt trời",
     "meta": {
@@ -290,6 +336,7 @@
       "ogUrl": "https://naturaltime.app/vi/dong-ho-thoi-gian-tu-nhien/"
     },
     "timeTravel": {
+      "now": "Trở về hiện tại",
       "title": "Du Hành Thời Gian",
       "speedSelector": "Tốc độ du hành",
       "resetButton": "Đặt lại",
@@ -331,16 +378,9 @@
     "menu": {
       "settings": "Cài đặt",
       "locationPicker": "Chọn vị trí",
-      "simplifiedMode": {
-        "title": "Thiết kế đơn giản",
-        "fullMode": "Thiết kế đầy đủ"
-      },
       "understanding": "Hiểu biết",
       "startTutorial": "Bắt đầu hướng dẫn",
-      "faq": "Câu hỏi thường gặp",
-      "specialMode": "Chế độ đặc biệt",
-      "timeTravel": "Du hành thời gian",
-      "diyMode": "Chế độ DIY"
+      "faq": "Câu hỏi thường gặp"
     },
     "diy": {
       "exitButton": "Thoát chế độ DIY",

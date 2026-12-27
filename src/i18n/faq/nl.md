@@ -375,9 +375,9 @@ Vergeet niet de geografische positie te veranderen wanneer je reist. Je kunt ook
 
 #### Hoe worden gebruikersgegevens beheerd en beschermd?
 
-Astronomische berekeningen worden volledig op je apparaat uitgevoerd. Er worden geen persoonlijke gegevens opgeslagen. De applicatie werkt trouwens perfect offline (behalve de interactieve kaart).
+Astronomische berekeningen worden volledig op je apparaat uitgevoerd. De plaats die je kiest, wordt nooit naar onze server gestuurd. De applicatie werkt trouwens perfect offline (behalve de interactieve kaart).
 
-Om een idee te krijgen van het verkeer van de applicatie, wordt een zelf-gehoste Matomo-server (open source equivalent van Google Analytics) gebruikt. Deze server registreert alleen het aantal unieke bezoekers en het aantal paginaweergaven. Er worden geen persoonlijke gegevens opgeslagen.
+Om een idee te krijgen van het verkeer van de applicatie, wordt een zelf-gehoste Matomo-server (open source equivalent van Google Analytics) gebruikt. Deze server telt bekeken pagina's en enkele handelingen, nooit je locatie. Alles staat uitgelegd op de pagina [Privacy](/nl/privacy/), waar je ook kunt vragen om niet meegeteld te worden.
 
 #### Natuurlijke Tijd op de Pebble-smartwatch
 

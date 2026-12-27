@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Tietosuoja",
+    "lead": "Tämä sivu koskee sivustoa naturaltime.app.",
+    "data": {
+      "title": "Lyhyesti",
+      "text": "Ei tiliä, ei mainoksia, ei mainosseurantaa. Tietoja ei myydä."
+    },
+    "place": {
+      "title": "Sijainti",
+      "text": "Valitsemaasi paikkaa käytetään auringon aseman laskemiseen. Se tallennetaan laitteellesi, jossa kaikki laskelmat tehdään. Sitä ei koskaan lähetetä naturaltime.appin palvelimelle.\n\nVoit poistaa sen napauttamalla etusivun alareunan versionumeroa."
+    },
+    "services": {
+      "title": "Ulkoiset palvelut",
+      "text": "Kartan näyttäminen, kaupungin haku ja paikan nimen selvittäminen kulkevat ulkoisten palvelujen kautta: OpenStreetMap ja Photon. Ne saavat haun tai koordinaatit sekä IP-osoitteesi.\n\nNiitä käytetään vain, kun valitset paikan tai kun paikannus on käytössä."
+    },
+    "visits": {
+      "title": "Kävijämittaus",
+      "text": "Sivusto laskee sivunäytöt ja muutaman toiminnon (opastuksen seuraaminen, paikan valinta, kysymyksen avaaminen, linkin seuraaminen) Matomolla omalla palvelimellamme, eikä sijaintiasi koskaan liitetä mukaan. Vain tätä sivustoa koskeva eväste tunnistaa laitteen käynnistä toiseen enintään 13 kuukauden ajan. Sitä ei käytetä mainontaan. Selaimen välittämiä tietoja (kieli, laitetyyppi, maa) käytetään vain tilastoihin.",
+      "optOut": "Älä laske käyntejäni tilastoihin",
+      "optedOut": "Tältä laitteelta tekemiäsi käyntejä ei enää lasketa tilastoihin.",
+      "optIn": "Laske käyntini taas"
+    },
+    "contact": {
+      "title": "Yhteystiedot",
+      "text": "Natural Timen julkaisee Sylvain, alias Biquette. Kysymykset ja pyynnöt: {mail}. Sivuston koodi on julkinen: {code}."
+    },
+    "updated": "Päivitetty {date}."
+  },
   "welcome": {
     "title": "Luonnollinen Aika",
     "subtitle": "Uusi aikakäsitys",
@@ -43,7 +71,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Luonnollinen Aika ei ole tuote.",
-      "statement": "Se on **kaikille kuuluva käytäntö**, **metrin, litran tai gramman tavoin**. Se ei kuulu kenellekään ja kuuluu kaikille, jotka sitä käyttävät.",
+      "statement": "Se on __kaikille kuuluva__ **käytäntö**, metrin, litran tai gramman tavoin. Se ei kuulu kenellekään ja kuuluu kaikille, jotka sitä käyttävät.",
       "cta": "Luonnollinen Aika GitHubissa",
       "author": "Luonnollisen Ajan loi Sylvain, joka tunnetaan myös nimellä \"Biquette\". Kaikki alkoi yksinkertaisesta ajatuksesta: tapamme jakaa aikaa on tarpeettoman monimutkainen. Kellojemme keinotekoinen rytmi vie meidät pois elävän maailman tahdista.",
       "links": { "site": "Tekijän muut projektit", "shop": "Osta kello", "donate": "Lahjoita" },
@@ -112,6 +140,9 @@
   },
   "navigation": {
     "home": "Etusivu",
+    "clock": "Kello",
+    "moons": "13 kuuta",
+    "language": "Kieli",
     "openMenu": "Avaa valikko",
     "closeMenu": "Sulje valikko",
     "mainMenu": "Päävalikko",
@@ -125,6 +156,9 @@
       "notification": {
         "title": "Luonnollisen Kellon Opastus",
         "message": "Tervetuloa! Tämä visuaalinen opas selittää 360° luonnollisen kellon toiminnan silmänräpäyksessä"
+      },
+      "intro": {
+        "title": "Miten luonnollinen kello toimii?"
       },
       "step1": {
         "title": "Olen luonnollinen kello",
@@ -189,11 +223,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Tutustu 13 Kuun Spiraaliin, universaaliin kalenteriin, joka perustuu täysin luonnollisiin sykleihin"
+        "description": "Vuosi luonnon tahdissa: 13 kuuta, 28 päivää kussakin"
       },
       "notification": {
         "title": "13 Kuun Opastus",
         "message": "Tervetuloa! Tämä visuaalinen opas selittää 13 kuun kalenterin toiminnan silmänräpäyksessä"
+      },
+      "intro": {
+        "title": "Miten 13 Kuun Spiraali toimii?"
       },
       "step1": {
         "title": "Olen kalenteri, jossa on 13 kuukautta à 28 päivää",
@@ -260,6 +297,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "aurinko laskee {angle}° päästä",
+      "sunrise": "aurinko nousee {angle}° päästä",
+      "midnightSun": "aurinko ei laske tänään",
+      "polarNight": "aurinko ei nouse tänään",
+      "ahead": "{angle}° päästä",
+      "ago": "{angle}° sitten",
+      "equivalent": "vast. {date}"
+    },
     "title": "Luonnollisen Ajan Kello",
     "subtitle": "Yksi viisari synkronoituna aurinkoon",
     "meta": {
@@ -269,6 +315,7 @@
       "ogUrl": "https://naturaltime.app/fi/luonnollinen-aika-kello/"
     },
     "timeTravel": {
+      "now": "Palaa nykyhetkeen",
       "title": "Aikamatkailu",
       "speedSelector": "Matkanopeus",
       "resetButton": "Nollaa",
@@ -310,16 +357,9 @@
     "menu": {
       "settings": "Asetukset",
       "locationPicker": "Valitse sijainti",
-      "simplifiedMode": {
-        "title": "Yksinkertaistettu muotoilu",
-        "fullMode": "Täysi muotoilu"
-      },
       "understanding": "Ymmärtäminen",
       "startTutorial": "Aloita opastus",
-      "faq": "Usein kysytyt kysymykset",
-      "specialMode": "Erikoistila",
-      "timeTravel": "Aikamatkailu",
-      "diyMode": "DIY-tila"
+      "faq": "Usein kysytyt kysymykset"
     },
     "diy": {
       "exitButton": "Poistu DIY-tilasta",

@@ -375,9 +375,9 @@ Don't forget to change the geographic position when you travel. You can also act
 
 #### How is user data managed and protected?
 
-Astronomical calculations are entirely performed on your device. No personal data is recorded. The application works perfectly offline by the way (except for the interactive map).
+Astronomical calculations are entirely performed on your device. The place you choose is never sent to our server. The application works perfectly offline by the way (except for the interactive map).
 
-To get an idea of the application's traffic, a self-hosted Matomo server (open source equivalent of Google Analytics) is used. This server only records the number of unique visitors and the number of page views. No personal data is recorded.
+To get an idea of the application's traffic, a self-hosted Matomo server (open source equivalent of Google Analytics) is used. This server counts page views and a few actions, never your location. Everything is explained on the [Privacy](/en/privacy/) page, where you can also ask not to be counted.
 
 #### Natural Time on the Pebble smartwatch
 

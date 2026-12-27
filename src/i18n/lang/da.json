@@ -1,4 +1,32 @@
 {
+  "privacy": {
+    "title": "Privatliv",
+    "lead": "Denne side handler om hjemmesiden naturaltime.app.",
+    "data": {
+      "title": "Kort sagt",
+      "text": "Ingen konto, ingen reklamer, ingen reklamesporing. Ingen data sælges."
+    },
+    "place": {
+      "title": "Placering",
+      "text": "Det sted, du vælger, bruges til at beregne solens position. Det gemmes på din enhed, hvor alle beregninger foregår. Det sendes aldrig til serveren bag naturaltime.app.\n\nVil du slette det: tryk på versionsnummeret nederst på forsiden."
+    },
+    "services": {
+      "title": "Eksterne tjenester",
+      "text": "Visning af kortet, søgning efter en by og opslag af et steds navn går gennem eksterne tjenester: OpenStreetMap og Photon. De modtager søgningen eller koordinaterne samt din IP-adresse.\n\nDe bruges kun, når du vælger et sted, eller når geolokalisering er slået til."
+    },
+    "visits": {
+      "title": "Besøgsstatistik",
+      "text": "Siden tæller sidevisninger og nogle få handlinger (følge en vejledning, vælge et sted, åbne et spørgsmål, følge et link) med Matomo, installeret på vores egen server, og aldrig sammen med din placering. En cookie, som kun gælder denne side, genkender enheden fra besøg til besøg i højst 13 måneder. Den bruges aldrig til reklame. Det, browseren sender (sprog, enhedstype, land), bruges kun til statistik.",
+      "optOut": "Tæl ikke mine besøg med i statistikken",
+      "optedOut": "Dine besøg fra denne enhed tælles ikke længere med i statistikken.",
+      "optIn": "Tæl mine besøg med igen"
+    },
+    "contact": {
+      "title": "Kontakt",
+      "text": "Natural Time udgives af Sylvain, alias Biquette. Spørgsmål eller ønsker: {mail}. Sidens kode er offentlig på {code}."
+    },
+    "updated": "Opdateret {date}."
+  },
   "welcome": {
     "title": "Naturlig Tid",
     "subtitle": "En ny tidskonvention",
@@ -60,7 +88,7 @@
     "commons": {
       "kicker": "Open source",
       "lead": "Naturlig Tid er ikke et produkt.",
-      "statement": "Det er **en konvention** i det offentlige domæne, **ligesom meteren**, literen eller grammet. Den tilhører ingen og alle, der bruger den.",
+      "statement": "Det er **en konvention** __i det offentlige domæne__, ligesom meteren, literen eller grammet. Den tilhører ingen og alle, der bruger den.",
       "cta": "Naturlig Tid på GitHub",
       "author": "Naturlig Tid blev skabt af Sylvain, også kendt som \"Biquette\". Det begyndte med en enkel tanke: Den måde, vi opdeler tiden på, er unødigt kompliceret. Vores klokkers kunstige rytme bringer os ud af takt med den levende verden.",
       "links": {
@@ -133,6 +161,9 @@
   },
   "navigation": {
     "home": "Hjem",
+    "clock": "Ur",
+    "moons": "13 måner",
+    "language": "Sprog",
     "openMenu": "Åbn menu",
     "closeMenu": "Luk menu",
     "mainMenu": "Hovedmenu",
@@ -146,6 +177,9 @@
       "notification": {
         "title": "Naturligt Ur Vejledning",
         "message": "Velkommen! Denne visuelle guide forklarer hvordan det 360° naturlige ur fungerer på et øjeblik"
+      },
+      "intro": {
+        "title": "Hvordan virker et naturligt ur?"
       },
       "step1": {
         "title": "Jeg er et naturligt ur",
@@ -210,11 +244,14 @@
     },
     "spiral": {
       "welcome": {
-        "description": "Opdag 13 Måner Spiralen, en universel kalender helt baseret på naturlige cyklusser"
+        "description": "Et år i takt med naturen, i 13 måner på 28 dage"
       },
       "notification": {
         "title": "13 Måner Vejledning",
         "message": "Velkommen! Denne visuelle guide forklarer hvordan 13 måner kalenderen fungerer på et øjeblik"
+      },
+      "intro": {
+        "title": "Hvordan virker 13 Måner Spiralen?"
       },
       "step1": {
         "title": "Jeg er en kalender med 13 måneder à 28 dage",
@@ -281,6 +318,15 @@
     }
   },
   "clock": {
+    "info": {
+      "sunset": "solen går ned om {angle}°",
+      "sunrise": "solen står op om {angle}°",
+      "midnightSun": "solen går ikke ned i dag",
+      "polarNight": "solen står ikke op i dag",
+      "ahead": "om {angle}°",
+      "ago": "for {angle}° siden",
+      "equivalent": "sv.t. {date}"
+    },
     "title": "Naturlig Tid Ur",
     "subtitle": "En enkelt viser i synk med solen",
     "meta": {
@@ -290,6 +336,7 @@
       "ogUrl": "https://naturaltime.app/da/naturlig-tid-ur/"
     },
     "timeTravel": {
+      "now": "Tilbage til nu",
       "title": "Tidsrejse",
       "speedSelector": "Rejsehastighed",
       "resetButton": "Nulstil",
@@ -331,16 +378,9 @@
     "menu": {
       "settings": "Indstillinger",
       "locationPicker": "Vælg placering",
-      "simplifiedMode": {
-        "title": "Forenklet design",
-        "fullMode": "Fuldt design"
-      },
       "understanding": "Forståelse",
       "startTutorial": "Start vejledning",
-      "faq": "Ofte stillede spørgsmål",
-      "specialMode": "Specialtilstand",
-      "timeTravel": "Tidsrejse",
-      "diyMode": "DIY-tilstand"
+      "faq": "Ofte stillede spørgsmål"
     },
     "diy": {
       "exitButton": "Forlad DIY-tilstand",

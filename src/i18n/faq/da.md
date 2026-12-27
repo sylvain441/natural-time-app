@@ -375,9 +375,9 @@ Glem ikke at ændre den geografiske position, når du rejser. Du kan også aktiv
 
 #### Hvordan håndteres og beskyttes brugerdata?
 
-Astronomiske beregninger udføres helt på din enhed. Ingen personlige data registreres. Applikationen fungerer i øvrigt perfekt offline (undtagen det interaktive kort).
+Astronomiske beregninger udføres helt på din enhed. Det sted, du vælger, sendes aldrig til vores server. Applikationen fungerer i øvrigt perfekt offline (undtagen det interaktive kort).
 
-For at få en idé om applikationens trafik bruges en selvhostet Matomo-server (open source-ækvivalent til Google Analytics). Denne server registrerer kun antallet af unikke besøgende og antallet af sidevisninger. Ingen personlige data registreres.
+For at få en idé om applikationens trafik bruges en selvhostet Matomo-server (open source-ækvivalent til Google Analytics). Serveren tæller sidevisninger og nogle få handlinger, aldrig din placering. Det hele er forklaret på siden [Privatliv](/da/privatliv/), hvor du også kan vælge ikke at blive talt med.
 
 #### Natural Time på Pebble-smarturet
 
