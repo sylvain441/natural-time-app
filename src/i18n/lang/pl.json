@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Czas Naturalny",
-    "subtitle": "Nowa konwencja czasu",
     "clockHero": {
       "titleLine1": "Jestem",
       "titleLine2": "zegarem naturalnym",
@@ -48,7 +47,7 @@
       "statement": "Spirala czerpie inspirację z tradycji z całego świata i z {moon}. Jej rytm jest prosty: {same}, każdy po 28 dni. Proste, prawda?",
       "moonWord": "księżyca",
       "sameWord": "13 identycznych miesięcy",
-      "links": { "spiral": "Otwórz 13 księżyców", "faq": "Najczęstsze pytania" }
+      "links": { "spiral": "Otwórz 13 księżyców" }
     },
     "intro": {
       "lead": "Czas Naturalny na nowo określa sposób, w jaki mierzymy czas.",
@@ -56,17 +55,13 @@
       "handWord": "jednej wskazówce",
       "dialWord": "tarczy 360°",
       "sunWord": "słońce",
-      "referenceWord": "uniwersalny punkt odniesienia",
-      "video": { "label": "Obejrzyj wprowadzenie", "offline": "Film pojawi się ponownie, gdy tylko połączysz się z internetem." },
-      "links": { "clock": "Uruchom zegar", "faq": "Najczęstsze pytania" }
+      "referenceWord": "uniwersalny punkt odniesienia"
     },
-    "turn": { "line1": "Czas Naturalny to więcej niż zegar.", "line2": "To także \"{spiral}\".", "spiral": "kalendarz" },
     "topbar": {
       "before": "Czas Naturalny wygrał konkurs Pebble na ",
       "long": "tarcze zegarkowe ",
       "after": "(marki smartwatchy)",
-      "cta": "Pebble Store",
-      "close": "Zamknij ogłoszenie"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -80,43 +75,15 @@
       "support": "Czas Naturalny to wolny projekt o otwartym kodzie źródłowym. Aby móc dalej pracować niezależnie, Sylvain buduje ręcznie zegary, a każdy z nich ustawia dokładnie dla miejsca, w którym mieszkasz. Pojedyncze egzemplarze i krótkie serie."
     },
     "naturalClock": {
-      "title": "Naturalny Zegar",
-      "description": "Jestem zegarem inspirowanym naturą.\nMoja jedyna wskazówka wykonuje tylko jeden obrót dziennie...\nŚledząc drogę słońca po niebie,\npłynnie... na tarczy 360°.",
       "cta": {
         "discover": "Odkryj zegar",
-        "open": "Otwórz zegar",
-        "tutorial": "Zobacz samouczek"
+        "open": "Otwórz zegar"
       }
     },
     "thirteenMoons": {
-      "title": "Spirala 13 Księżyców",
-      "description": "Czerpiąc z globalnych tradycji,\nmoje 13 miesięcy po 28 dni każdy\nzastępuje nasz konwencjonalny kalendarz.\nRok kończy się Dniem Tęczy.",
       "cta": {
-        "discover": "Odkryj 13 księżyców",
-        "open": "Otwórz 13 księżyców",
-        "tutorial": "Zobacz samouczek"
+        "open": "Otwórz 13 księżyców"
       }
-    },
-    "pebble": {
-      "badge": "Nowość",
-      "title": "Czas Naturalny na Pebble",
-      "description": "Czas Naturalny jest teraz dostępny na Pebble przez Pebble. Ten zegarek e-ink pokazuje pozycję słońca na tarczy 360° w prostym stylu, z baterią na 2 do 4 tygodni.",
-      "cta": {
-        "download": "Zobacz na Pebble"
-      }
-    },
-    "hero": {
-      "description": "Czas Naturalny na nowo definiuje sposób mierzenia czasu.\nPoprzez {clock} i {spiral},\nsłońce odzyskuje swoją rolę uniwersalnego punktu odniesienia\ndla upływu czasu...",
-      "clockLink": "zegar 360°",
-      "spiralLink": "spiralę 13 księżyców"
-    },
-    "understanding": {
-      "title": "Zrozumienie",
-      "subtitle": "czasu naturalnego",
-      "mission": "Jestem systemem pomiaru czasu\nStworzonym, aby zastąpić (lub uzupełnić)\nzegar 24-godzinny\ni kalendarz gregoriański."
-    },
-    "faq": {
-      "title": "Często Zadawane Pytania"
     },
     "footer": {
       "closing": {
@@ -151,10 +118,6 @@
     "clock": {
       "welcome": {
         "description": "Odkryj prostszy, bardziej intuicyjny sposób śledzenia upływu czasu w ciągu dnia"
-      },
-      "notification": {
-        "title": "Samouczek Naturalnego Zegara",
-        "message": "Witamy! Ten wizualny przewodnik wyjaśnia, jak działa naturalny zegar 360° w mgnieniu oka"
       },
       "intro": {
         "title": "Jak działa naturalny zegar?"
@@ -224,10 +187,6 @@
       "welcome": {
         "description": "Rok w rytmie natury, w 13 księżycach po 28 dni"
       },
-      "notification": {
-        "title": "Samouczek 13 Księżyców",
-        "message": "Witamy! Ten wizualny przewodnik wyjaśnia, jak działa kalendarz 13 księżyców w mgnieniu oka"
-      },
       "intro": {
         "title": "Jak działa Spirala 13 Księżyców?"
       },
@@ -287,12 +246,6 @@
         "title": "Samouczek ukończony!",
         "description": "Aby kontynuować, aplikacja potrzebuje lokalizacji geograficznej"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Tryb Podróży w Czasie",
-        "message": "Aby nawigować przez przeszłość i przyszłość:\nKrok 1: Wybierz prędkość\nKrok 2: Użyj przycisków - i +\nWskazówka: Przytrzymaj przyciski dla ciągłego ruchu"
-      }
     }
   },
   "clock": {
@@ -305,8 +258,6 @@
       "ago": "{angle}° temu",
       "equivalent": "odp. {date}"
     },
-    "title": "Zegar Czasu Naturalnego",
-    "subtitle": "Jedna wskazówka zsynchronizowana ze słońcem",
     "meta": {
       "description": "Odkryj naturalny zegar 360°, który obraca się w doskonałej harmonii z podróżą słońca po niebie",
       "title": "Zegar Czasu Naturalnego - Jedna wskazówka zsynchronizowana ze słońcem",
@@ -314,50 +265,11 @@
     },
     "timeTravel": {
       "now": "Wróć do teraz",
-      "title": "Podróż w Czasie",
-      "speedSelector": "Prędkość podróży",
-      "resetButton": "Resetuj",
-      "exitButton": "Wyjdź z podróży w czasie",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4min"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20min"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1h"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1dzień"
-        },
-        {
-          "value": "7 dni",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 dni",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Podróż w Czasie"
     },
     "tutorial": {
-      "startButton": "Rozpocznij samouczek",
       "skipButton": "Pomiń samouczek",
-      "tutorialStep": "Samouczek",
-      "configureButton": "Konfiguruj",
-      "skipWelcomeButton": "Pomiń"
-    },
-    "menu": {
-      "settings": "Ustawienia",
-      "locationPicker": "Wybierz lokalizację",
-      "understanding": "Zrozumienie",
-      "startTutorial": "Rozpocznij samouczek",
-      "faq": "Często zadawane pytania"
+      "tutorialStep": "Samouczek"
     },
     "diy": {
       "exitButton": "Opuść tryb DIY",
@@ -396,49 +308,13 @@
     }
   },
   "spiral": {
-    "title": "Spirala 13 Księżyców",
-    "subtitle": "Naturalna alternatywa dla kalendarza gregoriańskiego",
     "meta": {
       "title": "Spirala 13 Księżyców - Czas Naturalny - Naturalna alternatywa dla kalendarza gregoriańskiego",
       "description": "Odkryj elegancką spiralę 13 księżyców po 28 dni, która zastępuje nasz sztuczny 12-miesięczny kalendarz",
       "ogUrl": "https://naturaltime.app/pl/spirala-13-ksiezycow/"
     },
     "timeTravel": {
-      "title": "Podróż w Czasie",
-      "speedSelector": "Prędkość podróży",
-      "resetButton": "Resetuj do zera",
-      "exitButton": "Wyjdź z podróży w czasie",
-      "speeds": [
-        {
-          "label": "1 dzień"
-        },
-        {
-          "label": "1 tydzień"
-        },
-        {
-          "label": "1 księżyc"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Rozpocznij samouczek",
-      "skipButton": "Pomiń samouczek",
-      "tutorialStep": "Samouczek",
-      "configureButton": "Konfiguruj",
-      "skipWelcomeButton": "Pomiń"
-    },
-    "menu": {
-      "settings": "Ustawienia",
-      "locationPicker": "Wybierz lokalizację",
-      "viewMode": {
-        "spiralTitle": "Pokaż jako spiralę",
-        "verticalTitle": "Pokaż pionowo"
-      },
-      "understanding": "Zrozumienie",
-      "startTutorial": "Rozpocznij samouczek",
-      "faq": "Często zadawane pytania",
-      "specialMode": "Tryb specjalny",
-      "timeTravel": "Podróż w czasie"
+      "title": "Podróż w Czasie"
     }
   },
   "faq": {
@@ -449,10 +325,6 @@
   },
   "locationPicker": {
     "title": "Wybierz lokalizację",
-    "nameLabel": {
-      "new": "Nadaj nazwę tej lokalizacji",
-      "edit": "Edytuj nazwę lokalizacji"
-    },
     "optional": "(Opcjonalnie)",
     "validate": "Potwierdź",
     "clickMap": "Kliknij na mapę, aby wybrać lokalizację",
@@ -479,26 +351,12 @@
     "explanation": "Czas Naturalny potrzebuje lokalizacji, aby dokładnie śledzić pozycję słońca.",
     "searchPlaceholder": "Szukaj miejsca"
   },
-  "moon": {
-    "title": {
-      "moon": "Księżyc #{number}",
-      "rainbowDay": "Dzień Tęczy",
-      "rainbowDays": "Dni Tęczy"
-    },
-    "dayTooltip": {
-      "naturalTime": "Czas Naturalny => {date}",
-      "artificialTime": "Czas Sztuczny => {date}"
-    }
-  },
   "display": {
     "year": "Rok",
     "moon": "Księżyc",
     "day": "Dzień",
     "rainbow": "Dzień Tęczy",
     "dateFormat": "pl-PL"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Zrozum Czas Naturalny w 10 minut"
   },
   "notFound": {
     "title": "404",
@@ -507,16 +365,10 @@
   },
   "update": {
     "title": "Aplikacja zaktualizowana!",
-    "v2_4": "🌍 Aplikacja Czas Naturalny mówi teraz 12 językami! Niemiecki, włoski, rosyjski, grecki, chiński, japoński i portugalski (Brazylia) dołączają do przygody.",
-    "v2_5": "⌚ Czas Naturalny jest teraz na Twoim zegarku Pebble! Pobierz tarczę na Pebble.",
-    "v2_6": "🧭 Nowy tryb zrób to sam: zbuduj własny naturalny zegar słoneczny, korzystając z kątów słońca, wschodu, zachodu oraz wąsów.",
-    "v2_7": "✨ Całkowicie nowa strona główna przedstawia naturalny zegar i spiralę 13 księży, a także zupełnie przeprojektowaną sekcję FAQ.",
-    "v2_5_cta": "Pobierz na Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560"
+    "v2_7": "✨ Całkowicie nowa strona główna przedstawia naturalny zegar i spiralę 13 księży, a także zupełnie przeprojektowaną sekcję FAQ."
   },
   "common": {
     "loading": "Ładowanie…",
-    "confirmReset": "Czy na pewno chcesz usunąć wszystkie zapisane dane?",
-    "selectLanguage": "Wybierz język"
+    "confirmReset": "Czy na pewno chcesz usunąć wszystkie zapisane dane?"
   }
 }

@@ -167,11 +167,6 @@ onMounted(() => {
   // Deactivate time travel mode on launch
   spiralTimeTravelMode.value = false;
   timeDelta.value = 0;
-
-  // Watchers
-  watch([() => spiralSkin.value.animationSpeed, () => spiralTimeTravelMode.value], ([newSpeed, newTimeTravelMode]) => {
-    document.documentElement.style.setProperty('--nt-animation-speed', newSpeed && !newTimeTravelMode ? `${newSpeed}s` : '0s');
-  }, { immediate: true });
 });
 
 // Add this method to handle touch events
@@ -192,15 +187,5 @@ const handleTouchMove = (event) => {
 	scroll-behavior: smooth;
 	overscroll-behavior-y: contain;
 	touch-action: pan-y !important;
-}
-
-.fade-enter-active,
-.fade-leave-active {
-	transition-duration: var(--nt-animation-speed);
-}
-
-.fade-enter-from,
-.fade-leave-to {
-	opacity: 0;
 }
 </style>

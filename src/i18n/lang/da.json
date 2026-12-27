@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Naturlig Tid",
-    "subtitle": "En ny tidskonvention",
     "clockHero": {
       "titleLine1": "Jeg er et",
       "titleLine2": "naturligt ur",
@@ -53,8 +52,7 @@
       "moonWord": "månen",
       "sameWord": "13 identiske måneder",
       "links": {
-        "spiral": "Åbn de 13 måner",
-        "faq": "Ofte stillede spørgsmål"
+        "spiral": "Åbn de 13 måner"
       }
     },
     "intro": {
@@ -63,27 +61,13 @@
       "handWord": "en enkelt viser",
       "dialWord": "360° urskive",
       "sunWord": "solen",
-      "referenceWord": "universelle reference",
-      "video": {
-        "label": "Se introduktionen",
-        "offline": "Videoen er tilbage, så snart du er online."
-      },
-      "links": {
-        "clock": "Start uret",
-        "faq": "Ofte stillede spørgsmål"
-      }
-    },
-    "turn": {
-      "line1": "Naturlig Tid er mere end et ur.",
-      "line2": "Det er også en \"{spiral}\".",
-      "spiral": "kalender"
+      "referenceWord": "universelle reference"
     },
     "topbar": {
       "before": "Naturlig Tid vandt en Pebble-",
       "long": "urskivekonkurrence ",
       "after": "(et smartwatch-mærke)",
-      "cta": "Pebble Store",
-      "close": "Luk meddelelsen"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -101,43 +85,15 @@
       "support": "Naturlig Tid er et frit projekt med åben kildekode. For at kunne fortsætte sit uafhængige arbejde bygger Sylvain håndlavede ure, som hver især indstilles præcist til det sted, du bor. Unikke eksemplarer og begrænsede serier."
     },
     "naturalClock": {
-      "title": "Naturligt Ur",
-      "description": "Jeg er et ur inspireret af naturen.\nMin eneste viser laver kun én rotation om dagen...\nFølger solens bane over himlen,\nsømløst... på en 360° skive.",
       "cta": {
         "discover": "Opdag uret",
-        "open": "Åbn uret",
-        "tutorial": "Se vejledning"
+        "open": "Åbn uret"
       }
     },
     "thirteenMoons": {
-      "title": "13 Måner Spiral",
-      "description": "Med inspiration fra globale traditioner,\nerstatter mine 13 måneder med 28 dage hver\nvores konventionelle kalender.\nÅret afsluttes med Regnbuedagen.",
       "cta": {
-        "discover": "Opdag de 13 måner",
-        "open": "Åbn de 13 måner",
-        "tutorial": "Se vejledning"
+        "open": "Åbn de 13 måner"
       }
-    },
-    "pebble": {
-      "badge": "Nyt",
-      "title": "Naturlig Tid til Pebble",
-      "description": "Naturlig Tid er nu også tilgængelig til Pebble via Pebble. Dette e-ink-ur viser solens position på en 360°-skive i et enkelt design, med 2 til 4 ugers batteritid.",
-      "cta": {
-        "download": "Se på Pebble"
-      }
-    },
-    "hero": {
-      "description": "Naturlig Tid gentænker hvordan vi måler tid.\nGennem {clock} og {spiral},\ngenvinder solen sin rolle som universelt referencepunkt\nfor tidens gang...",
-      "clockLink": "360° uret",
-      "spiralLink": "13 måner spiralen"
-    },
-    "understanding": {
-      "title": "Forstå",
-      "subtitle": "naturlig tid",
-      "mission": "Jeg er et tidsmålingssystem\nSkabt for at erstatte (eller supplere)\n24-timers uret\nog den gregorianske kalender."
-    },
-    "faq": {
-      "title": "Ofte Stillede Spørgsmål"
     },
     "footer": {
       "closing": {
@@ -172,10 +128,6 @@
     "clock": {
       "welcome": {
         "description": "Opdag en enklere, mere intuitiv måde at følge tidens gang gennem dagen"
-      },
-      "notification": {
-        "title": "Naturligt Ur Vejledning",
-        "message": "Velkommen! Denne visuelle guide forklarer hvordan det 360° naturlige ur fungerer på et øjeblik"
       },
       "intro": {
         "title": "Hvordan virker et naturligt ur?"
@@ -245,10 +197,6 @@
       "welcome": {
         "description": "Et år i takt med naturen, i 13 måner på 28 dage"
       },
-      "notification": {
-        "title": "13 Måner Vejledning",
-        "message": "Velkommen! Denne visuelle guide forklarer hvordan 13 måner kalenderen fungerer på et øjeblik"
-      },
       "intro": {
         "title": "Hvordan virker 13 Måner Spiralen?"
       },
@@ -308,12 +256,6 @@
         "title": "Vejledning afsluttet!",
         "description": "For at fortsætte skal appen bruge en geografisk placering"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Tidsrejsetilstand",
-        "message": "For at navigere gennem fortid og fremtid:\nTrin 1: Vælg en hastighed\nTrin 2: Brug - og + knapperne\nTip: Hold knapperne nede for kontinuerlig bevægelse"
-      }
     }
   },
   "clock": {
@@ -326,8 +268,6 @@
       "ago": "for {angle}° siden",
       "equivalent": "sv.t. {date}"
     },
-    "title": "Naturlig Tid Ur",
-    "subtitle": "En enkelt viser i synk med solen",
     "meta": {
       "description": "Udforsk det 360° naturlige ur der roterer i perfekt harmoni med solens rejse over himlen",
       "title": "Naturlig Tid Ur - En enkelt viser synkroniseret med solen",
@@ -335,50 +275,11 @@
     },
     "timeTravel": {
       "now": "Tilbage til nu",
-      "title": "Tidsrejse",
-      "speedSelector": "Rejsehastighed",
-      "resetButton": "Nulstil",
-      "exitButton": "Afslut tidsrejse",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4min"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20min"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1t"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1dag"
-        },
-        {
-          "value": "7 dage",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 dage",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Tidsrejse"
     },
     "tutorial": {
-      "startButton": "Start vejledning",
       "skipButton": "Spring vejledning over",
-      "tutorialStep": "Vejledning",
-      "configureButton": "Konfigurer",
-      "skipWelcomeButton": "Spring over"
-    },
-    "menu": {
-      "settings": "Indstillinger",
-      "locationPicker": "Vælg placering",
-      "understanding": "Forståelse",
-      "startTutorial": "Start vejledning",
-      "faq": "Ofte stillede spørgsmål"
+      "tutorialStep": "Vejledning"
     },
     "diy": {
       "exitButton": "Forlad DIY-tilstand",
@@ -417,49 +318,13 @@
     }
   },
   "spiral": {
-    "title": "13 Måner Spiral",
-    "subtitle": "Et naturligt alternativ til den gregorianske kalender",
     "meta": {
       "title": "13 Måner Spiral - Naturlig Tid - Et naturligt alternativ til den gregorianske kalender",
       "description": "Opdag den elegante 13 måner spiral med 28 dage der erstatter vores kunstige 12-måneders kalender",
       "ogUrl": "https://naturaltime.app/da/13-mane-spiral/"
     },
     "timeTravel": {
-      "title": "Tidsrejse",
-      "speedSelector": "Rejsehastighed",
-      "resetButton": "Nulstil til nul",
-      "exitButton": "Afslut tidsrejse",
-      "speeds": [
-        {
-          "label": "1 dag"
-        },
-        {
-          "label": "1 uge"
-        },
-        {
-          "label": "1 måne"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Start vejledning",
-      "skipButton": "Spring vejledning over",
-      "tutorialStep": "Vejledning",
-      "configureButton": "Konfigurer",
-      "skipWelcomeButton": "Spring over"
-    },
-    "menu": {
-      "settings": "Indstillinger",
-      "locationPicker": "Vælg placering",
-      "viewMode": {
-        "spiralTitle": "Vis som spiral",
-        "verticalTitle": "Vis vertikalt"
-      },
-      "understanding": "Forståelse",
-      "startTutorial": "Start vejledning",
-      "faq": "Ofte stillede spørgsmål",
-      "specialMode": "Specialtilstand",
-      "timeTravel": "Tidsrejse"
+      "title": "Tidsrejse"
     }
   },
   "faq": {
@@ -470,10 +335,6 @@
   },
   "locationPicker": {
     "title": "Vælg en placering",
-    "nameLabel": {
-      "new": "Giv denne placering et navn",
-      "edit": "Rediger placeringsnavn"
-    },
     "optional": "(Valgfrit)",
     "validate": "Bekræft",
     "clickMap": "Klik på kortet for at vælge en placering",
@@ -500,26 +361,12 @@
     "explanation": "Naturlig Tid har brug for en placering for nøjagtigt at spore solens position.",
     "searchPlaceholder": "Søg efter et sted"
   },
-  "moon": {
-    "title": {
-      "moon": "Måne #{number}",
-      "rainbowDay": "Regnbuedag",
-      "rainbowDays": "Regnbuedage"
-    },
-    "dayTooltip": {
-      "naturalTime": "Naturlig Tid => {date}",
-      "artificialTime": "Kunstig Tid => {date}"
-    }
-  },
   "display": {
     "year": "År",
     "moon": "Måne",
     "day": "Dag",
     "rainbow": "Regnbuedag",
     "dateFormat": "da-DK"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Forstå Naturlig Tid på 10 minutter"
   },
   "notFound": {
     "title": "404",
@@ -528,16 +375,10 @@
   },
   "update": {
     "title": "Applikation opdateret!",
-    "v2_4": "🌍 Naturlig Tid-applikationen taler nu 12 sprog! Tysk, italiensk, russisk, græsk, kinesisk, japansk og portugisisk (Brasilien) slutter sig til eventyret.",
-    "v2_5": "⌚ Naturlig Tid er nu på dit Pebble-smartwatch! Download urskiven på Pebble.",
-    "v2_6": "🧭 Ny gør-det-selv-tilstand: byg dit eget naturlige solur med vinklerne for solen, solopgang, solnedgang og overskæggene.",
-    "v2_7": "✨ En helt ny forside præsenterer det naturlige ur og spiralen med 13 måner sammen med en fuldstændig redesignet FAQ.",
-    "v2_5_cta": "Download på Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560"
+    "v2_7": "✨ En helt ny forside præsenterer det naturlige ur og spiralen med 13 måner sammen med en fuldstændig redesignet FAQ."
   },
   "common": {
     "loading": "Indlæser…",
-    "confirmReset": "Er du sikker på at du vil slette alle gemte data?",
-    "selectLanguage": "Vælg sprog"
+    "confirmReset": "Er du sikker på at du vil slette alle gemte data?"
   }
 }

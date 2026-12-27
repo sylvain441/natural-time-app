@@ -1,5 +1,5 @@
 <template>
-  <div class="home-page min-h-dvh bg-gray-50 dark:bg-[rgb(24,35,55)] bg-[url('@/assets/debut-light.png')] dark:bg-[url('@/assets/debut-dark.png')]">
+  <div class="home-page min-h-dvh">
 
     <div class="home-switcher">
       <LanguageSwitcher />

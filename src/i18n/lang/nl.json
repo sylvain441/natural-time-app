@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Natuurlijke Tijd",
-    "subtitle": "Een nieuwe tijdsconventie",
     "clockHero": {
       "titleLine1": "Ik ben een",
       "titleLine2": "natuurlijke klok",
@@ -48,7 +47,7 @@
       "statement": "Geïnspireerd door tradities uit de hele wereld en door de {moon} volgt de spiraal een eenvoudig ritme: {same} van elk 28 dagen. Simpel, toch?",
       "moonWord": "maan",
       "sameWord": "13 gelijke maanden",
-      "links": { "spiral": "Open de 13 manen", "faq": "FAQ" }
+      "links": { "spiral": "Open de 13 manen" }
     },
     "intro": {
       "lead": "Natuurlijke Tijd geeft een nieuwe kijk op hoe we tijd meten.",
@@ -56,21 +55,13 @@
       "handWord": "één wijzer",
       "dialWord": "wijzerplaat van 360°",
       "sunWord": "zon",
-      "referenceWord": "universele referentiepunt",
-      "video": { "label": "Bekijk de introductie", "offline": "De video komt terug zodra je online bent." },
-      "links": { "clock": "Start de klok", "faq": "FAQ" }
-    },
-    "turn": {
-      "line1": "Natuurlijke Tijd is meer dan een klok.",
-      "line2": "Het is ook een ‘{spiral}’.",
-      "spiral": "kalender"
+      "referenceWord": "universele referentiepunt"
     },
     "topbar": {
       "before": "Natuurlijke Tijd won een Pebble-wedstrijd ",
       "long": "voor wijzerplaten ",
       "after": "(een smartwatchmerk)",
-      "cta": "Pebble Store",
-      "close": "Sluit de aankondiging"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -84,43 +75,15 @@
       "support": "Het project Natuurlijke Tijd is vrij en opensource. Om onafhankelijk te kunnen blijven werken, maakt Sylvain klokken met de hand, precies afgesteld op de plek waar je woont. Unieke stukken en beperkte oplages."
     },
     "naturalClock": {
-      "title": "Natuurlijke Klok",
-      "description": "Ik ben een klok geïnspireerd door de natuur.\nMijn enige wijzer maakt slechts één rotatie per dag...\nDe baan van de zon aan de hemel volgend,\nnaadloos... op een wijzerplaat van 360°.",
       "cta": {
         "discover": "Ontdek de klok",
-        "open": "Open de klok",
-        "tutorial": "Bekijk tutorial"
+        "open": "Open de klok"
       }
     },
     "thirteenMoons": {
-      "title": "13 Manen Spiraal",
-      "description": "Puttend uit wereldwijde tradities,\nvervangen mijn 13 maanden van elk 28 dagen\nonze conventionele kalender.\nHet jaar eindigt met de Regenboogdag.",
       "cta": {
-        "discover": "Ontdek de 13 manen",
-        "open": "Open de 13 manen",
-        "tutorial": "Bekijk tutorial"
+        "open": "Open de 13 manen"
       }
-    },
-    "pebble": {
-      "badge": "Nieuw",
-      "title": "Natuurlijke Tijd voor Pebble",
-      "description": "Natuurlijke Tijd is nu ook beschikbaar voor Pebble via Pebble. Dit e-ink horloge toont de zonpositie op een 360°-wijzerplaat in een eenvoudig ontwerp, met 2 tot 4 weken batterijduur.",
-      "cta": {
-        "download": "Bekijk op Pebble"
-      }
-    },
-    "hero": {
-      "description": "Natuurlijke Tijd herdenkt hoe we tijd meten.\nDoor de {clock} en de {spiral},\nherneemt de zon haar rol als universeel referentiepunt\nvoor het verstrijken van de tijd...",
-      "clockLink": "360° klok",
-      "spiralLink": "13 manen spiraal"
-    },
-    "understanding": {
-      "title": "Begrijpen",
-      "subtitle": "natuurlijke tijd",
-      "mission": "Ik ben een tijdmeetsysteem\nOntworpen om (of aan te vullen)\nde 24-uurs klok\nen de Gregoriaanse kalender te vervangen."
-    },
-    "faq": {
-      "title": "Veelgestelde Vragen"
     },
     "footer": {
       "closing": {
@@ -155,10 +118,6 @@
     "clock": {
       "welcome": {
         "description": "Ontdek een eenvoudigere, intuïtievere manier om het verstrijken van de tijd gedurende de dag te volgen"
-      },
-      "notification": {
-        "title": "Natuurlijke Klok Tutorial",
-        "message": "Welkom! Deze visuele gids legt uit hoe de 360° natuurlijke klok werkt in een oogwenk"
       },
       "intro": {
         "title": "Hoe werkt een natuurlijke klok?"
@@ -228,10 +187,6 @@
       "welcome": {
         "description": "Een jaar op het ritme van de natuur, in 13 manen van 28 dagen"
       },
-      "notification": {
-        "title": "13 Manen Tutorial",
-        "message": "Welkom! Deze visuele gids legt uit hoe de 13 manen kalender werkt in een oogwenk"
-      },
       "intro": {
         "title": "Hoe werkt de 13 Manen Spiraal?"
       },
@@ -291,12 +246,6 @@
         "title": "Tutorial voltooid!",
         "description": "Om door te gaan heeft de app een geografische locatie nodig"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Tijdreismodus",
-        "message": "Om door verleden en toekomst te navigeren:\nStap 1: Selecteer een snelheid\nStap 2: Gebruik de - en + knoppen\nTip: Houd de knoppen ingedrukt voor continue beweging"
-      }
     }
   },
   "clock": {
@@ -309,8 +258,6 @@
       "ago": "{angle}° geleden",
       "equivalent": "overeenk. {date}"
     },
-    "title": "Natuurlijke Tijd Klok",
-    "subtitle": "Een enkele wijzer in sync met de zon",
     "meta": {
       "description": "Verken de 360° natuurlijke klok die draait in perfecte harmonie met de reis van de zon aan de hemel",
       "title": "Natuurlijke Tijd Klok - Een enkele wijzer gesynchroniseerd met de zon",
@@ -318,50 +265,11 @@
     },
     "timeTravel": {
       "now": "Terug naar nu",
-      "title": "Tijdreis",
-      "speedSelector": "Reissnelheid",
-      "resetButton": "Reset",
-      "exitButton": "Verlaat tijdreis",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4min"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20min"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1u"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1dag"
-        },
-        {
-          "value": "7 dagen",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 dagen",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Tijdreis"
     },
     "tutorial": {
-      "startButton": "Start tutorial",
       "skipButton": "Tutorial overslaan",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Configureren",
-      "skipWelcomeButton": "Overslaan"
-    },
-    "menu": {
-      "settings": "Instellingen",
-      "locationPicker": "Kies locatie",
-      "understanding": "Begrip",
-      "startTutorial": "Start tutorial",
-      "faq": "Veelgestelde vragen"
+      "tutorialStep": "Tutorial"
     },
     "diy": {
       "exitButton": "DIY-modus verlaten",
@@ -400,49 +308,13 @@
     }
   },
   "spiral": {
-    "title": "13 Manen Spiraal",
-    "subtitle": "Een natuurlijk alternatief voor de Gregoriaanse kalender",
     "meta": {
       "title": "13 Manen Spiraal - Natuurlijke Tijd - Een natuurlijk alternatief voor de Gregoriaanse kalender",
       "description": "Ontdek de elegante 13 manen spiraal van 28 dagen die onze kunstmatige 12-maanden kalender vervangt",
       "ogUrl": "https://naturaltime.app/nl/13-manen-spiraal/"
     },
     "timeTravel": {
-      "title": "Tijdreis",
-      "speedSelector": "Reissnelheid",
-      "resetButton": "Reset naar nul",
-      "exitButton": "Verlaat tijdreis",
-      "speeds": [
-        {
-          "label": "1 dag"
-        },
-        {
-          "label": "1 week"
-        },
-        {
-          "label": "1 maan"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Start tutorial",
-      "skipButton": "Tutorial overslaan",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Configureren",
-      "skipWelcomeButton": "Overslaan"
-    },
-    "menu": {
-      "settings": "Instellingen",
-      "locationPicker": "Kies locatie",
-      "viewMode": {
-        "spiralTitle": "Toon als spiraal",
-        "verticalTitle": "Toon verticaal"
-      },
-      "understanding": "Begrip",
-      "startTutorial": "Start tutorial",
-      "faq": "Veelgestelde vragen",
-      "specialMode": "Speciale modus",
-      "timeTravel": "Tijdreis"
+      "title": "Tijdreis"
     }
   },
   "faq": {
@@ -453,10 +325,6 @@
   },
   "locationPicker": {
     "title": "Kies een locatie",
-    "nameLabel": {
-      "new": "Geef deze locatie een naam",
-      "edit": "Bewerk locatienaam"
-    },
     "optional": "(Optioneel)",
     "validate": "Bevestigen",
     "clickMap": "Klik op de kaart om een locatie te kiezen",
@@ -483,26 +351,12 @@
     "explanation": "Natuurlijke Tijd heeft een locatie nodig om de positie van de zon nauwkeurig te volgen.",
     "searchPlaceholder": "Zoek een plaats"
   },
-  "moon": {
-    "title": {
-      "moon": "Maan #{number}",
-      "rainbowDay": "Regenboogdag",
-      "rainbowDays": "Regenboogdagen"
-    },
-    "dayTooltip": {
-      "naturalTime": "Natuurlijke Tijd => {date}",
-      "artificialTime": "Kunstmatige Tijd => {date}"
-    }
-  },
   "display": {
     "year": "Jaar",
     "moon": "Maan",
     "day": "Dag",
     "rainbow": "Regenboogdag",
     "dateFormat": "nl-NL"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Begrijp Natuurlijke Tijd in 10 minuten"
   },
   "notFound": {
     "title": "404",
@@ -511,16 +365,10 @@
   },
   "update": {
     "title": "Applicatie bijgewerkt!",
-    "v2_4": "🌍 Natuurlijke Tijd applicatie spreekt nu 12 talen! Duits, Italiaans, Russisch, Grieks, Chinees, Japans en Portugees (Brazilië) sluiten zich aan bij het avontuur.",
-    "v2_5": "⌚ Natuurlijke Tijd is nu beschikbaar op je Pebble-smartwatch! Download de wijzerplaat op Pebble.",
-    "v2_5_cta": "Downloaden op Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Nieuwe doe-het-zelfmodus: maak je eigen natuurlijke zonnewijzer met de juiste hoeken voor de zon, zonsopgang, zonsondergang en de snorren.",
     "v2_7": "✨ Een compleet nieuwe startpagina introduceert de natuurlijke klok en de spiraal van 13 manen, met een volledig vernieuwde FAQ."
   },
   "common": {
     "loading": "Laden…",
-    "confirmReset": "Weet u zeker dat u alle opgeslagen gegevens wilt wissen?",
-    "selectLanguage": "Selecteer taal"
+    "confirmReset": "Weet u zeker dat u alle opgeslagen gegevens wilt wissen?"
   }
 }

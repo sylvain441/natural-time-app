@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Natural Time",
-    "subtitle": "A new time convention",
     "clockHero": {
       "titleLine1": "I am a",
       "titleLine2": "natural clock",
@@ -68,8 +67,7 @@
       "before": "Natural Time won a Pebble ",
       "long": "watch face contest ",
       "after": "(a smartwatch brand)",
-      "cta": "Pebble Store",
-      "close": "Close the announcement"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -87,38 +85,15 @@
       "support": "The Natural Time project is free and open source. To sustain his independent work as an inventor, Sylvain builds handmade clocks, each one set for the exact place you live. One-off pieces and limited runs."
     },
     "naturalClock": {
-      "title": "Natural Clock",
-      "description": "I'm a clock inspired by nature.\nMy only hand completes just one rotation daily...\nTracking the sun's path across the sky,\nseamlessly... on a 360° dial.",
       "cta": {
         "discover": "Discover the clock",
-        "open": "Open the clock",
-        "tutorial": "View tutorial"
+        "open": "Open the clock"
       }
     },
     "thirteenMoons": {
-      "title": "13 Moons Spiral",
-      "description": "Drawing from global traditions,\nmy 13 months with 28 days each\nreplaces our conventional calendar.\nThe year concludes with the Rainbow Day.",
       "cta": {
-        "discover": "Discover the 13 moons",
-        "open": "Open the 13 moons",
-        "tutorial": "View tutorial"
+        "open": "Open the 13 moons"
       }
-    },
-    "pebble": {
-      "badge": "New",
-      "title": "Natural Time for Pebble",
-      "description": "Natural Time is also available for Pebble on Pebble. This e-ink watch shows the sun position on a 360° dial in a simple layout, with 2 to 4 weeks of battery life.",
-      "cta": {
-        "download": "View on Pebble"
-      }
-    },
-    "understanding": {
-      "title": "Understanding",
-      "subtitle": "natural time",
-      "mission": "I am a time measurement system\nCrafted to replace (or complement)\nthe 24-hour clock\nand the Gregorian calendar."
-    },
-    "faq": {
-      "title": "Frequently Asked Questions"
     },
     "footer": {
       "closing": {
@@ -151,10 +126,6 @@
     "clock": {
       "welcome": {
         "description": "Discover a simpler, more intuitive way to track the passage of time throughout the day"
-      },
-      "notification": {
-        "title": "Natural Clock Tutorial",
-        "message": "Welcome! This visual guide explains how the 360° natural clock works in the blink of an eye"
       },
       "intro": {
         "title": "How does a natural clock work?"
@@ -224,10 +195,6 @@
       "welcome": {
         "description": "A year set to nature, in 13 moons of 28 days"
       },
-      "notification": {
-        "title": "13 Moons Tutorial",
-        "message": "Welcome! This visual guide explains how the 13 moons calendar works in the blink of an eye"
-      },
       "intro": {
         "title": "How does the 13 Moons Spiral work?"
       },
@@ -287,17 +254,9 @@
         "title": "Tutorial completed!",
         "description": "To continue, the app needs a geographic location"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Time Travel Mode",
-        "message": "To navigate through past and future:\nStep 1: Select a speed\nStep 2: Use the - and + buttons\nTip: Long press the buttons for continuous movement"
-      }
     }
   },
   "clock": {
-    "title": "Natural Time Clock",
-    "subtitle": "A single hand in sync with the sun",
     "meta": {
       "description": "Explore the 360° natural clock that rotates in perfect harmony with the sun's journey across the sky",
       "title": "Natural Time Clock - A single hand synchronized with the sun",
@@ -305,43 +264,11 @@
     },
     "timeTravel": {
       "now": "Back to now",
-      "title": "Time Travel",
-      "speedSelector": "Travel speed",
-      "resetButton": "Reset",
-      "exitButton": "Exit time travel",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4min"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20min"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1h"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1day"
-        },
-        {
-          "value": "7 days",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 days",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Time Travel"
     },
     "tutorial": {
-      "startButton": "Start tutorial",
       "skipButton": "Skip tutorial",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Configure",
-      "skipWelcomeButton": "Skip"
+      "tutorialStep": "Tutorial"
     },
     "diy": {
       "exitButton": "Exit DIY mode",
@@ -389,36 +316,13 @@
     }
   },
   "spiral": {
-    "title": "13 Moons Spiral",
-    "subtitle": "A natural alternative to the Gregorian calendar",
     "meta": {
       "title": "13 Moons Spiral - Natural Time - A natural alternative to the Gregorian calendar",
       "description": "Discover the elegant 13 moons spiral of 28 days that replaces our artificial 12-month calendar",
       "ogUrl": "https://naturaltime.app/en/13-moons-spiral/"
     },
     "timeTravel": {
-      "title": "Time Travel",
-      "speedSelector": "Travel speed",
-      "resetButton": "Reset to zero",
-      "exitButton": "Exit time travel",
-      "speeds": [
-        {
-          "label": "1 day"
-        },
-        {
-          "label": "1 week"
-        },
-        {
-          "label": "1 moon"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Start tutorial",
-      "skipButton": "Skip tutorial",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Configure",
-      "skipWelcomeButton": "Skip"
+      "title": "Time Travel"
     }
   },
   "faq": {
@@ -429,10 +333,6 @@
   },
   "locationPicker": {
     "title": "Choose a location",
-    "nameLabel": {
-      "new": "Give a name to this location",
-      "edit": "Edit location name"
-    },
     "optional": "(Optional)",
     "validate": "Confirm",
     "clickMap": "Click on the map to choose a location",
@@ -459,26 +359,12 @@
     "explanation": "Natural Time needs a location to accurately track the sun's position.",
     "searchPlaceholder": "Search for a place"
   },
-  "moon": {
-    "title": {
-      "moon": "Moon #{number}",
-      "rainbowDay": "Rainbow Day",
-      "rainbowDays": "Rainbow Days"
-    },
-    "dayTooltip": {
-      "naturalTime": "Natural Time => {date}",
-      "artificialTime": "Artificial Time => {date}"
-    }
-  },
   "display": {
     "year": "Year",
     "moon": "Moon",
     "day": "Day",
     "rainbow": "Rainbow Day",
     "dateFormat": "en-US"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Why invent a new clock?"
   },
   "notFound": {
     "title": "404",
@@ -487,16 +373,10 @@
   },
   "update": {
     "title": "Application updated!",
-    "v2_4": "🌍 Natural Time application now speaks 12 languages! German, Italian, Russian, Greek, Chinese, Japanese and Portuguese (Brazil) join the adventure.",
-    "v2_5": "⌚ Natural Time is now on your Pebble smartwatch! Download the watchface on Pebble.",
-    "v2_5_cta": "Download on Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 New DIY mode: make your own natural sundial with the angles for the sun, sunrise, sunset, and moustaches.",
     "v2_7": "✨ A brand-new home page introduces the natural clock and the 13-moon spiral, with a completely redesigned FAQ."
   },
   "common": {
     "loading": "Loading…",
-    "confirmReset": "Are you sure you want to clear all saved data?",
-    "selectLanguage": "Select language"
+    "confirmReset": "Are you sure you want to clear all saved data?"
   }
 }

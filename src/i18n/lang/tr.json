@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Doğal Zaman",
-    "subtitle": "Yeni bir zaman anlayışı",
     "clockHero": {
       "titleLine1": "Ben",
       "titleLine2": "doğal bir saatim",
@@ -53,8 +52,7 @@
       "moonWord": "Ay'dan",
       "sameWord": "13 özdeş ay",
       "links": {
-        "spiral": "13 ayı aç",
-        "faq": "Sıkça sorulan sorular"
+        "spiral": "13 ayı aç"
       }
     },
     "intro": {
@@ -63,27 +61,13 @@
       "handWord": "tek bir ibre",
       "dialWord": "360° kadran",
       "sunWord": "güneşi",
-      "referenceWord": "evrensel referansımız",
-      "video": {
-        "label": "Tanıtımı izle",
-        "offline": "Çevrimiçi olduğunda video yeniden burada olacak."
-      },
-      "links": {
-        "clock": "Saati başlat",
-        "faq": "Sıkça sorulan sorular"
-      }
-    },
-    "turn": {
-      "line1": "Doğal Zaman bir saatten fazlasıdır.",
-      "line2": "Aynı zamanda bir “{spiral}”dir.",
-      "spiral": "takvim"
+      "referenceWord": "evrensel referansımız"
     },
     "topbar": {
       "before": "Doğal Zaman, Pebble ",
       "long": "saat kadranı yarışmasını kazandı ",
       "after": "(akıllı saat markası)",
-      "cta": "Pebble Store",
-      "close": "Duyuruyu kapat"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -101,43 +85,15 @@
       "support": "Doğal Zaman ücretsiz ve açık kaynaklı bir projedir. Sylvain, bağımsız çalışmalarını sürdürebilmek için her biri yaşadığın yere özel olarak ayarlanmış el yapımı saatler üretiyor. Benzersiz parçalar ve sınırlı seriler."
     },
     "naturalClock": {
-      "title": "Doğal Saat",
-      "description": "Ben doğadan ilham alan bir saatim.\nTek yelkovanım günde sadece bir tur atar...\nGüneşin gökyüzündeki yolculuğunu takip ederek,\nkesintisiz... 360°'lik bir kadran üzerinde.",
       "cta": {
         "discover": "Saati keşfet",
-        "open": "Saati aç",
-        "tutorial": "Eğitimi izle"
+        "open": "Saati aç"
       }
     },
     "thirteenMoons": {
-      "title": "13 Ay Spirali",
-      "description": "Küresel geleneklerden yararlanarak,\nher biri 28 günlük 13 ayım\ngeleneksel takvimimizin yerini alıyor.\nYıl Gökkuşağı Günü ile sona eriyor.",
       "cta": {
-        "discover": "13 ayı keşfet",
-        "open": "13 ayı aç",
-        "tutorial": "Eğitimi izle"
+        "open": "13 ayı aç"
       }
-    },
-    "pebble": {
-      "badge": "Yeni",
-      "title": "Pebble için Doğal Zaman",
-      "description": "Doğal Zaman artık Pebble üzerinden Pebble'da da mevcut. Bu e-ink saat, güneşin konumunu sade bir tasarımla 360° kadran üzerinde gösterir, 2 ila 4 hafta pil ömrü sunar.",
-      "cta": {
-        "download": "Pebble'da Gör"
-      }
-    },
-    "hero": {
-      "description": "Doğal Zaman, zamanı nasıl ölçtüğümüzü yeniden tasarlıyor.\n{clock} ve {spiral} aracılığıyla,\ngüneş evrensel referans noktası olarak rolünü\nzamanın geçişi için yeniden üstleniyor...",
-      "clockLink": "360° saat",
-      "spiralLink": "13 ay spirali"
-    },
-    "understanding": {
-      "title": "Anlamak",
-      "subtitle": "doğal zamanı",
-      "mission": "Ben bir zaman ölçüm sistemiyim\n24 saatlik saati\nve Gregoryen takvimini\ndeğiştirmek (veya tamamlamak) için tasarlandım."
-    },
-    "faq": {
-      "title": "Sıkça Sorulan Sorular"
     },
     "footer": {
       "closing": {
@@ -172,10 +128,6 @@
     "clock": {
       "welcome": {
         "description": "Gün boyunca zamanın geçişini takip etmenin daha basit, daha sezgisel bir yolunu keşfedin"
-      },
-      "notification": {
-        "title": "Doğal Saat Eğitimi",
-        "message": "Hoş geldiniz! Bu görsel kılavuz, 360° doğal saatin nasıl çalıştığını bir çırpıda açıklıyor"
       },
       "intro": {
         "title": "Doğal bir saat nasıl çalışır?"
@@ -245,10 +197,6 @@
       "welcome": {
         "description": "Doğanın ritmine ayarlı bir yıl, 28 günlük 13 ayda"
       },
-      "notification": {
-        "title": "13 Ay Eğitimi",
-        "message": "Hoş geldiniz! Bu görsel kılavuz, 13 ay takviminin nasıl çalıştığını bir çırpıda açıklıyor"
-      },
       "intro": {
         "title": "13 Ay Spirali nasıl çalışır?"
       },
@@ -308,12 +256,6 @@
         "title": "Eğitim tamamlandı!",
         "description": "Devam etmek için uygulamanın bir coğrafi konuma ihtiyacı var"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Zaman Yolculuğu Modu",
-        "message": "Geçmiş ve gelecekte gezinmek için:\nAdım 1: Bir hız seçin\nAdım 2: - ve + düğmelerini kullanın\nİpucu: Sürekli hareket için düğmelere uzun basın"
-      }
     }
   },
   "clock": {
@@ -326,8 +268,6 @@
       "ago": "{angle}° önce",
       "equivalent": "karş. {date}"
     },
-    "title": "Doğal Zaman Saati",
-    "subtitle": "Güneşle senkronize tek bir yelkovan",
     "meta": {
       "description": "Güneşin gökyüzündeki yolculuğuyla mükemmel uyum içinde dönen 360° doğal saati keşfedin",
       "title": "Doğal Zaman Saati - Güneşle senkronize tek bir yelkovan",
@@ -335,50 +275,11 @@
     },
     "timeTravel": {
       "now": "Şimdiye dön",
-      "title": "Zaman Yolculuğu",
-      "speedSelector": "Yolculuk hızı",
-      "resetButton": "Sıfırla",
-      "exitButton": "Zaman yolculuğundan çık",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4dk"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20dk"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1s"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1gün"
-        },
-        {
-          "value": "7 gün",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 gün",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Zaman Yolculuğu"
     },
     "tutorial": {
-      "startButton": "Eğitimi başlat",
       "skipButton": "Eğitimi atla",
-      "tutorialStep": "Eğitim",
-      "configureButton": "Yapılandır",
-      "skipWelcomeButton": "Atla"
-    },
-    "menu": {
-      "settings": "Ayarlar",
-      "locationPicker": "Konum seç",
-      "understanding": "Anlama",
-      "startTutorial": "Eğitimi başlat",
-      "faq": "Sıkça sorulan sorular"
+      "tutorialStep": "Eğitim"
     },
     "diy": {
       "exitButton": "DIY modundan çık",
@@ -417,49 +318,13 @@
     }
   },
   "spiral": {
-    "title": "13 Ay Spirali",
-    "subtitle": "Gregoryen takvimine doğal bir alternatif",
     "meta": {
       "title": "13 Ay Spirali - Doğal Zaman - Gregoryen takvimine doğal bir alternatif",
       "description": "Yapay 12 aylık takvimimizin yerini alan zarif 28 günlük 13 ay spiralini keşfedin",
       "ogUrl": "https://naturaltime.app/tr/13-ay-spirali/"
     },
     "timeTravel": {
-      "title": "Zaman Yolculuğu",
-      "speedSelector": "Yolculuk hızı",
-      "resetButton": "Sıfırla",
-      "exitButton": "Zaman yolculuğundan çık",
-      "speeds": [
-        {
-          "label": "1 gün"
-        },
-        {
-          "label": "1 hafta"
-        },
-        {
-          "label": "1 ay"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Eğitimi başlat",
-      "skipButton": "Eğitimi atla",
-      "tutorialStep": "Eğitim",
-      "configureButton": "Yapılandır",
-      "skipWelcomeButton": "Atla"
-    },
-    "menu": {
-      "settings": "Ayarlar",
-      "locationPicker": "Konum seç",
-      "viewMode": {
-        "spiralTitle": "Spiral olarak göster",
-        "verticalTitle": "Dikey olarak göster"
-      },
-      "understanding": "Anlama",
-      "startTutorial": "Eğitimi başlat",
-      "faq": "Sıkça sorulan sorular",
-      "specialMode": "Özel mod",
-      "timeTravel": "Zaman yolculuğu"
+      "title": "Zaman Yolculuğu"
     }
   },
   "faq": {
@@ -470,10 +335,6 @@
   },
   "locationPicker": {
     "title": "Bir konum seçin",
-    "nameLabel": {
-      "new": "Bu konuma bir ad verin",
-      "edit": "Konum adını düzenle"
-    },
     "optional": "(İsteğe bağlı)",
     "validate": "Onayla",
     "clickMap": "Bir konum seçmek için haritaya tıklayın",
@@ -500,26 +361,12 @@
     "explanation": "Doğal Zaman, güneşin konumunu doğru bir şekilde takip etmek için bir konuma ihtiyaç duyar.",
     "searchPlaceholder": "Bir yer ara"
   },
-  "moon": {
-    "title": {
-      "moon": "Ay #{number}",
-      "rainbowDay": "Gökkuşağı Günü",
-      "rainbowDays": "Gökkuşağı Günleri"
-    },
-    "dayTooltip": {
-      "naturalTime": "Doğal Zaman => {date}",
-      "artificialTime": "Yapay Zaman => {date}"
-    }
-  },
   "display": {
     "year": "Yıl",
     "moon": "Ay",
     "day": "Gün",
     "rainbow": "Gökkuşağı Günü",
     "dateFormat": "tr-TR"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Doğal Zamanı 10 dakikada anlayın"
   },
   "notFound": {
     "title": "404",
@@ -528,16 +375,10 @@
   },
   "update": {
     "title": "Uygulama güncellendi!",
-    "v2_4": "🌍 Doğal Zaman uygulaması artık 12 dil konuşuyor! Almanca, İtalyanca, Rusça, Yunanca, Çince, Japonca ve Portekizce (Brezilya) maceraya katılıyor.",
-    "v2_5": "⌚ Doğal Zaman artık Pebble akıllı saatinde! Kadranı Pebble'dan indir.",
-    "v2_5_cta": "Pebble'dan İndir",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Yeni Kendin Yap modu: güneş, gün doğumu, gün batımı ve bıyık açılarını kullanarak kendi doğal güneş saatini yap.",
     "v2_7": "✨ Yepyeni ana sayfa doğal saati ve 13 aylık spirali tanıtıyor; sık sorulan sorular bölümü de baştan sona yenilendi."
   },
   "common": {
     "loading": "Yükleniyor…",
-    "confirmReset": "Tüm kayıtlı verileri silmek istediğinizden emin misiniz?",
-    "selectLanguage": "Dil seçin"
+    "confirmReset": "Tüm kayıtlı verileri silmek istediğinizden emin misiniz?"
   }
 }

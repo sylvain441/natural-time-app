@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Koha Natyrale",
-    "subtitle": "Një konventë e re kohe",
     "clockHero": {
       "titleLine1": "Jam një",
       "titleLine2": "orë natyrore",
@@ -53,8 +52,7 @@
       "moonWord": "hëna",
       "sameWord": "13 muaj të njëjtë",
       "links": {
-        "spiral": "Hap 13 hënat",
-        "faq": "Pyetjet e shpeshta"
+        "spiral": "Hap 13 hënat"
       }
     },
     "intro": {
@@ -63,27 +61,13 @@
       "handWord": "një akrep të vetëm",
       "dialWord": "faqe ore 360°",
       "sunWord": "diellin",
-      "referenceWord": "pikë universale referimi",
-      "video": {
-        "label": "Shiko hyrjen",
-        "offline": "Videoja do të shfaqet sërish sapo të jesh në linjë."
-      },
-      "links": {
-        "clock": "Nis orën",
-        "faq": "Pyetjet e shpeshta"
-      }
-    },
-    "turn": {
-      "line1": "Koha Natyrore është më shumë se një orë.",
-      "line2": "Është gjithashtu një «{spiral}».",
-      "spiral": "kalendar"
+      "referenceWord": "pikë universale referimi"
     },
     "topbar": {
       "before": "Koha Natyrore fitoi konkursin e Pebble për ",
       "long": "faqet e orëve ",
       "after": "(markë orësh inteligjente)",
-      "cta": "Pebble Store",
-      "close": "Mbyll njoftimin"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -101,43 +85,15 @@
       "support": "Projekti Koha Natyrore është falas dhe me burim të hapur. Për të vazhduar punën e tij të pavarur, Sylvain ndërton orë artizanale, secilën të rregulluar posaçërisht për vendin ku jeton. Pjesë unike dhe seri të kufizuara."
     },
     "naturalClock": {
-      "title": "Ora Natyrale",
-      "description": "Unë jam një orë e frymëzuar nga natyra.\nAkrepi im i vetëm bën vetëm një rrotullim në ditë...\nDuke ndjekur rrugën e diellit nëpër qiell,\npa ndërprerje... në një ceferan 360°.",
       "cta": {
         "discover": "Zbulo orën",
-        "open": "Hap orën",
-        "tutorial": "Shiko tutorialin"
+        "open": "Hap orën"
       }
     },
     "thirteenMoons": {
-      "title": "Spirale e 13 Hënave",
-      "description": "Duke u mbështetur në traditat botërore,\n13 muajt e mi me 28 ditë secili\nzëvendësojnë kalendarin tonë konvencional.\nViti përfundon me Ditën e Ylberit.",
       "cta": {
-        "discover": "Zbulo 13 hënat",
-        "open": "Hap 13 hënat",
-        "tutorial": "Shiko tutorialin"
+        "open": "Hap 13 hënat"
       }
-    },
-    "pebble": {
-      "badge": "E re",
-      "title": "Koha Natyrore për Pebble",
-      "description": "Koha Natyrore tani është e disponueshme edhe për Pebble nëpërmjet Pebble. Ky orë e-ink tregon pozicionin e diellit në një kuadrant 360° me dizajn të thjeshtë, me bateri që zgjat 2 deri 4 javë.",
-      "cta": {
-        "download": "Shiko në Pebble"
-      }
-    },
-    "hero": {
-      "description": "Koha Natyrale rimendon mënyrën si e matim kohën.\nNëpërmjet {clock} dhe {spiral},\ndielli rimarr rolin e tij si pikë referimi universale\npër kalimin e kohës...",
-      "clockLink": "orës 360°",
-      "spiralLink": "spirales së 13 hënave"
-    },
-    "understanding": {
-      "title": "Të kuptosh",
-      "subtitle": "kohën natyrale",
-      "mission": "Unë jam një sistem matjeje kohe\nI krijuar për të zëvendësuar (ose plotësuar)\norën 24-orëshe\ndhe kalendarin Gregorian."
-    },
-    "faq": {
-      "title": "Pyetjet e Bëra Shpesh"
     },
     "footer": {
       "closing": {
@@ -172,10 +128,6 @@
     "clock": {
       "welcome": {
         "description": "Zbulo një mënyrë më të thjeshtë dhe intuitive për të ndjekur kalimin e kohës gjatë ditës"
-      },
-      "notification": {
-        "title": "Tutorial i Orës Natyrale",
-        "message": "Mirësevjen! Ky udhëzues vizual shpjegon si funksionon ora natyrale 360° në një çast"
       },
       "intro": {
         "title": "Si funksionon një orë natyrale?"
@@ -245,10 +197,6 @@
       "welcome": {
         "description": "Një vit në ritmin e natyrës, në 13 hëna me nga 28 ditë"
       },
-      "notification": {
-        "title": "Tutorial i 13 Hënave",
-        "message": "Mirësevjen! Ky udhëzues vizual shpjegon si funksionon kalendari i 13 hënave në një çast"
-      },
       "intro": {
         "title": "Si funksionon Spiralja e 13 Hënave?"
       },
@@ -308,12 +256,6 @@
         "title": "Tutoriali përfundoi!",
         "description": "Për të vazhduar, aplikacioni ka nevojë për një vendndodhje gjeografike"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Mënyra e Udhëtimit në Kohë",
-        "message": "Për të naviguar nëpër të kaluarën dhe të ardhmen:\nHapi 1: Zgjidh një shpejtësi\nHapi 2: Përdor butonat - dhe +\nKëshill: Mbaj shtypur butonat për lëvizje të vazhdueshme"
-      }
     }
   },
   "clock": {
@@ -326,8 +268,6 @@
       "ago": "{angle}° më parë",
       "equivalent": "ekuiv. {date}"
     },
-    "title": "Ora e Kohës Natyrale",
-    "subtitle": "Një akrep i vetëm në sinkron me diellin",
     "meta": {
       "description": "Eksploro orën natyrale 360° që rrotullohet në harmoni të përkryer me udhëtimin e diellit nëpër qiell",
       "title": "Ora e Kohës Natyrale - Një akrep i vetëm i sinkronizuar me diellin",
@@ -335,50 +275,11 @@
     },
     "timeTravel": {
       "now": "Kthehu te tani",
-      "title": "Udhëtim në Kohë",
-      "speedSelector": "Shpejtësia e udhëtimit",
-      "resetButton": "Rivendos",
-      "exitButton": "Dil nga udhëtimi në kohë",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4min"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20min"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1h"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1ditë"
-        },
-        {
-          "value": "7 ditë",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 ditë",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Udhëtim në Kohë"
     },
     "tutorial": {
-      "startButton": "Fillo tutorialin",
       "skipButton": "Kalo tutorialin",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Konfiguro",
-      "skipWelcomeButton": "Kalo"
-    },
-    "menu": {
-      "settings": "Cilësimet",
-      "locationPicker": "Zgjidh vendndodhjen",
-      "understanding": "Kuptimi",
-      "startTutorial": "Fillo tutorialin",
-      "faq": "Pyetjet e bëra shpesh"
+      "tutorialStep": "Tutorial"
     },
     "diy": {
       "exitButton": "Dil nga modaliteti DIY",
@@ -417,49 +318,13 @@
     }
   },
   "spiral": {
-    "title": "Spirale e 13 Hënave",
-    "subtitle": "Një alternativë natyrale ndaj kalendarit Gregorian",
     "meta": {
       "title": "Spirale e 13 Hënave - Koha Natyrale - Një alternativë natyrale ndaj kalendarit Gregorian",
       "description": "Zbulo spiralen elegante të 13 hënave me 28 ditë që zëvendëson kalendarin tonë artificial me 12 muaj",
       "ogUrl": "https://naturaltime.app/sq/spirale-13-hena/"
     },
     "timeTravel": {
-      "title": "Udhëtim në Kohë",
-      "speedSelector": "Shpejtësia e udhëtimit",
-      "resetButton": "Rivendos në zero",
-      "exitButton": "Dil nga udhëtimi në kohë",
-      "speeds": [
-        {
-          "label": "1 ditë"
-        },
-        {
-          "label": "1 javë"
-        },
-        {
-          "label": "1 hënë"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Fillo tutorialin",
-      "skipButton": "Kalo tutorialin",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Konfiguro",
-      "skipWelcomeButton": "Kalo"
-    },
-    "menu": {
-      "settings": "Cilësimet",
-      "locationPicker": "Zgjidh vendndodhjen",
-      "viewMode": {
-        "spiralTitle": "Shfaq si spirale",
-        "verticalTitle": "Shfaq vertikalisht"
-      },
-      "understanding": "Kuptimi",
-      "startTutorial": "Fillo tutorialin",
-      "faq": "Pyetjet e bëra shpesh",
-      "specialMode": "Mënyra speciale",
-      "timeTravel": "Udhëtim në kohë"
+      "title": "Udhëtim në Kohë"
     }
   },
   "faq": {
@@ -470,10 +335,6 @@
   },
   "locationPicker": {
     "title": "Zgjidh një vendndodhje",
-    "nameLabel": {
-      "new": "Jep një emër kësaj vendndodhjeje",
-      "edit": "Ndrysho emrin e vendndodhjes"
-    },
     "optional": "(Opsionale)",
     "validate": "Konfirmo",
     "clickMap": "Kliko në hartë për të zgjedhur një vendndodhje",
@@ -500,26 +361,12 @@
     "explanation": "Koha Natyrale ka nevojë për një vendndodhje për të ndjekur me saktësi pozicionin e diellit.",
     "searchPlaceholder": "Kërko një vend"
   },
-  "moon": {
-    "title": {
-      "moon": "Hëna #{number}",
-      "rainbowDay": "Dita e Ylberit",
-      "rainbowDays": "Ditët e Ylberit"
-    },
-    "dayTooltip": {
-      "naturalTime": "Koha Natyrale => {date}",
-      "artificialTime": "Koha Artificiale => {date}"
-    }
-  },
   "display": {
     "year": "Viti",
     "moon": "Hëna",
     "day": "Dita",
     "rainbow": "Dita e Ylberit",
     "dateFormat": "sq-AL"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Kupto Kohën Natyrale në 10 minuta"
   },
   "notFound": {
     "title": "404",
@@ -528,16 +375,10 @@
   },
   "update": {
     "title": "Aplikacioni u përditësua!",
-    "v2_4": "🌍 Aplikacioni i Kohës Natyrale tani flet 12 gjuhë! Gjermanishtja, Italishtja, Russishtja, Greqishtja, Kinezçja, Japonishtja dhe Portugalishtja (Brazili) bashkohen në aventurë.",
-    "v2_5": "⌚ Koha Natyrore tani në orën tuaj Pebble! Shkarko kuadratin në Pebble.",
-    "v2_5_cta": "Shkarko në Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Modalitet i ri Bëje vetë: krijo orën tënde diellore natyrore me këndet e diellit, lindjes, perëndimit dhe mustaqeve.",
     "v2_7": "✨ Një faqe kryesore krejtësisht e re prezanton orën natyrore dhe spiralen me 13 hëna, me një seksion pyetjesh të shpeshta plotësisht të ridizajnuar."
   },
   "common": {
     "loading": "Duke ngarkuar…",
-    "confirmReset": "Jeni i sigurt që doni të fshini të gjitha të dhënat e ruajtura?",
-    "selectLanguage": "Zgjidh gjuhën"
+    "confirmReset": "Jeni i sigurt që doni të fshini të gjitha të dhënat e ruajtura?"
   }
 }

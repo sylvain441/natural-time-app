@@ -174,7 +174,6 @@
 import { ref, computed, watch, onMounted, onUnmounted, useId } from 'vue';
 import { useConfigStore } from '@/stores/configStore';
 import { clockSkins } from '@/stores/clockSkins';
-import { storeToRefs } from 'pinia';
 import HourWall from '@/components/HourWall.vue';
 import { hourWall } from '@/utils/hourWall';
 import HandSVG from '@/assets/clock/hand-default.svg';
@@ -209,7 +208,6 @@ const emit = defineEmits(['resize', 'hold', 'turn', 'release']);
 
 // Store
 const configStore = useConfigStore();
-const { clockSkin: rawClockSkin } = storeToRefs(configStore);
 const { t, locale } = useI18n();
 
 // Computed property to get the translated skin

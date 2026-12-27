@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Thời Gian Tự Nhiên",
-    "subtitle": "Một quy ước thời gian mới",
     "clockHero": {
       "titleLine1": "Tôi là một",
       "titleLine2": "chiếc đồng hồ tự nhiên",
@@ -53,8 +52,7 @@
       "moonWord": "mặt trăng",
       "sameWord": "13 tháng giống nhau",
       "links": {
-        "spiral": "Mở 13 trăng",
-        "faq": "Câu hỏi thường gặp"
+        "spiral": "Mở 13 trăng"
       }
     },
     "intro": {
@@ -63,27 +61,13 @@
       "handWord": "một kim duy nhất",
       "dialWord": "mặt số 360°",
       "sunWord": "mặt trời",
-      "referenceWord": "điểm tham chiếu chung",
-      "video": {
-        "label": "Xem video giới thiệu",
-        "offline": "Video sẽ xem được khi bạn kết nối mạng trở lại."
-      },
-      "links": {
-        "clock": "Khởi động đồng hồ",
-        "faq": "Câu hỏi thường gặp"
-      }
-    },
-    "turn": {
-      "line1": "Thời Gian Tự Nhiên không chỉ là một chiếc đồng hồ.",
-      "line2": "Đó còn là một “{spiral}”.",
-      "spiral": "bộ lịch"
+      "referenceWord": "điểm tham chiếu chung"
     },
     "topbar": {
       "before": "Thời Gian Tự Nhiên đã thắng cuộc thi thiết kế mặt đồng hồ Pebble ",
       "long": "",
       "after": "(thương hiệu đồng hồ thông minh)",
-      "cta": "Pebble Store",
-      "close": "Đóng thông báo"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -101,43 +85,15 @@
       "support": "Natural Time là một dự án tự do và mã nguồn mở. Để tiếp tục công việc độc lập của mình, Sylvain làm đồng hồ thủ công và căn chỉnh chính xác theo nơi bạn sống. Mỗi chiếc là độc bản hoặc thuộc một đợt sản xuất giới hạn."
     },
     "naturalClock": {
-      "title": "Đồng Hồ Tự Nhiên",
-      "description": "Tôi là một chiếc đồng hồ lấy cảm hứng từ thiên nhiên.\nKim duy nhất của tôi chỉ quay một vòng mỗi ngày...\nTheo dõi hành trình của mặt trời băng qua bầu trời,\nliền mạch... trên mặt số 360°.",
       "cta": {
         "discover": "Khám phá đồng hồ",
-        "open": "Mở đồng hồ",
-        "tutorial": "Xem hướng dẫn"
+        "open": "Mở đồng hồ"
       }
     },
     "thirteenMoons": {
-      "title": "Xoắn Ốc 13 Trăng",
-      "description": "Dựa trên các truyền thống toàn cầu,\n13 tháng của tôi với 28 ngày mỗi tháng\nthay thế lịch thông thường của chúng ta.\nNăm kết thúc với Ngày Cầu Vồng.",
       "cta": {
-        "discover": "Khám phá 13 trăng",
-        "open": "Mở 13 trăng",
-        "tutorial": "Xem hướng dẫn"
+        "open": "Mở 13 trăng"
       }
-    },
-    "pebble": {
-      "badge": "Mới",
-      "title": "Thời Gian Tự Nhiên cho Pebble",
-      "description": "Thời Gian Tự Nhiên hiện có sẵn trên Pebble qua Pebble. Chiếc đồng hồ e-ink này hiển thị vị trí mặt trời trên mặt số 360° với thiết kế đơn giản, pin sử dụng từ 2 đến 4 tuần.",
-      "cta": {
-        "download": "Xem trên Pebble"
-      }
-    },
-    "hero": {
-      "description": "Thời Gian Tự Nhiên tái hình dung cách chúng ta đo thời gian.\nThông qua {clock} và {spiral},\nmặt trời lấy lại vai trò là điểm tham chiếu phổ quát\ncho sự trôi qua của thời gian...",
-      "clockLink": "đồng hồ 360°",
-      "spiralLink": "xoắn ốc 13 trăng"
-    },
-    "understanding": {
-      "title": "Hiểu",
-      "subtitle": "thời gian tự nhiên",
-      "mission": "Tôi là một hệ thống đo thời gian\nĐược tạo ra để thay thế (hoặc bổ sung)\nđồng hồ 24 giờ\nvà lịch Gregory."
-    },
-    "faq": {
-      "title": "Câu Hỏi Thường Gặp"
     },
     "footer": {
       "closing": {
@@ -172,10 +128,6 @@
     "clock": {
       "welcome": {
         "description": "Khám phá cách đơn giản và trực quan hơn để theo dõi thời gian trôi qua trong ngày"
-      },
-      "notification": {
-        "title": "Hướng Dẫn Đồng Hồ Tự Nhiên",
-        "message": "Chào mừng! Hướng dẫn trực quan này giải thích cách hoạt động của đồng hồ tự nhiên 360° trong nháy mắt"
       },
       "intro": {
         "title": "Đồng hồ tự nhiên hoạt động như thế nào?"
@@ -245,10 +197,6 @@
       "welcome": {
         "description": "Một năm theo nhịp thiên nhiên, trong 13 trăng, mỗi trăng 28 ngày"
       },
-      "notification": {
-        "title": "Hướng Dẫn 13 Trăng",
-        "message": "Chào mừng! Hướng dẫn trực quan này giải thích cách hoạt động của lịch 13 trăng trong nháy mắt"
-      },
       "intro": {
         "title": "Xoắn Ốc 13 Trăng hoạt động như thế nào?"
       },
@@ -308,12 +256,6 @@
         "title": "Hoàn thành hướng dẫn!",
         "description": "Để tiếp tục, ứng dụng cần một vị trí địa lý"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Chế Độ Du Hành Thời Gian",
-        "message": "Để điều hướng qua quá khứ và tương lai:\nBước 1: Chọn tốc độ\nBước 2: Sử dụng các nút - và +\nMẹo: Nhấn giữ các nút để di chuyển liên tục"
-      }
     }
   },
   "clock": {
@@ -326,8 +268,6 @@
       "ago": "{angle}° trước",
       "equivalent": "tương đương {date}"
     },
-    "title": "Đồng Hồ Thời Gian Tự Nhiên",
-    "subtitle": "Một kim đồng bộ với mặt trời",
     "meta": {
       "description": "Khám phá đồng hồ tự nhiên 360° quay trong sự hài hòa hoàn hảo với hành trình của mặt trời trên bầu trời",
       "title": "Đồng Hồ Thời Gian Tự Nhiên - Một kim đồng bộ với mặt trời",
@@ -335,50 +275,11 @@
     },
     "timeTravel": {
       "now": "Trở về hiện tại",
-      "title": "Du Hành Thời Gian",
-      "speedSelector": "Tốc độ du hành",
-      "resetButton": "Đặt lại",
-      "exitButton": "Thoát du hành thời gian",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4ph"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20ph"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1gi"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1ngày"
-        },
-        {
-          "value": "7 ngày",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 ngày",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Du Hành Thời Gian"
     },
     "tutorial": {
-      "startButton": "Bắt đầu hướng dẫn",
       "skipButton": "Bỏ qua hướng dẫn",
-      "tutorialStep": "Hướng dẫn",
-      "configureButton": "Cấu hình",
-      "skipWelcomeButton": "Bỏ qua"
-    },
-    "menu": {
-      "settings": "Cài đặt",
-      "locationPicker": "Chọn vị trí",
-      "understanding": "Hiểu biết",
-      "startTutorial": "Bắt đầu hướng dẫn",
-      "faq": "Câu hỏi thường gặp"
+      "tutorialStep": "Hướng dẫn"
     },
     "diy": {
       "exitButton": "Thoát chế độ DIY",
@@ -417,49 +318,13 @@
     }
   },
   "spiral": {
-    "title": "Xoắn Ốc 13 Trăng",
-    "subtitle": "Một giải pháp thay thế tự nhiên cho lịch Gregory",
     "meta": {
       "title": "Xoắn Ốc 13 Trăng - Thời Gian Tự Nhiên - Một giải pháp thay thế tự nhiên cho lịch Gregory",
       "description": "Khám phá xoắn ốc 13 trăng thanh lịch với 28 ngày thay thế lịch 12 tháng nhân tạo của chúng ta",
       "ogUrl": "https://naturaltime.app/vi/xoan-oc-13-trang/"
     },
     "timeTravel": {
-      "title": "Du Hành Thời Gian",
-      "speedSelector": "Tốc độ du hành",
-      "resetButton": "Đặt lại về không",
-      "exitButton": "Thoát du hành thời gian",
-      "speeds": [
-        {
-          "label": "1 ngày"
-        },
-        {
-          "label": "1 tuần"
-        },
-        {
-          "label": "1 trăng"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Bắt đầu hướng dẫn",
-      "skipButton": "Bỏ qua hướng dẫn",
-      "tutorialStep": "Hướng dẫn",
-      "configureButton": "Cấu hình",
-      "skipWelcomeButton": "Bỏ qua"
-    },
-    "menu": {
-      "settings": "Cài đặt",
-      "locationPicker": "Chọn vị trí",
-      "viewMode": {
-        "spiralTitle": "Hiển thị dạng xoắn ốc",
-        "verticalTitle": "Hiển thị theo chiều dọc"
-      },
-      "understanding": "Hiểu biết",
-      "startTutorial": "Bắt đầu hướng dẫn",
-      "faq": "Câu hỏi thường gặp",
-      "specialMode": "Chế độ đặc biệt",
-      "timeTravel": "Du hành thời gian"
+      "title": "Du Hành Thời Gian"
     }
   },
   "faq": {
@@ -470,10 +335,6 @@
   },
   "locationPicker": {
     "title": "Chọn một vị trí",
-    "nameLabel": {
-      "new": "Đặt tên cho vị trí này",
-      "edit": "Sửa tên vị trí"
-    },
     "optional": "(Tùy chọn)",
     "validate": "Xác nhận",
     "clickMap": "Nhấp vào bản đồ để chọn vị trí",
@@ -500,26 +361,12 @@
     "explanation": "Thời Gian Tự Nhiên cần một vị trí để theo dõi chính xác vị trí của mặt trời.",
     "searchPlaceholder": "Tìm kiếm địa điểm"
   },
-  "moon": {
-    "title": {
-      "moon": "Trăng #{number}",
-      "rainbowDay": "Ngày Cầu Vồng",
-      "rainbowDays": "Những Ngày Cầu Vồng"
-    },
-    "dayTooltip": {
-      "naturalTime": "Thời Gian Tự Nhiên => {date}",
-      "artificialTime": "Thời Gian Nhân Tạo => {date}"
-    }
-  },
   "display": {
     "year": "Năm",
     "moon": "Trăng",
     "day": "Ngày",
     "rainbow": "Ngày Cầu Vồng",
     "dateFormat": "vi-VN"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Hiểu Thời Gian Tự Nhiên trong 10 phút"
   },
   "notFound": {
     "title": "404",
@@ -528,16 +375,10 @@
   },
   "update": {
     "title": "Ứng dụng đã được cập nhật!",
-    "v2_4": "🌍 Ứng dụng Thời Gian Tự Nhiên hiện nói 12 ngôn ngữ! Tiếng Đức, Ý, Nga, Hy Lạp, Trung Quốc, Nhật Bản và Bồ Đào Nha (Brazil) tham gia cuộc phiêu lưu.",
-    "v2_5": "⌚ Thời Gian Tự Nhiên đã có mặt trên đồng hồ Pebble của bạn! Tải mặt đồng hồ trên Pebble.",
-    "v2_5_cta": "Tải trên Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Chế độ DIY mới: tự làm đồng hồ mặt trời tự nhiên bằng các góc của mặt trời, bình minh, hoàng hôn và những cung theo mùa.",
     "v2_7": "✨ Trang chủ hoàn toàn mới giới thiệu đồng hồ thời gian tự nhiên và vòng xoắn 13 trăng, cùng phần câu hỏi thường gặp được thiết kế lại hoàn toàn."
   },
   "common": {
     "loading": "Đang tải…",
-    "confirmReset": "Bạn có chắc chắn muốn xóa tất cả dữ liệu đã lưu không?",
-    "selectLanguage": "Chọn ngôn ngữ"
+    "confirmReset": "Bạn có chắc chắn muốn xóa tất cả dữ liệu đã lưu không?"
   }
 }

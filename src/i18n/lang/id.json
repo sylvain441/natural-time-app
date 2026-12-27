@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Waktu Alami",
-    "subtitle": "Konvensi waktu baru",
     "clockHero": {
       "titleLine1": "Saya adalah",
       "titleLine2": "jam alami",
@@ -53,8 +52,7 @@
       "moonWord": "bulan",
       "sameWord": "13 bulan yang sama",
       "links": {
-        "spiral": "Buka 13 bulan",
-        "faq": "FAQ"
+        "spiral": "Buka 13 bulan"
       }
     },
     "intro": {
@@ -63,27 +61,13 @@
       "handWord": "satu jarum",
       "dialWord": "dial 360°",
       "sunWord": "matahari",
-      "referenceWord": "acuan universal",
-      "video": {
-        "label": "Tonton pengantar",
-        "offline": "Video dapat ditonton kembali saat Anda online."
-      },
-      "links": {
-        "clock": "Mulai jam",
-        "faq": "FAQ"
-      }
-    },
-    "turn": {
-      "line1": "Waktu Alami bukan sekadar jam.",
-      "line2": "Ini juga sebuah “{spiral}”.",
-      "spiral": "kalender"
+      "referenceWord": "acuan universal"
     },
     "topbar": {
       "before": "Waktu Alami memenangkan kontes desain tampilan jam Pebble ",
       "long": "",
       "after": "(merek jam tangan pintar)",
-      "cta": "Pebble Store",
-      "close": "Tutup pengumuman"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -101,43 +85,15 @@
       "support": "Natural Time adalah proyek bebas dan sumber terbuka. Untuk melanjutkan karya independennya, Sylvain membuat jam dengan tangan dan menyetelnya secara tepat untuk tempat tinggal Anda. Setiap jam dibuat satu per satu atau dalam edisi terbatas."
     },
     "naturalClock": {
-      "title": "Jam Alami",
-      "description": "Saya adalah jam yang terinspirasi oleh alam.\nJarum tunggal saya hanya melakukan satu putaran per hari...\nMengikuti perjalanan matahari melintasi langit,\ntanpa hambatan... pada dial 360°.",
       "cta": {
         "discover": "Temukan jam",
-        "open": "Buka jam",
-        "tutorial": "Lihat tutorial"
+        "open": "Buka jam"
       }
     },
     "thirteenMoons": {
-      "title": "Spiral 13 Bulan",
-      "description": "Mengambil dari tradisi global,\n13 bulan saya dengan masing-masing 28 hari\nmenggantikan kalender konvensional kita.\nTahun berakhir dengan Hari Pelangi.",
       "cta": {
-        "discover": "Temukan 13 bulan",
-        "open": "Buka 13 bulan",
-        "tutorial": "Lihat tutorial"
+        "open": "Buka 13 bulan"
       }
-    },
-    "pebble": {
-      "badge": "Baru",
-      "title": "Waktu Alami untuk Pebble",
-      "description": "Waktu Alami kini tersedia untuk Pebble melalui Pebble. Jam e-ink ini menampilkan posisi matahari pada dial 360° dengan desain sederhana, dengan daya tahan baterai 2 hingga 4 minggu.",
-      "cta": {
-        "download": "Lihat di Pebble"
-      }
-    },
-    "hero": {
-      "description": "Waktu Alami membayangkan kembali cara kita mengukur waktu.\nMelalui {clock} dan {spiral},\nmatahari mengambil kembali perannya sebagai titik referensi universal\nuntuk perjalanan waktu...",
-      "clockLink": "jam 360°",
-      "spiralLink": "spiral 13 bulan"
-    },
-    "understanding": {
-      "title": "Memahami",
-      "subtitle": "waktu alami",
-      "mission": "Saya adalah sistem pengukuran waktu\nDirancang untuk menggantikan (atau melengkapi)\njam 24 jam\ndan kalender Gregorian."
-    },
-    "faq": {
-      "title": "Pertanyaan yang Sering Diajukan"
     },
     "footer": {
       "closing": {
@@ -172,10 +128,6 @@
     "clock": {
       "welcome": {
         "description": "Temukan cara yang lebih sederhana dan intuitif untuk melacak perjalanan waktu sepanjang hari"
-      },
-      "notification": {
-        "title": "Tutorial Jam Alami",
-        "message": "Selamat datang! Panduan visual ini menjelaskan cara kerja jam alami 360° dalam sekejap"
       },
       "intro": {
         "title": "Bagaimana cara kerja jam alami?"
@@ -245,10 +197,6 @@
       "welcome": {
         "description": "Satu tahun yang selaras dengan alam, dalam 13 bulan masing-masing 28 hari"
       },
-      "notification": {
-        "title": "Tutorial 13 Bulan",
-        "message": "Selamat datang! Panduan visual ini menjelaskan cara kerja kalender 13 bulan dalam sekejap"
-      },
       "intro": {
         "title": "Bagaimana cara kerja Spiral 13 Bulan?"
       },
@@ -308,12 +256,6 @@
         "title": "Tutorial selesai!",
         "description": "Untuk melanjutkan, aplikasi membutuhkan lokasi geografis"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Mode Perjalanan Waktu",
-        "message": "Untuk menavigasi masa lalu dan masa depan:\nLangkah 1: Pilih kecepatan\nLangkah 2: Gunakan tombol - dan +\nTips: Tekan lama tombol untuk gerakan terus-menerus"
-      }
     }
   },
   "clock": {
@@ -326,8 +268,6 @@
       "ago": "{angle}° yang lalu",
       "equivalent": "setara {date}"
     },
-    "title": "Jam Waktu Alami",
-    "subtitle": "Satu jarum yang sinkron dengan matahari",
     "meta": {
       "description": "Jelajahi jam alami 360° yang berputar dalam harmoni sempurna dengan perjalanan matahari melintasi langit",
       "title": "Jam Waktu Alami - Satu jarum yang tersinkronisasi dengan matahari",
@@ -335,50 +275,11 @@
     },
     "timeTravel": {
       "now": "Kembali ke sekarang",
-      "title": "Perjalanan Waktu",
-      "speedSelector": "Kecepatan perjalanan",
-      "resetButton": "Reset",
-      "exitButton": "Keluar dari perjalanan waktu",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4mnt"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20mnt"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1j"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1hari"
-        },
-        {
-          "value": "7 hari",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 hari",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Perjalanan Waktu"
     },
     "tutorial": {
-      "startButton": "Mulai tutorial",
       "skipButton": "Lewati tutorial",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Konfigurasi",
-      "skipWelcomeButton": "Lewati"
-    },
-    "menu": {
-      "settings": "Pengaturan",
-      "locationPicker": "Pilih lokasi",
-      "understanding": "Pemahaman",
-      "startTutorial": "Mulai tutorial",
-      "faq": "Pertanyaan yang sering diajukan"
+      "tutorialStep": "Tutorial"
     },
     "diy": {
       "exitButton": "Keluar dari mode DIY",
@@ -417,49 +318,13 @@
     }
   },
   "spiral": {
-    "title": "Spiral 13 Bulan",
-    "subtitle": "Alternatif alami untuk kalender Gregorian",
     "meta": {
       "title": "Spiral 13 Bulan - Waktu Alami - Alternatif alami untuk kalender Gregorian",
       "description": "Temukan spiral elegan 13 bulan dengan 28 hari yang menggantikan kalender 12 bulan buatan kita",
       "ogUrl": "https://naturaltime.app/id/spiral-13-bulan/"
     },
     "timeTravel": {
-      "title": "Perjalanan Waktu",
-      "speedSelector": "Kecepatan perjalanan",
-      "resetButton": "Reset ke nol",
-      "exitButton": "Keluar dari perjalanan waktu",
-      "speeds": [
-        {
-          "label": "1 hari"
-        },
-        {
-          "label": "1 minggu"
-        },
-        {
-          "label": "1 bulan"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Mulai tutorial",
-      "skipButton": "Lewati tutorial",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Konfigurasi",
-      "skipWelcomeButton": "Lewati"
-    },
-    "menu": {
-      "settings": "Pengaturan",
-      "locationPicker": "Pilih lokasi",
-      "viewMode": {
-        "spiralTitle": "Tampilkan sebagai spiral",
-        "verticalTitle": "Tampilkan secara vertikal"
-      },
-      "understanding": "Pemahaman",
-      "startTutorial": "Mulai tutorial",
-      "faq": "Pertanyaan yang sering diajukan",
-      "specialMode": "Mode khusus",
-      "timeTravel": "Perjalanan waktu"
+      "title": "Perjalanan Waktu"
     }
   },
   "faq": {
@@ -470,10 +335,6 @@
   },
   "locationPicker": {
     "title": "Pilih lokasi",
-    "nameLabel": {
-      "new": "Beri nama lokasi ini",
-      "edit": "Edit nama lokasi"
-    },
     "optional": "(Opsional)",
     "validate": "Konfirmasi",
     "clickMap": "Klik pada peta untuk memilih lokasi",
@@ -500,26 +361,12 @@
     "explanation": "Waktu Alami membutuhkan lokasi untuk melacak posisi matahari secara akurat.",
     "searchPlaceholder": "Cari tempat"
   },
-  "moon": {
-    "title": {
-      "moon": "Bulan #{number}",
-      "rainbowDay": "Hari Pelangi",
-      "rainbowDays": "Hari-Hari Pelangi"
-    },
-    "dayTooltip": {
-      "naturalTime": "Waktu Alami => {date}",
-      "artificialTime": "Waktu Buatan => {date}"
-    }
-  },
   "display": {
     "year": "Tahun",
     "moon": "Bulan",
     "day": "Hari",
     "rainbow": "Hari Pelangi",
     "dateFormat": "id-ID"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Pahami Waktu Alami dalam 10 menit"
   },
   "notFound": {
     "title": "404",
@@ -528,16 +375,10 @@
   },
   "update": {
     "title": "Aplikasi diperbarui!",
-    "v2_4": "🌍 Aplikasi Waktu Alami sekarang berbicara 12 bahasa! Jerman, Italia, Rusia, Yunani, Cina, Jepang, dan Portugis (Brasil) bergabung dalam petualangan.",
-    "v2_5": "⌚ Waktu Alami kini hadir di jam tangan Pebble kamu! Unduh tampilan jam di Pebble.",
-    "v2_5_cta": "Unduh di Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Mode DIY baru: buat jam matahari alami Anda sendiri dengan sudut matahari, matahari terbit, matahari terbenam, dan lengkungan musim.",
     "v2_7": "✨ Halaman beranda yang sepenuhnya baru memperkenalkan jam waktu alami dan spiral 13 bulan, dengan bagian FAQ yang didesain ulang sepenuhnya."
   },
   "common": {
     "loading": "Memuat…",
-    "confirmReset": "Apakah Anda yakin ingin menghapus semua data yang tersimpan?",
-    "selectLanguage": "Pilih bahasa"
+    "confirmReset": "Apakah Anda yakin ingin menghapus semua data yang tersimpan?"
   }
 }

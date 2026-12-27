@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Tempo Naturale",
-    "subtitle": "Una nuova convenzione del tempo",
     "clockHero": {
       "titleLine1": "Sono un",
       "titleLine2": "orologio naturale",
@@ -48,7 +47,7 @@
       "statement": "Ispirata alle tradizioni di tutto il mondo e alla {moon}, la spirale segue un ritmo semplice: {same} di 28 giorni ciascuno. Semplice, no?",
       "moonWord": "luna",
       "sameWord": "13 mesi uguali",
-      "links": { "spiral": "Apri le 13 lune", "faq": "FAQ" }
+      "links": { "spiral": "Apri le 13 lune" }
     },
     "intro": {
       "lead": "Il Tempo Naturale reinventa il nostro modo di misurare il tempo.",
@@ -56,21 +55,13 @@
       "handWord": "una sola lancetta",
       "dialWord": "quadrante a 360°",
       "sunWord": "sole",
-      "referenceWord": "riferimento universale",
-      "video": { "label": "Guarda l'introduzione", "offline": "Il video tornerà non appena sarai online." },
-      "links": { "clock": "Avvia l'orologio", "faq": "FAQ" }
-    },
-    "turn": {
-      "line1": "Il Tempo Naturale è più di un orologio.",
-      "line2": "È anche un «{spiral}».",
-      "spiral": "calendario"
+      "referenceWord": "riferimento universale"
     },
     "topbar": {
       "before": "Il Tempo Naturale ha vinto un concorso di quadranti Pebble ",
       "long": "",
       "after": "(marchio di smartwatch)",
-      "cta": "Pebble Store",
-      "close": "Chiudi l'annuncio"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -84,43 +75,15 @@
       "support": "Il progetto Tempo Naturale è libero e open source. Per poter continuare a lavorare in modo indipendente, Sylvain costruisce orologi artigianali, ciascuno regolato sul luogo esatto in cui vivi. Pezzi unici e serie limitate."
     },
     "naturalClock": {
-      "title": "Orologio Naturale",
-      "description": "Sono un orologio ispirato al vivente.\nLa mia unica lancetta compie un solo giro al giorno...\nSeguo il percorso del sole nel cielo,\ncon calma... su un quadrante di 360°.",
       "cta": {
         "discover": "Scopri l'orologio",
-        "open": "Apri l'orologio",
-        "tutorial": "Vedi il tutorial"
+        "open": "Apri l'orologio"
       }
     },
     "thirteenMoons": {
-      "title": "Spirale delle 13 Lune",
-      "description": "Ispirata alle tradizioni di tutto il mondo,\ni miei 13 mesi di 28 giorni sostituiscono\nil nostro vecchio calendario tutto contorto.\nIl Giorno arcobaleno conclude l'anno.",
       "cta": {
-        "discover": "Scopri le 13 lune",
-        "open": "Apri le 13 lune",
-        "tutorial": "Vedi il tutorial"
+        "open": "Apri le 13 lune"
       }
-    },
-    "pebble": {
-      "badge": "Nuovo",
-      "title": "Tempo Naturale per Pebble",
-      "description": "Il Tempo Naturale è disponibile anche per Pebble su Pebble. Questo orologio e-ink mostra la posizione del sole su un quadrante di 360° con un design semplice, con 2-4 settimane di autonomia.",
-      "cta": {
-        "download": "Vedi su Pebble"
-      }
-    },
-    "hero": {
-      "description": "Il Tempo Naturale reimmagina il modo in cui misuriamo il tempo.\nCon {clock} e {spiral},\nil sole ritrova il suo posto come riferimento universale\ndel tempo che scorre...",
-      "clockLink": "l'orologio a 360°",
-      "spiralLink": "la spirale delle 13 lune"
-    },
-    "understanding": {
-      "title": "Capire tutto",
-      "subtitle": "sul tempo naturale",
-      "mission": "Sono un sistema di misurazione del tempo\nimmaginato per sostituire (o affiancare)\nl'orologio di 24 ore\ne il calendario gregoriano."
-    },
-    "faq": {
-      "title": "Domande frequenti"
     },
     "footer": {
       "closing": {
@@ -155,10 +118,6 @@
     "clock": {
       "welcome": {
         "description": "Scopri un modo più semplice e più logico di misurare il tempo che scorre in una giornata"
-      },
-      "notification": {
-        "title": "Tutorial Orologio Naturale",
-        "message": "Benvenuto! Questa guida visiva spiega in un attimo il funzionamento dell'orologio naturale"
       },
       "intro": {
         "title": "Come funziona un orologio naturale?"
@@ -228,10 +187,6 @@
       "welcome": {
         "description": "Un anno al ritmo della natura, in 13 lune di 28 giorni"
       },
-      "notification": {
-        "title": "Tutorial 13 Lune",
-        "message": "Benvenuto! Questa guida visiva spiega in un attimo il funzionamento del calendario delle 13 lune"
-      },
       "intro": {
         "title": "Come funziona la Spirale delle 13 Lune?"
       },
@@ -291,12 +246,6 @@
         "title": "Tutorial terminato!",
         "description": "Per continuare, l'app ha bisogno di configurare una posizione geografica"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Modalità viaggio nel tempo",
-        "message": "Per muoverti nel passato o nel futuro:\nPasso 1: Seleziona una velocità\nPasso 2: Usa i pulsanti - e +\nTrucco: Tieni premuti i pulsanti per uno spostamento continuo"
-      }
     }
   },
   "clock": {
@@ -309,8 +258,6 @@
       "ago": "{angle}° fa",
       "equivalent": "eq. {date}"
     },
-    "title": "Orologio del Tempo Naturale",
-    "subtitle": "Una sola lancetta sincronizzata con il sole",
     "meta": {
       "description": "Scopri l'orologio naturale a 360° che gira lentamente seguendo esattamente il percorso del sole nel cielo",
       "title": "Orologio del Tempo Naturale - Una sola lancetta sincronizzata con il sole",
@@ -318,32 +265,11 @@
     },
     "timeTravel": {
       "now": "Torna ad adesso",
-      "title": "Viaggio nel tempo",
-      "speedSelector": "Velocità di viaggio",
-      "resetButton": "Azzera",
-      "exitButton": "Esci dal viaggio nel tempo",
-      "speeds": [
-        { "value": "001°", "equivalentTo": "4min" },
-        { "value": "005°", "equivalentTo": "20min" },
-        { "value": "015°", "equivalentTo": "1h" },
-        { "value": "360°", "equivalentTo": "1 giorno" },
-        { "value": "7 giorni", "equivalentTo": "" },
-        { "value": "28 giorni", "equivalentTo": "" }
-      ]
+      "title": "Viaggio nel tempo"
     },
     "tutorial": {
-      "startButton": "Avvia il tutorial",
       "skipButton": "Salta il tutorial",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Configura",
-      "skipWelcomeButton": "Salta"
-    },
-    "menu": {
-      "settings": "Impostazioni",
-      "locationPicker": "Scegli un luogo",
-      "understanding": "Capire",
-      "startTutorial": "Avvia il tutorial",
-      "faq": "Domande frequenti"
+      "tutorialStep": "Tutorial"
     },
     "diy": {
       "exitButton": "Esci dalla modalità DIY",
@@ -382,43 +308,13 @@
     }
   },
   "spiral": {
-    "title": "Spirale delle 13 Lune",
-    "subtitle": "Un'alternativa naturale al calendario gregoriano",
     "meta": {
       "title": "Spirale delle 13 Lune - Tempo Naturale - Un'alternativa naturale al calendario gregoriano",
       "description": "Scopri la spirale delle 13 lune di 28 giorni che sostituisce con eleganza i nostri 12 mesi tutti contorti",
       "ogUrl": "https://naturaltime.app/it/spirale-13-lune/"
     },
     "timeTravel": {
-      "title": "Viaggio nel tempo",
-      "speedSelector": "Velocità di viaggio",
-      "resetButton": "Azzera",
-      "exitButton": "Esci dal viaggio nel tempo",
-      "speeds": [
-        { "label": "1 giorno" },
-        { "label": "1 settimana" },
-        { "label": "1 luna" }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Avvia il tutorial",
-      "skipButton": "Salta il tutorial",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Configura",
-      "skipWelcomeButton": "Salta"
-    },
-    "menu": {
-      "settings": "Impostazioni",
-      "locationPicker": "Scegli un luogo",
-      "viewMode": {
-        "spiralTitle": "Mostra a spirale",
-        "verticalTitle": "Mostra in verticale"
-      },
-      "understanding": "Capire",
-      "startTutorial": "Avvia il tutorial",
-      "faq": "Domande frequenti",
-      "specialMode": "Modalità speciale",
-      "timeTravel": "Viaggio nel tempo"
+      "title": "Viaggio nel tempo"
     }
   },
   "faq": {
@@ -429,10 +325,6 @@
   },
   "locationPicker": {
     "title": "Scegli un luogo",
-    "nameLabel": {
-      "new": "Dai un nome al luogo",
-      "edit": "Modifica il nome del luogo"
-    },
     "optional": "(Facoltativo)",
     "validate": "Conferma",
     "clickMap": "Clicca sulla mappa per scegliere un luogo",
@@ -459,26 +351,12 @@
     "explanation": "Il Tempo Naturale ha bisogno di una posizione geografica per determinare la posizione del sole.",
     "searchPlaceholder": "Cerca un luogo"
   },
-  "moon": {
-    "title": {
-      "moon": "Luna #{number}",
-      "rainbowDay": "Giorno arcobaleno",
-      "rainbowDays": "Giorni arcobaleno"
-    },
-    "dayTooltip": {
-      "naturalTime": "Tempo Naturale => {date}",
-      "artificialTime": "Tempo artificiale => {date}"
-    }
-  },
   "display": {
     "year": "Anno",
     "moon": "Luna",
     "day": "Giorno",
     "rainbow": "Giorno arcobaleno",
     "dateFormat": "it-IT"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Capire il Tempo Naturale in 10 minuti"
   },
   "notFound": {
     "title": "404",
@@ -487,16 +365,10 @@
   },
   "update": {
     "title": "Applicazione aggiornata!",
-    "v2_4": "🌍 L'applicazione Tempo Naturale ora parla 12 lingue! Tedesco, Italiano, Russo, Greco, Cinese, Giapponese e Portoghese (Brasile) si uniscono all'avventura.",
-    "v2_5": "⌚ Il Tempo Naturale arriva sul tuo Pebble! Scarica il quadrante su Pebble.",
-    "v2_5_cta": "Scarica su Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Nuova modalità fai da te: costruisci la tua meridiana naturale con gli angoli corrispondenti al sole, all'alba, al tramonto e ai baffi.",
     "v2_7": "✨ Una home page completamente nuova presenta l’orologio naturale e la spirale delle 13 lune, con una sezione FAQ interamente ripensata."
   },
   "common": {
     "loading": "Caricamento…",
-    "confirmReset": "Sei sicuro di voler cancellare tutti i dati salvati?",
-    "selectLanguage": "Scegli la lingua"
+    "confirmReset": "Sei sicuro di voler cancellare tutti i dati salvati?"
   }
 }

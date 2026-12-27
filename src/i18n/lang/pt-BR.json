@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Tempo Natural",
-    "subtitle": "Uma nova convenção do tempo",
     "clockHero": {
       "titleLine1": "Sou um",
       "titleLine2": "relógio natural",
@@ -48,7 +47,7 @@
       "statement": "Inspirada em tradições do mundo todo e na {moon}, a espiral segue um ritmo simples: {same} de 28 dias cada. Simples, não é?",
       "moonWord": "lua",
       "sameWord": "13 meses iguais",
-      "links": { "spiral": "Abrir as 13 luas", "faq": "FAQ" }
+      "links": { "spiral": "Abrir as 13 luas" }
     },
     "intro": {
       "lead": "O Tempo Natural reinventa a forma como medimos o tempo.",
@@ -56,21 +55,13 @@
       "handWord": "um único ponteiro",
       "dialWord": "mostrador de 360°",
       "sunWord": "sol",
-      "referenceWord": "referência universal",
-      "video": { "label": "Ver a introdução", "offline": "O vídeo volta assim que você estiver online." },
-      "links": { "clock": "Iniciar o relógio", "faq": "FAQ" }
-    },
-    "turn": {
-      "line1": "O Tempo Natural é mais do que um relógio.",
-      "line2": "É também um “{spiral}”.",
-      "spiral": "calendário"
+      "referenceWord": "referência universal"
     },
     "topbar": {
       "before": "O Tempo Natural venceu um concurso de mostradores da Pebble ",
       "long": "",
       "after": "(marca de smartwatches)",
-      "cta": "Pebble Store",
-      "close": "Fechar o anúncio"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -84,34 +75,11 @@
       "support": "O projeto Tempo Natural é livre e de código aberto. Para continuar seu trabalho independente, Sylvain fabrica relógios artesanais, cada um ajustado ao local exato onde você vive. Peças únicas e séries limitadas."
     },
     "naturalClock": {
-      "title": "Relógio Natural",
-      "description": "Sou um relógio inspirado na natureza.\nMeu único ponteiro completa apenas uma volta por dia...\nAcompanho o percurso do sol no céu,\ntranquilamente... em um mostrador de 360°.",
-      "cta": { "discover": "Descobrir o relógio", "open": "Abrir o relógio", "tutorial": "Ver tutorial" }
+      "cta": { "discover": "Descobrir o relógio", "open": "Abrir o relógio" }
     },
     "thirteenMoons": {
-      "title": "Espiral de 13 Luas",
-      "description": "Inspirada em tradições do mundo todo,\nminhas 13 luas de 28 dias\nsubstituem nosso calendário convencional.\nO ano termina com o Dia do Arco‑íris.",
-      "cta": { "discover": "Descobrir as 13 luas", "open": "Abrir as 13 luas", "tutorial": "Ver tutorial" }
+      "cta": { "open": "Abrir as 13 luas" }
     },
-    "pebble": {
-      "badge": "Novo",
-      "title": "Tempo Natural para Pebble",
-      "description": "O Tempo Natural também está disponível para Pebble no Pebble. Este relógio e-ink mostra a posição do sol em um mostrador de 360° com um design simples, com 2 a 4 semanas de autonomia.",
-      "cta": {
-        "download": "Ver no Pebble"
-      }
-    },
-    "hero": {
-      "description": "O Tempo Natural reinventa a forma como medimos o tempo.\nPor meio do {clock} e da {spiral},\no sol volta a ser a referência universal\nda passagem do tempo...",
-      "clockLink": "relógio de 360°",
-      "spiralLink": "espiral de 13 luas"
-    },
-    "understanding": {
-      "title": "Entender",
-      "subtitle": "o tempo natural",
-      "mission": "Sou um sistema de medição do tempo\ncriado para substituir (ou complementar)\no relógio de 24 horas\ne o calendário gregoriano."
-    },
-    "faq": { "title": "Perguntas frequentes" },
     "footer": {
       "closing": {
         "line1": "Criamos máquinas para medir o tempo.",
@@ -145,10 +113,6 @@
     "clock": {
       "welcome": {
         "description": "Descubra uma forma mais simples e intuitiva de acompanhar o passar do dia"
-      },
-      "notification": {
-        "title": "Tutorial do Relógio Natural",
-        "message": "Bem‑vindo! Este guia visual explica o relógio natural de 360° num piscar de olhos"
       },
       "intro": {
         "title": "Como funciona um relógio natural?"
@@ -218,10 +182,6 @@
       "welcome": {
         "description": "Um ano no ritmo da natureza, em 13 luas de 28 dias"
       },
-      "notification": {
-        "title": "Tutorial 13 Luas",
-        "message": "Bem‑vindo! Este guia visual explica como funciona o calendário de 13 luas"
-      },
       "intro": {
         "title": "Como funciona a Espiral de 13 Luas?"
       },
@@ -281,12 +241,6 @@
         "title": "Tutorial concluído!",
         "description": "Para continuar, o app precisa de uma localização geográfica"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Modo de viagem no tempo",
-        "message": "Para navegar pelo passado e pelo futuro:\nPasso 1: Escolha uma velocidade\nPasso 2: Use os botões - e +\nDica: Mantenha os botões pressionados para movimento contínuo"
-      }
     }
   },
   "clock": {
@@ -299,8 +253,6 @@
       "ago": "há {angle}°",
       "equivalent": "eq. {date}"
     },
-    "title": "Relógio do Tempo Natural",
-    "subtitle": "Um único ponteiro sincronizado com o sol",
     "meta": {
       "description": "Explore o relógio natural de 360° que gira em perfeita harmonia com a trajetória do sol no céu",
       "title": "Relógio do Tempo Natural - Um único ponteiro sincronizado com o sol",
@@ -308,21 +260,9 @@
     },
     "timeTravel": {
       "now": "Voltar a agora",
-      "title": "Viagem no tempo",
-      "speedSelector": "Velocidade de viagem",
-      "resetButton": "Redefinir",
-      "exitButton": "Sair da viagem",
-      "speeds": [
-        { "value": "001°", "equivalentTo": "4min" },
-        { "value": "005°", "equivalentTo": "20min" },
-        { "value": "015°", "equivalentTo": "1h" },
-        { "value": "360°", "equivalentTo": "1dia" },
-        { "value": "7 dias", "equivalentTo": "" },
-        { "value": "28 dias", "equivalentTo": "" }
-      ]
+      "title": "Viagem no tempo"
     },
-    "tutorial": { "startButton": "Iniciar tutorial", "skipButton": "Pular tutorial", "tutorialStep": "Tutorial", "configureButton": "Configurar", "skipWelcomeButton": "Pular" },
-    "menu": { "settings": "Configurações", "locationPicker": "Escolher localização", "understanding": "Entender", "startTutorial": "Iniciar tutorial", "faq": "Perguntas frequentes" },
+    "tutorial": { "skipButton": "Pular tutorial", "tutorialStep": "Tutorial" },
     "diy": {
       "exitButton": "Sair do modo DIY",
       "subtitle": "Ângulos para ajustar seu relógio natural",
@@ -342,21 +282,16 @@
     "component": { "title": "Tempo Natural" }
   },
   "spiral": {
-    "title": "Espiral de 13 Luas",
-    "subtitle": "Uma alternativa natural ao calendário gregoriano",
     "meta": {
       "title": "Espiral de 13 Luas - Tempo Natural - Uma alternativa natural ao calendário gregoriano",
       "description": "Descubra a elegante espiral de 13 luas de 28 dias que substitui nosso calendário de 12 meses",
       "ogUrl": "https://naturaltime.app/pt-BR/espiral-13-luas/"
     },
-    "timeTravel": { "title": "Viagem no tempo", "speedSelector": "Velocidade de viagem", "resetButton": "Redefinir", "exitButton": "Sair da viagem", "speeds": [ { "label": "1 dia" }, { "label": "1 semana" }, { "label": "1 lua" } ] },
-    "tutorial": { "startButton": "Iniciar tutorial", "skipButton": "Pular tutorial", "tutorialStep": "Tutorial", "configureButton": "Configurar", "skipWelcomeButton": "Pular" },
-    "menu": { "settings": "Configurações", "locationPicker": "Escolher localização", "viewMode": { "spiralTitle": "Mostrar em espiral", "verticalTitle": "Mostrar na vertical" }, "understanding": "Entender", "startTutorial": "Iniciar tutorial", "faq": "Perguntas frequentes", "specialMode": "Modo especial", "timeTravel": "Viagem no tempo" }
+    "timeTravel": { "title": "Viagem no tempo" }
   },
   "faq": { "title": "Perguntas frequentes", "subtitle": "Entender o tempo natural", "boardTitle": "A diferença em resumo", "inProgress": "(Em preparação)" },
   "locationPicker": {
     "title": "Escolher uma localização",
-    "nameLabel": { "new": "Dar um nome a esta localização", "edit": "Editar nome da localização" },
     "optional": "(Opcional)",
     "validate": "Confirmar",
     "clickMap": "Clique no mapa para escolher uma localização",
@@ -370,19 +305,11 @@
     "explanation": "O Tempo Natural precisa de uma localização para acompanhar com precisão a posição do sol.",
     "searchPlaceholder": "Pesquisar um local"
   },
-  "moon": { "title": { "moon": "Lua #{number}", "rainbowDay": "Dia do Arco‑íris", "rainbowDays": "Dias do Arco‑íris" }, "dayTooltip": { "naturalTime": "Tempo Natural => {date}", "artificialTime": "Tempo artificial => {date}" } },
   "display": { "year": "Ano", "moon": "Lua", "day": "Dia", "rainbow": "Dia do Arco‑íris", "dateFormat": "pt-BR" },
-
-  "youtubePlayer": { "thumbnail": "Entender o Tempo Natural em 10 minutos" },
   "notFound": { "title": "404", "message": "Ops! Página não encontrada.", "button": "Voltar ao início" },
   "update": {
     "title": "Aplicativo atualizado!",
-    "v2_4": "🌍 O aplicativo Tempo Natural agora fala 12 idiomas! Alemão, Italiano, Russo, Grego, Chinês, Japonês e Português (Brasil) se juntam à aventura.",
-    "v2_5": "⌚ O Tempo Natural chegou ao seu relógio Pebble! Baixe o mostrador no Pebble.",
-    "v2_5_cta": "Baixar no Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Novo modo DIY: faça seu próprio relógio solar natural com os ângulos correspondentes ao sol, ao nascer do sol, ao pôr do sol e aos bigodes.",
     "v2_7": "✨ Uma página inicial totalmente nova apresenta o relógio natural e a espiral de 13 luas, com uma seção de perguntas frequentes completamente reformulada."
   },
-  "common": { "loading": "Carregando…", "confirmReset": "Tem certeza de que deseja limpar todos os dados salvos?", "selectLanguage": "Selecionar idioma" }
+  "common": { "loading": "Carregando…", "confirmReset": "Tem certeza de que deseja limpar todos os dados salvos?" }
 }

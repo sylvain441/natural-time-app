@@ -2,7 +2,7 @@
 
 A new/old approach to time measurement
 
-![Natural time app](public/natural-time-social.jpg)
+![Natural time app](public/social/natural-clock-en.jpg)
 
 > This is the repository for the web application hosted at [naturaltime.app](https://naturaltime.app)
 

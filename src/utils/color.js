@@ -15,7 +15,7 @@ export function hexToRgb(hex) {
   ];
 }
 
-export function rgbToHex(channels) {
+function rgbToHex(channels) {
   const encode = value => Math.round(Math.max(0, Math.min(255, value)))
     .toString(16)
     .padStart(2, '0');

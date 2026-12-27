@@ -5,9 +5,6 @@ import { scrollBehavior } from './router/scroll'
 import i18n from './i18n/i18n'
 import { languageService, preloadLocaleAssets, ensureLocaleMessages } from './i18n/i18n'
 import { DEFAULT_LANGUAGE } from './i18n/config'
-import longClickDirective from './directive/longclick'
-import Vue3TouchEvents from "vue3-touch-events";
-import { version } from '../package.json'
 import { watch } from 'vue'
 
 import { initializePWA } from './plugins/pwa'
@@ -44,18 +41,6 @@ export const createApp = ViteSSG(
       pinia.state.value = initialState.pinia || {}
     }
     
-    if (!import.meta.env.SSR) {
-      router.beforeEach((to, from, next) => {
-        const storedVersion = localStorage.getItem('appVersion')
-        
-        if (!storedVersion) {
-          console.log('First-time user, setting initial version:', version)
-          localStorage.setItem('appVersion', version)
-        }
-        next()
-      })
-    }
-
     app.use(i18n)
 
     if (!import.meta.env.SSR) {
@@ -66,10 +51,6 @@ export const createApp = ViteSSG(
       ]);
       i18n.global.locale.value = initialPathLang;
       await preloadLocaleAssets(initialPathLang);
-
-      app
-        .use(Vue3TouchEvents, {rollOverFrequency: 500})
-        .directive('longclick', longClickDirective({delay: 200, interval: 50}));
 
       watch(() => i18n.global.locale.value, (newLocale) => {
         if (typeof localStorage !== 'undefined' && newLocale) {

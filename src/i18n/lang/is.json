@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Náttúrulegur Tími",
-    "subtitle": "Ný tímavenja",
     "clockHero": {
       "titleLine1": "Ég er",
       "titleLine2": "náttúruleg klukka",
@@ -48,7 +47,7 @@
       "statement": "Spírallinn sækir innblástur í hefðir alls staðar að úr heiminum og í {moon}. Hann fylgir einföldum takti: {same}, hver með 28 daga. Einfalt, ekki satt?",
       "moonWord": "tunglið",
       "sameWord": "13 eins mánuðir",
-      "links": { "spiral": "Opna 13 tunglin", "faq": "Algengar spurningar" }
+      "links": { "spiral": "Opna 13 tunglin" }
     },
     "intro": {
       "lead": "Náttúrulegur Tími endurhugsar hvernig við mælum tíma.",
@@ -56,17 +55,13 @@
       "handWord": "aðeins einum vísi",
       "dialWord": "360° skífu",
       "sunWord": "sólina",
-      "referenceWord": "algilda viðmiðun okkar",
-      "video": { "label": "Horfa á kynninguna", "offline": "Myndbandið birtist aftur um leið og þú tengist netinu." },
-      "links": { "clock": "Ræsa klukkuna", "faq": "Algengar spurningar" }
+      "referenceWord": "algilda viðmiðun okkar"
     },
-    "turn": { "line1": "Náttúrulegur Tími er meira en klukka.", "line2": "Hann er líka \"{spiral}\".", "spiral": "dagatal" },
     "topbar": {
       "before": "Náttúrulegur Tími vann úrskífukeppni Pebble ",
       "long": "",
       "after": "(snjallúramerki)",
-      "cta": "Pebble Store",
-      "close": "Loka tilkynningunni"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -80,43 +75,15 @@
       "support": "Náttúrulegur Tími er frjálst verkefni með opinn hugbúnað. Til að geta haldið sjálfstæðu starfi sínu áfram smíðar Sylvain klukkur í höndunum og stillir hverja þeirra nákvæmlega fyrir staðinn þar sem þú býrð. Einstök verk og takmarkaðar seríur."
     },
     "naturalClock": {
-      "title": "Náttúruleg Klukka",
-      "description": "Ég er klukka innblásin af náttúrunni.\nEini vísirinn minn snýst aðeins einu sinni á dag...\nFylgist með leið sólarinnar yfir himininn,\nsamfelldur... á 360° skífu.",
       "cta": {
         "discover": "Uppgötvaðu klukkuna",
-        "open": "Opnaðu klukkuna",
-        "tutorial": "Sjá leiðbeiningar"
+        "open": "Opnaðu klukkuna"
       }
     },
     "thirteenMoons": {
-      "title": "13 Tungla Spírall",
-      "description": "Með innblæstri frá alþjóðlegum hefðum,\n13 mánuðir mínir með 28 dögum hver\nkoma í stað hefðbundins dagatals okkar.\nÁrið endar með Regnbogadeginum.",
       "cta": {
-        "discover": "Uppgötvaðu 13 tunglin",
-        "open": "Opnaðu 13 tunglin",
-        "tutorial": "Sjá leiðbeiningar"
+        "open": "Opnaðu 13 tunglin"
       }
-    },
-    "pebble": {
-      "badge": "Nýtt",
-      "title": "Náttúrulegur Tími fyrir Pebble",
-      "description": "Náttúrulegur Tími er nú einnig fáanlegur fyrir Pebble í gegnum Pebble. Þetta e-ink úr sýnir staðsetningu sólarinnar á 360° skífu í einföldu útliti, með 2 til 4 vikna rafhlöðuendingu.",
-      "cta": {
-        "download": "Skoða á Pebble"
-      }
-    },
-    "hero": {
-      "description": "Náttúrulegur Tími endurskoðar hvernig við mælum tíma.\nGegnum {clock} og {spiral},\nendurheimtir sólin hlutverk sitt sem algild viðmiðunarpunktur\nfyrir gang tímans...",
-      "clockLink": "360° klukkuna",
-      "spiralLink": "13 tungla spírallinn"
-    },
-    "understanding": {
-      "title": "Skilja",
-      "subtitle": "náttúrulegan tíma",
-      "mission": "Ég er tímamælingarkerfi\nHannað til að koma í stað (eða bæta við)\n24 stunda klukkuna\nog gregoríska dagatalið."
-    },
-    "faq": {
-      "title": "Algengar Spurningar"
     },
     "footer": {
       "closing": {
@@ -151,10 +118,6 @@
     "clock": {
       "welcome": {
         "description": "Uppgötvaðu einfaldari, innsæiskenndari leið til að fylgjast með tímanum yfir daginn"
-      },
-      "notification": {
-        "title": "Leiðbeiningar Náttúrulegrar Klukku",
-        "message": "Velkomin! Þessi sjónræna leiðsögn útskýrir hvernig 360° náttúrulega klukkan virkar á augabragði"
       },
       "intro": {
         "title": "Hvernig virkar náttúruleg klukka?"
@@ -224,10 +187,6 @@
       "welcome": {
         "description": "Ár í takti við náttúruna, í 13 tunglum með 28 dögum"
       },
-      "notification": {
-        "title": "13 Tungla Leiðbeiningar",
-        "message": "Velkomin! Þessi sjónræna leiðsögn útskýrir hvernig 13 tungla dagatalið virkar á augabragði"
-      },
       "intro": {
         "title": "Hvernig virkar 13 Tungla Spírallinn?"
       },
@@ -287,12 +246,6 @@
         "title": "Leiðbeiningum lokið!",
         "description": "Til að halda áfram þarf appið landfræðilega staðsetningu"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Tímaferðastilling",
-        "message": "Til að sigla í gegnum fortíð og framtíð:\nSkref 1: Veldu hraða\nSkref 2: Notaðu - og + hnappana\nÁbending: Haltu hnöppunum inni fyrir samfellda hreyfingu"
-      }
     }
   },
   "clock": {
@@ -305,8 +258,6 @@
       "ago": "fyrir {angle}°",
       "equivalent": "jafng. {date}"
     },
-    "title": "Náttúrulegs Tíma Klukka",
-    "subtitle": "Einn vísir í takt við sólina",
     "meta": {
       "description": "Kannaðu 360° náttúrulegu klukkuna sem snýst í fullkominni sátt við ferð sólarinnar yfir himininn",
       "title": "Náttúrulegs Tíma Klukka - Einn vísir samstilltur við sólina",
@@ -314,50 +265,11 @@
     },
     "timeTravel": {
       "now": "Aftur til núna",
-      "title": "Tímaferð",
-      "speedSelector": "Ferðahraði",
-      "resetButton": "Endurstilla",
-      "exitButton": "Hætta í tímaferð",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4mín"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20mín"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1klst"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1dagur"
-        },
-        {
-          "value": "7 dagar",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 dagar",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Tímaferð"
     },
     "tutorial": {
-      "startButton": "Byrja leiðbeiningar",
       "skipButton": "Sleppa leiðbeiningum",
-      "tutorialStep": "Leiðbeiningar",
-      "configureButton": "Stilla",
-      "skipWelcomeButton": "Sleppa"
-    },
-    "menu": {
-      "settings": "Stillingar",
-      "locationPicker": "Velja staðsetningu",
-      "understanding": "Skilningur",
-      "startTutorial": "Byrja leiðbeiningar",
-      "faq": "Algengar spurningar"
+      "tutorialStep": "Leiðbeiningar"
     },
     "diy": {
       "exitButton": "Hætta í DIY-stillingu",
@@ -396,49 +308,13 @@
     }
   },
   "spiral": {
-    "title": "13 Tungla Spírall",
-    "subtitle": "Náttúrulegt val í stað gregoríska dagatalsins",
     "meta": {
       "title": "13 Tungla Spírall - Náttúrulegur Tími - Náttúrulegt val í stað gregoríska dagatalsins",
       "description": "Uppgötvaðu glæsilegan 13 tungla spíral með 28 dögum sem kemur í stað tilbúins 12 mánaða dagatals okkar",
       "ogUrl": "https://naturaltime.app/is/13-tungla-spirall/"
     },
     "timeTravel": {
-      "title": "Tímaferð",
-      "speedSelector": "Ferðahraði",
-      "resetButton": "Endurstilla á núll",
-      "exitButton": "Hætta í tímaferð",
-      "speeds": [
-        {
-          "label": "1 dagur"
-        },
-        {
-          "label": "1 vika"
-        },
-        {
-          "label": "1 tungl"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Byrja leiðbeiningar",
-      "skipButton": "Sleppa leiðbeiningum",
-      "tutorialStep": "Leiðbeiningar",
-      "configureButton": "Stilla",
-      "skipWelcomeButton": "Sleppa"
-    },
-    "menu": {
-      "settings": "Stillingar",
-      "locationPicker": "Velja staðsetningu",
-      "viewMode": {
-        "spiralTitle": "Sýna sem spíral",
-        "verticalTitle": "Sýna lóðrétt"
-      },
-      "understanding": "Skilningur",
-      "startTutorial": "Byrja leiðbeiningar",
-      "faq": "Algengar spurningar",
-      "specialMode": "Sérstök stilling",
-      "timeTravel": "Tímaferð"
+      "title": "Tímaferð"
     }
   },
   "faq": {
@@ -449,10 +325,6 @@
   },
   "locationPicker": {
     "title": "Veldu staðsetningu",
-    "nameLabel": {
-      "new": "Gefðu þessari staðsetningu nafn",
-      "edit": "Breyta heiti staðsetningar"
-    },
     "optional": "(Valfrjálst)",
     "validate": "Staðfesta",
     "clickMap": "Smelltu á kortið til að velja staðsetningu",
@@ -479,26 +351,12 @@
     "explanation": "Náttúrulegur Tími þarf staðsetningu til að fylgjast nákvæmlega með stöðu sólarinnar.",
     "searchPlaceholder": "Leita að stað"
   },
-  "moon": {
-    "title": {
-      "moon": "Tungl #{number}",
-      "rainbowDay": "Regnbogadagur",
-      "rainbowDays": "Regnbogadagar"
-    },
-    "dayTooltip": {
-      "naturalTime": "Náttúrulegur Tími => {date}",
-      "artificialTime": "Tilbúinn Tími => {date}"
-    }
-  },
   "display": {
     "year": "Ár",
     "moon": "Tungl",
     "day": "Dagur",
     "rainbow": "Regnbogadagur",
     "dateFormat": "is-IS"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Skildu Náttúrulegan Tíma á 10 mínútum"
   },
   "notFound": {
     "title": "404",
@@ -507,16 +365,10 @@
   },
   "update": {
     "title": "Forrit uppfært!",
-    "v2_4": "🌍 Náttúrulegs Tíma appið talar nú 12 tungumál! Þýska, ítalska, rússneska, gríska, kínverska, japanska og portúgalska (Brasilía) bætast í ævintýrið.",
-    "v2_5": "⌚ Náttúrulegur Tími er nú á Pebble-úrinu þínu! Sæktu skífuna á Pebble.",
-    "v2_6": "🧭 Nýr gera-það-sjálfur hamur: búðu til þína eigin náttúrulegu sólskífu með hornum sólar, sólarupprásar, sólseturs og yfirvaraskeggjanna.",
-    "v2_7": "✨ Glæný forsíða kynnir náttúrlegu klukkuna og 13 tungla spíralinn, ásamt endurhönnuðum spurt-og-svara kafla.",
-    "v2_5_cta": "Sækja á Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560"
+    "v2_7": "✨ Glæný forsíða kynnir náttúrlegu klukkuna og 13 tungla spíralinn, ásamt endurhönnuðum spurt-og-svara kafla."
   },
   "common": {
     "loading": "Hleður…",
-    "confirmReset": "Ertu viss um að þú viljir eyða öllum vistuðum gögnum?",
-    "selectLanguage": "Veldu tungumál"
+    "confirmReset": "Ertu viss um að þú viljir eyða öllum vistuðum gögnum?"
   }
 }

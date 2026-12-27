@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "自然时间",
-    "subtitle": "一种全新的时间约定",
     "clockHero": {
       "titleLine1": "我是一座",
       "titleLine2": "自然时钟",
@@ -53,8 +52,7 @@
       "moonWord": "月亮",
       "sameWord": "13 个相同的月份",
       "links": {
-        "spiral": "打开 13 月螺旋",
-        "faq": "常见问题"
+        "spiral": "打开 13 月螺旋"
       }
     },
     "intro": {
@@ -63,27 +61,13 @@
       "handWord": "一根指针",
       "dialWord": "360° 表盘",
       "sunWord": "太阳",
-      "referenceWord": "普遍参照",
-      "video": {
-        "label": "观看介绍视频",
-        "offline": "重新联网后即可观看视频。"
-      },
-      "links": {
-        "clock": "启动时钟",
-        "faq": "常见问题"
-      }
-    },
-    "turn": {
-      "line1": "自然时间不只是一座时钟。",
-      "line2": "它也是一种“{spiral}”。",
-      "spiral": "历法"
+      "referenceWord": "普遍参照"
     },
     "topbar": {
       "before": "自然时间赢得了 Pebble ",
       "long": "表盘设计大赛 ",
       "after": "（智能手表品牌）",
-      "cta": "Pebble Store",
-      "close": "关闭公告"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "开源",
@@ -101,43 +85,15 @@
       "support": "Natural Time 是一个自由开源项目。为了维持独立创作，Sylvain 亲手制作时钟，并根据你的所在地精确调校。每一件都是独一无二的作品或限量制作。"
     },
     "naturalClock": {
-      "title": "自然时钟",
-      "description": "我是一座受自然启发的时钟。\n我的唯一指针一天只转一圈……\n我追随着太阳在天空中的轨迹，\n缓慢而从容……以 360° 刻度的表盘。",
       "cta": {
         "discover": "发现时钟",
-        "open": "打开时钟",
-        "tutorial": "查看教程"
+        "open": "打开时钟"
       }
     },
     "thirteenMoons": {
-      "title": "13 月螺旋",
-      "description": "汲取全球传统的灵感，\n我的 13 个月每月 28 天，\n用来取代我们那套弯弯曲曲的旧日历。\n彩虹日为一年画上句号。",
       "cta": {
-        "discover": "发现 13 月",
-        "open": "打开 13 月",
-        "tutorial": "查看教程"
+        "open": "打开 13 月"
       }
-    },
-    "pebble": {
-      "badge": "新",
-      "title": "自然时间 Pebble 版",
-      "description": "自然时间现已登陆 Pebble，通过 Pebble 下载。这款电子墨水手表在 360° 表盘上以简洁的设计展示太阳位置，续航可达 2 至 4 周。",
-      "cta": {
-        "download": "在 Pebble 查看"
-      }
-    },
-    "hero": {
-      "description": "自然时间重新想象我们衡量时间的方式。\n借助 {clock} 与 {spiral}，\n太阳再次成为时间流逝的普遍参照……",
-      "clockLink": "360° 时钟",
-      "spiralLink": "13 月螺旋"
-    },
-    "understanding": {
-      "title": "全面了解",
-      "subtitle": "关于自然时间",
-      "mission": "我是一套时间计量系统，\n旨在替代（或补充）\n24 小时时钟\n与公历。"
-    },
-    "faq": {
-      "title": "常见问题"
     },
     "footer": {
       "closing": {
@@ -171,10 +127,6 @@
   "tutorials": {
     "clock": {
       "welcome": { "description": "发现一种更简单更合逻辑的方式来感知一天中时间的流逝" },
-      "notification": {
-        "title": "自然时钟教程",
-        "message": "欢迎！这份图解指南将一目了然地说明 360° 自然时钟如何运作"
-      },
       "intro": {
         "title": "自然时钟是如何运作的？"
       },
@@ -196,7 +148,6 @@
     },
     "spiral": {
       "welcome": { "description": "与自然同步的一年，13 个月，每月 28 天" },
-      "notification": { "title": "13 月教程", "message": "欢迎！这份图解指南将一目了然地说明 13 月日历如何运作" },
       "intro": {
         "title": "13 月螺旋是如何运作的？"
       },
@@ -214,15 +165,8 @@
       "step12": { "title": "001 年的第 1 天", "description": "对应格里高利历的 2012 年 12 月 22 日（见 FAQ）" },
       "step13": { "title": "重要说明", "description": "28 天不同于 29.53 天的朔望月（见 FAQ）" },
       "end": { "title": "教程结束！", "description": "继续之前，应用需要配置地理位置" }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "时间旅行模式",
-        "message": "在过去与未来中穿梭：\n步骤 1：选择速度\n步骤 2：使用 − 与 + 按钮\n提示：长按按钮可连续移动"
-      }
     }
-  }
-  ,
+  },
   "clock": {
     "info": {
       "sunset": "日落还有 {angle}°",
@@ -233,8 +177,6 @@
       "ago": "{angle}° 前",
       "equivalent": "相当于 {date}"
     },
-    "title": "自然时间时钟",
-    "subtitle": "与太阳同步的单指针",
     "meta": {
       "description": "探索 360° 自然时钟，按照太阳在天空中的运行缓慢旋转",
       "title": "自然时间时钟——与太阳同步的单指针",
@@ -242,32 +184,11 @@
     },
     "timeTravel": {
       "now": "回到现在",
-      "title": "时间旅行",
-      "speedSelector": "旅行速度",
-      "resetButton": "重置",
-      "exitButton": "退出模式",
-      "speeds": [
-        { "value": "001°", "equivalentTo": "4min" },
-        { "value": "005°", "equivalentTo": "20min" },
-        { "value": "015°", "equivalentTo": "1h" },
-        { "value": "360°", "equivalentTo": "1天" },
-        { "value": "7 天", "equivalentTo": "" },
-        { "value": "28 天", "equivalentTo": "" }
-      ]
+      "title": "时间旅行"
     },
     "tutorial": {
-      "startButton": "开始教程",
       "skipButton": "跳过教程",
-      "tutorialStep": "教程",
-      "configureButton": "配置",
-      "skipWelcomeButton": "跳过"
-    },
-    "menu": {
-      "settings": "设置",
-      "locationPicker": "选择位置",
-      "understanding": "了解",
-      "startTutorial": "开始教程",
-      "faq": "常见问题"
+      "tutorialStep": "教程"
     },
     "diy": {
       "exitButton": "退出 DIY 模式",
@@ -300,42 +221,18 @@
     "component": { "title": "自然时间" }
   },
   "spiral": {
-    "title": "13 月螺旋",
-    "subtitle": "对公历的自然替代",
     "meta": {
       "title": "13 月螺旋——自然时间——对公历的自然替代",
       "description": "探索优雅的 13 月 28 天螺旋，取代我们不规则的 12 个月历法",
       "ogUrl": "https://naturaltime.app/zh/13-yue-luoxuan/"
     },
     "timeTravel": {
-      "title": "时间旅行",
-      "speedSelector": "旅行速度",
-      "resetButton": "重置",
-      "exitButton": "退出模式",
-      "speeds": [ { "label": "1 天" }, { "label": "1 周" }, { "label": "1 月" } ]
-    },
-    "tutorial": {
-      "startButton": "开始教程",
-      "skipButton": "跳过教程",
-      "tutorialStep": "教程",
-      "configureButton": "配置",
-      "skipWelcomeButton": "跳过"
-    },
-    "menu": {
-      "settings": "设置",
-      "locationPicker": "选择位置",
-      "viewMode": { "spiralTitle": "以螺旋显示", "verticalTitle": "以纵向显示" },
-      "understanding": "了解",
-      "startTutorial": "开始教程",
-      "faq": "常见问题",
-      "specialMode": "特殊模式",
-      "timeTravel": "时间旅行"
+      "title": "时间旅行"
     }
   },
   "faq": { "title": "常见问题", "subtitle": "全面了解自然时间", "boardTitle": "差异一览", "inProgress": "（编写中）" },
   "locationPicker": {
     "title": "选择位置",
-    "nameLabel": { "new": "为该位置命名", "edit": "编辑位置名称" },
     "optional": "（可选）",
     "validate": "确认",
     "clickMap": "点击地图选择位置",
@@ -362,26 +259,14 @@
     "explanation": "自然时间需要一个地理位置来确定太阳的位置。",
     "searchPlaceholder": "搜索地点"
   },
-  "moon": {
-    "title": { "moon": "第 #{number} 月", "rainbowDay": "彩虹日", "rainbowDays": "彩虹日" },
-    "dayTooltip": { "naturalTime": "自然时间 => {date}", "artificialTime": "人工时间 => {date}" }
-  },
   "display": { "year": "年", "moon": "月", "day": "日", "rainbow": "彩虹日", "dateFormat": "zh-CN" },
-
-  "youtubePlayer": { "thumbnail": "10 分钟了解自然时间" },
   "notFound": { "title": "404", "message": "哎呀！页面未找到。", "button": "返回主页" },
   "update": {
     "title": "应用已更新！",
-    "v2_4": "🌍 自然时间应用现在支持12种语言！德语、意大利语、俄语、希腊语、中文、日语和葡萄牙语（巴西）加入了这场冒险。",
-    "v2_5": "⌚ 自然时间登陆你的 Pebble 智能手表！在 Pebble 下载表盘。",
-    "v2_5_cta": "在 Pebble 下载",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 全新 DIY 模式：利用太阳、日出、日落和季节弧线的角度，制作属于你的自然日晷。",
     "v2_7": "✨ 全新首页介绍自然时钟和 13 月亮旋涡，并带来彻底重新设计的常见问题。"
   },
   "common": {
     "loading": "加载中…",
-    "confirmReset": "确定要清除所有已保存的数据吗？",
-    "selectLanguage": "选择语言"
+    "confirmReset": "确定要清除所有已保存的数据吗？"
   }
 }

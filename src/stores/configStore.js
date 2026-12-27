@@ -8,6 +8,12 @@ export const AVAILABLE_PANELS = {
   faq: 'faq',
 }
 
+const translated = (skin, t) => ({
+  ...skin,
+  ...(skin.titleTextKey && { titleText: t(skin.titleTextKey) }),
+  ...(skin.descriptionTextKey && { descriptionText: t(skin.descriptionTextKey) }),
+});
+
 export const useConfigStore = defineStore('appConfig', () => {
   
   // CLOCK
@@ -21,92 +27,16 @@ export const useConfigStore = defineStore('appConfig', () => {
   
 	const clockActivePanel = ref(null);
 
-  // Translates clock skin texts
-  const getTranslatedClockSkin = (t) => {
-    // Base skin with default properties
-    let skin = {
-      ...clockSkins.full.default,
+  // What the clock shows: the usual one, and over it what the mode asks for
+  const getTranslatedClockSkin = t => {
+    const { default: usual, diyMode, welcome, tutorial } = clockSkins.full;
+    return {
+      ...usual,
+      ...(!clockWelcomeMode.value && !clockTutorialMode.value && clockDiyMode.value && diyMode),
+      ...(!clockActivePanel.value && clockWelcomeMode.value && translated(welcome, t)),
+      ...(clockTutorialMode.value && translated(tutorial[clockTutorialCurrentStep.value], t)),
     };
-    
-    // Apply diy mode
-    if (!clockWelcomeMode.value && !clockTutorialMode.value && clockDiyMode.value) {
-      skin = {
-        ...skin,
-        ...clockSkins.full.diyMode
-      };
-    }
-    
-    // Apply welcome skin if in welcome mode
-    if (!clockActivePanel.value && clockWelcomeMode.value) {
-      const welcomeSkin = { ...clockSkins.full.welcome };
-      
-      // Translate welcome description if key exists
-      if (welcomeSkin.descriptionTextKey) {
-        welcomeSkin.descriptionText = t(welcomeSkin.descriptionTextKey);
-      }
-      
-      skin = {
-        ...skin,
-        ...welcomeSkin
-      };
-    }
-    
-    // Apply tutorial skin if in tutorial mode
-    if (clockTutorialMode.value) {
-      const tutorialStep = { ...clockSkins.full.tutorial[clockTutorialCurrentStep.value] };
-      
-      // Translate tutorial texts if keys exist
-      if (tutorialStep.titleTextKey) {
-        tutorialStep.titleText = t(tutorialStep.titleTextKey);
-      }
-      
-      if (tutorialStep.descriptionTextKey) {
-        tutorialStep.descriptionText = t(tutorialStep.descriptionTextKey);
-      }
-      
-      skin = {
-        ...skin,
-        ...tutorialStep
-      };
-    }
-    
-    return skin;
   };
-
-  // Computed property that will be used by components
-  const clockSkin = computed(() => {
-    // Returns an object without translation, components will use getTranslatedClockSkin
-    // Base skin with default properties
-    let skin = {
-      ...clockSkins.full.default,
-    };
-    
-    // Apply diy mode
-    if (!clockWelcomeMode.value && !clockTutorialMode.value && clockDiyMode.value) {
-      skin = {
-        ...skin,
-        ...clockSkins.full.diyMode
-      };
-    }
-    
-    // Apply welcome skin if in welcome mode
-    if (!clockActivePanel.value && clockWelcomeMode.value) {
-      skin = {
-        ...skin,
-        ...clockSkins.full.welcome
-      };
-    }
-    
-    // Apply tutorial skin if in tutorial mode
-    if (clockTutorialMode.value) {
-      skin = {
-        ...skin,
-        ...clockSkins.full.tutorial[clockTutorialCurrentStep.value]
-      };
-    }
-    
-    return skin;
-  });
 
   // When closing tutorial, rewind to step #1
   watch(clockTutorialMode, (newValue, oldValue) => {
@@ -126,94 +56,14 @@ export const useConfigStore = defineStore('appConfig', () => {
   
 	const spiralActivePanel = ref(null);
 
-  const spiralShowTitle = ref(true);
-
-  // Translate spiral skin texts
-  const getTranslatedSpiralSkin = (t) => {
-    // Base skin with default properties
-    let skin = {
-      ...spiralSkins.full.default,
+  const getTranslatedSpiralSkin = t => {
+    const { default: usual, welcome, tutorial } = spiralSkins.full;
+    return {
+      ...usual,
+      ...(!spiralActivePanel.value && spiralWelcomeMode.value && translated(welcome, t)),
+      ...(spiralTutorialMode.value && translated(tutorial[spiralTutorialCurrentStep.value], t)),
     };
-    
-    // Hide title if needed
-    if (!spiralWelcomeMode.value && spiralShowTitle.value === false) {
-      skin = {
-        ...skin,
-        ...spiralSkins.full.hideTitle
-      };
-    }
-    
-    // Apply welcome skin if in welcome mode
-    if (!spiralActivePanel.value && spiralWelcomeMode.value) {
-      const welcomeSkin = { ...spiralSkins.full.welcome };
-      
-      // Translate welcome description if key exists
-      if (welcomeSkin.descriptionTextKey) {
-        welcomeSkin.descriptionText = t(welcomeSkin.descriptionTextKey);
-      }
-      
-      skin = {
-        ...skin,
-        ...welcomeSkin
-      };
-    }
-    
-    // Apply tutorial skin if in tutorial mode
-    if (spiralTutorialMode.value) {
-      const tutorialStep = { ...spiralSkins.full.tutorial[spiralTutorialCurrentStep.value] };
-      
-      // Translate tutorial texts if keys exist
-      if (tutorialStep.titleTextKey) {
-        tutorialStep.titleText = t(tutorialStep.titleTextKey);
-      }
-      
-      if (tutorialStep.descriptionTextKey) {
-        tutorialStep.descriptionText = t(tutorialStep.descriptionTextKey);
-      }
-      
-      skin = {
-        ...skin,
-        ...tutorialStep
-      };
-    }
-    
-    return skin;
   };
-
-  // Computed property that will be used by components
-  const spiralSkin = computed(() => {
-    // Returns an object without translation, components will use getTranslatedSpiralSkin
-    // Base skin with default properties
-    let skin = {
-      ...spiralSkins.full.default,
-    };
-    
-    // Hide title if needed
-    if (!spiralWelcomeMode.value && spiralShowTitle.value === false) {
-      skin = {
-        ...skin,
-        ...spiralSkins.full.hideTitle
-      };
-    }
-    
-    // Apply welcome skin if in welcome mode
-    if (!spiralActivePanel.value && spiralWelcomeMode.value) {
-      skin = {
-        ...skin,
-        ...spiralSkins.full.welcome
-      };
-    }
-    
-    // Apply tutorial skin if in tutorial mode
-    if (spiralTutorialMode.value) {
-      skin = {
-        ...skin,
-        ...spiralSkins.full.tutorial[spiralTutorialCurrentStep.value]
-      };
-    }
-    
-    return skin;
-  });
 
   // When closing spiral tutorial, rewind to step #1
   watch(spiralTutorialMode, (newValue, oldValue) => {
@@ -241,7 +91,6 @@ export const useConfigStore = defineStore('appConfig', () => {
   };
 
   return {
-    AVAILABLE_PANELS,
     clockWelcomeMode,
     clockTutorialMode,
     clockTimeTravelMode,
@@ -255,9 +104,6 @@ export const useConfigStore = defineStore('appConfig', () => {
     spiralTutorialStepsTotal,
     spiralTutorialCurrentStep,
     spiralActivePanel,
-    spiralShowTitle,
-    clockSkin,
-    spiralSkin,
     getTranslatedClockSkin,
     getTranslatedSpiralSkin,
     hemisphereNotificationDismissed,

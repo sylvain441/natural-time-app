@@ -99,7 +99,7 @@ const contextStore = useContextStore()
 contextStore.init();
 
 const configStore = useConfigStore()
-const { clockSkin: rawClockSkin, clockWelcomeMode, clockTutorialMode, clockTutorialStepsTotal, clockTutorialCurrentStep, clockTimeTravelMode, clockDiyMode, clockActivePanel } = storeToRefs(configStore);
+const { clockWelcomeMode, clockTutorialMode, clockTutorialStepsTotal, clockTutorialCurrentStep, clockTimeTravelMode, clockDiyMode, clockActivePanel } = storeToRefs(configStore);
 
 // I18n setup
 const i18n = useI18n();
@@ -151,28 +151,12 @@ const context = computed(() => {
 
 	let hemisphere = theLatitude >= 0 ? 1 : -1;
 
-	// Calculate luminosity progression for day/night mode
-	let dayProgression = 0;
-
-	let dayPeriods = [
-		{ rangeStart: sun.morningGoldenHour, rangeStop: sun.eveningGoldenHour, start: 1, stop: 1 },
-		{ rangeStart: sun.nightEnd, rangeStop: sun.morningGoldenHour, start: 0, stop: 1 },
-		{ rangeStart: sun.eveningGoldenHour, rangeStop: sun.nightStart, start: 1, stop: 0 },
-	];
-
-	for (let step of dayPeriods) {
-		if (naturalDate.time >= step.rangeStart & naturalDate.time < step.rangeStop) {
-			dayProgression = step.start + (step.stop - step.start) * ((naturalDate.time - step.rangeStart) / (step.rangeStop - step.rangeStart));
-		}
-	}
-
 	return {
 		naturalDate: naturalDate,
 		sun: sun,
 		moon: moon,
 		mustaches: mustaches,
 		hemisphere: hemisphere,
-		dayProgression: dayProgression,
 	};
 });
 
@@ -288,17 +272,6 @@ onMounted(() => {
 		content: '';
 		@apply hidden md:block absolute inset-0 border-8 border-[#f3c843] pointer-events-none;
 	}
-}
-
-// Location icons fade transition
-.fade-icon-enter-active,
-.fade-icon-leave-active {
-	transition: opacity 0.5s ease;
-}
-
-.fade-icon-enter-from,
-.fade-icon-leave-to {
-	opacity: 0;
 }
 </style>
 

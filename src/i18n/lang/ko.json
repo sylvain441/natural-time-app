@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "자연 시간",
-    "subtitle": "새로운 시간 개념",
     "clockHero": {
       "titleLine1": "저는",
       "titleLine2": "자연 시계입니다",
@@ -53,8 +52,7 @@
       "moonWord": "달",
       "sameWord": "똑같은 13개월",
       "links": {
-        "spiral": "13달 열기",
-        "faq": "자주 묻는 질문"
+        "spiral": "13달 열기"
       }
     },
     "intro": {
@@ -63,27 +61,13 @@
       "handWord": "하나의 바늘",
       "dialWord": "360° 다이얼",
       "sunWord": "태양",
-      "referenceWord": "보편적인 기준",
-      "video": {
-        "label": "소개 영상 보기",
-        "offline": "온라인이 되면 영상을 다시 볼 수 있습니다."
-      },
-      "links": {
-        "clock": "시계 시작하기",
-        "faq": "자주 묻는 질문"
-      }
-    },
-    "turn": {
-      "line1": "자연 시간은 단순한 시계가 아닙니다.",
-      "line2": "“{spiral}”이기도 합니다.",
-      "spiral": "달력"
+      "referenceWord": "보편적인 기준"
     },
     "topbar": {
       "before": "자연 시간이 Pebble 워치페이스 ",
       "long": "공모전에서 우승했습니다 ",
       "after": "(스마트워치 브랜드)",
-      "cta": "Pebble Store",
-      "close": "알림 닫기"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "오픈소스",
@@ -101,43 +85,15 @@
       "support": "Natural Time은 자유로운 오픈 소스 프로젝트입니다. Sylvain은 독립적인 작업을 이어 가기 위해 사용자의 거주지에 정확히 맞춘 수제 시계를 만듭니다. 하나뿐인 작품과 한정판으로 제작됩니다."
     },
     "naturalClock": {
-      "title": "자연 시계",
-      "description": "저는 자연에서 영감을 받은 시계입니다.\n하나뿐인 시침이 하루에 단 한 바퀴만 돕니다...\n하늘을 가로지르는 태양의 경로를 따라,\n끊김 없이... 360° 다이얼 위에서.",
       "cta": {
         "discover": "시계 알아보기",
-        "open": "시계 열기",
-        "tutorial": "튜토리얼 보기"
+        "open": "시계 열기"
       }
     },
     "thirteenMoons": {
-      "title": "13달 나선",
-      "description": "세계의 전통에서 영감을 받아,\n각각 28일로 이루어진 13개월이\n기존 달력을 대체합니다.\n한 해는 무지개의 날로 마무리됩니다.",
       "cta": {
-        "discover": "13달 알아보기",
-        "open": "13달 열기",
-        "tutorial": "튜토리얼 보기"
+        "open": "13달 열기"
       }
-    },
-    "pebble": {
-      "badge": "새로운",
-      "title": "Pebble용 자연 시간",
-      "description": "자연 시간이 Pebble을 통해 Pebble에서도 사용 가능합니다. 이 e-ink 시계는 심플한 디자인의 360° 다이얼에 태양의 위치를 표시하며, 배터리 수명은 2~4주입니다.",
-      "cta": {
-        "download": "Pebble에서 보기"
-      }
-    },
-    "hero": {
-      "description": "자연 시간은 시간을 측정하는 방식을 재구상합니다.\n{clock}과 {spiral}을 통해,\n태양이 시간의 흐름에 대한\n보편적 기준점으로서의 역할을 되찾습니다...",
-      "clockLink": "360° 시계",
-      "spiralLink": "13달 나선"
-    },
-    "understanding": {
-      "title": "이해하기",
-      "subtitle": "자연 시간",
-      "mission": "저는 시간 측정 시스템입니다\n24시간 시계와\n그레고리력을\n대체(또는 보완)하기 위해 만들어졌습니다."
-    },
-    "faq": {
-      "title": "자주 묻는 질문"
     },
     "footer": {
       "closing": {
@@ -172,10 +128,6 @@
     "clock": {
       "welcome": {
         "description": "하루 동안 시간의 흐름을 추적하는 더 간단하고 직관적인 방법을 발견하세요"
-      },
-      "notification": {
-        "title": "자연 시계 튜토리얼",
-        "message": "환영합니다! 이 시각적 가이드는 360° 자연 시계의 작동 방식을 한눈에 설명합니다"
       },
       "intro": {
         "title": "자연 시계는 어떻게 작동하나요?"
@@ -245,10 +197,6 @@
       "welcome": {
         "description": "자연의 리듬에 맞춘 한 해, 28일씩 13달"
       },
-      "notification": {
-        "title": "13달 튜토리얼",
-        "message": "환영합니다! 이 시각적 가이드는 13달 달력의 작동 방식을 한눈에 설명합니다"
-      },
       "intro": {
         "title": "13달 나선은 어떻게 작동하나요?"
       },
@@ -308,12 +256,6 @@
         "title": "튜토리얼 완료!",
         "description": "계속하려면 앱에 지리적 위치가 필요합니다"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "시간 여행 모드",
-        "message": "과거와 미래를 탐색하려면:\n1단계: 속도 선택\n2단계: - 및 + 버튼 사용\n팁: 버튼을 길게 누르면 연속 이동"
-      }
     }
   },
   "clock": {
@@ -326,8 +268,6 @@
       "ago": "{angle}° 전",
       "equivalent": "{date}에 해당"
     },
-    "title": "자연 시간 시계",
-    "subtitle": "태양과 동기화된 단일 시침",
     "meta": {
       "description": "하늘을 가로지르는 태양의 여정과 완벽한 조화로 회전하는 360° 자연 시계를 탐험하세요",
       "title": "자연 시간 시계 - 태양과 동기화된 단일 시침",
@@ -335,50 +275,11 @@
     },
     "timeTravel": {
       "now": "지금으로 돌아가기",
-      "title": "시간 여행",
-      "speedSelector": "여행 속도",
-      "resetButton": "초기화",
-      "exitButton": "시간 여행 종료",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4분"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20분"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1시간"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1일"
-        },
-        {
-          "value": "7일",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28일",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "시간 여행"
     },
     "tutorial": {
-      "startButton": "튜토리얼 시작",
       "skipButton": "튜토리얼 건너뛰기",
-      "tutorialStep": "튜토리얼",
-      "configureButton": "설정",
-      "skipWelcomeButton": "건너뛰기"
-    },
-    "menu": {
-      "settings": "설정",
-      "locationPicker": "위치 선택",
-      "understanding": "이해하기",
-      "startTutorial": "튜토리얼 시작",
-      "faq": "자주 묻는 질문"
+      "tutorialStep": "튜토리얼"
     },
     "diy": {
       "exitButton": "DIY 모드 종료",
@@ -417,49 +318,13 @@
     }
   },
   "spiral": {
-    "title": "13달 나선",
-    "subtitle": "그레고리력에 대한 자연스러운 대안",
     "meta": {
       "title": "13달 나선 - 자연 시간 - 그레고리력에 대한 자연스러운 대안",
       "description": "인공적인 12개월 달력을 대체하는 우아한 28일의 13달 나선을 발견하세요",
       "ogUrl": "https://naturaltime.app/ko/13-dal-napaseon/"
     },
     "timeTravel": {
-      "title": "시간 여행",
-      "speedSelector": "여행 속도",
-      "resetButton": "0으로 초기화",
-      "exitButton": "시간 여행 종료",
-      "speeds": [
-        {
-          "label": "1일"
-        },
-        {
-          "label": "1주"
-        },
-        {
-          "label": "1달"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "튜토리얼 시작",
-      "skipButton": "튜토리얼 건너뛰기",
-      "tutorialStep": "튜토리얼",
-      "configureButton": "설정",
-      "skipWelcomeButton": "건너뛰기"
-    },
-    "menu": {
-      "settings": "설정",
-      "locationPicker": "위치 선택",
-      "viewMode": {
-        "spiralTitle": "나선형으로 보기",
-        "verticalTitle": "세로로 보기"
-      },
-      "understanding": "이해하기",
-      "startTutorial": "튜토리얼 시작",
-      "faq": "자주 묻는 질문",
-      "specialMode": "특수 모드",
-      "timeTravel": "시간 여행"
+      "title": "시간 여행"
     }
   },
   "faq": {
@@ -470,10 +335,6 @@
   },
   "locationPicker": {
     "title": "위치 선택",
-    "nameLabel": {
-      "new": "이 위치에 이름 지정",
-      "edit": "위치 이름 수정"
-    },
     "optional": "(선택 사항)",
     "validate": "확인",
     "clickMap": "지도를 클릭하여 위치 선택",
@@ -500,26 +361,12 @@
     "explanation": "자연 시간은 태양의 위치를 정확하게 추적하기 위해 위치가 필요합니다.",
     "searchPlaceholder": "장소 검색"
   },
-  "moon": {
-    "title": {
-      "moon": "{number}번째 달",
-      "rainbowDay": "무지개의 날",
-      "rainbowDays": "무지개의 날들"
-    },
-    "dayTooltip": {
-      "naturalTime": "자연 시간 => {date}",
-      "artificialTime": "인공 시간 => {date}"
-    }
-  },
   "display": {
     "year": "년",
     "moon": "달",
     "day": "일",
     "rainbow": "무지개의 날",
     "dateFormat": "ko-KR"
-  },
-  "youtubePlayer": {
-    "thumbnail": "10분 만에 자연 시간 이해하기"
   },
   "notFound": {
     "title": "404",
@@ -528,16 +375,10 @@
   },
   "update": {
     "title": "앱이 업데이트되었습니다!",
-    "v2_4": "🌍 자연 시간 앱이 이제 12개 언어를 지원합니다! 독일어, 이탈리아어, 러시아어, 그리스어, 중국어, 일본어, 포르투갈어(브라질)가 모험에 합류합니다.",
-    "v2_5": "⌚ 자연 시간이 Pebble 스마트워치에 출시되었습니다! Pebble에서 워치페이스를 다운로드하세요.",
-    "v2_5_cta": "Pebble에서 다운로드",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 새로운 DIY 모드: 태양, 일출, 일몰, 계절 곡선의 각도를 이용해 나만의 자연 해시계를 만들어 보세요.",
     "v2_7": "✨ 완전히 새로운 홈페이지에서 자연 시간 시계와 13달 나선을 소개하고, FAQ도 전면적으로 새롭게 디자인했습니다."
   },
   "common": {
     "loading": "로딩 중…",
-    "confirmReset": "저장된 모든 데이터를 삭제하시겠습니까?",
-    "selectLanguage": "언어 선택"
+    "confirmReset": "저장된 모든 데이터를 삭제하시겠습니까?"
   }
 }

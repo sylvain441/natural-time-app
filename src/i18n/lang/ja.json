@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "自然時間",
-    "subtitle": "いのちに学ぶ新しい時間の約束",
     "clockHero": {
       "titleLine1": "私は",
       "titleLine2": "自然時間の時計です",
@@ -53,8 +52,7 @@
       "moonWord": "月",
       "sameWord": "同じ13か月",
       "links": {
-        "spiral": "13の月を開く",
-        "faq": "よくある質問"
+        "spiral": "13の月を開く"
       }
     },
     "intro": {
@@ -63,27 +61,13 @@
       "handWord": "1本の針",
       "dialWord": "360°の文字盤",
       "sunWord": "太陽",
-      "referenceWord": "普遍的な基準",
-      "video": {
-        "label": "紹介動画を見る",
-        "offline": "オンラインに戻ると動画を再生できます。"
-      },
-      "links": {
-        "clock": "時計を動かす",
-        "faq": "よくある質問"
-      }
-    },
-    "turn": {
-      "line1": "自然時間は、時計だけではありません。",
-      "line2": "「{spiral}」でもあります。",
-      "spiral": "カレンダー"
+      "referenceWord": "普遍的な基準"
     },
     "topbar": {
       "before": "自然時間がPebbleの",
       "long": "ウォッチフェイスコンテストで優勝 ",
       "after": "（スマートウォッチブランド）",
-      "cta": "Pebble Store",
-      "close": "お知らせを閉じる"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "オープンソース",
@@ -101,43 +85,15 @@
       "support": "Natural Timeは自由でオープンソースのプロジェクトです。独立した創作活動を続けるため、Sylvainは使う場所に合わせて正確に調整した時計を手作りしています。一点ものと限定生産です。"
     },
     "naturalClock": {
-      "title": "自然時間の時計",
-      "description": "私は生きものから着想を得た時計です。\n私の唯一の針は一日に一度だけ一周します……\n太陽が空を進む軌跡をたどり、\nゆっくりと……360°の文字盤に沿って動きます。",
       "cta": {
         "discover": "時計を見る",
-        "open": "時計を開く",
-        "tutorial": "チュートリアルを見る"
+        "open": "時計を開く"
       }
     },
     "thirteenMoons": {
-      "title": "13の月のスパイラル",
-      "description": "世界各地の伝統に学び、\n28日×13か月で、\n曲がりくねった旧来のカレンダーに代わる仕組みです。\n年のしめくくりは“虹の日”。",
       "cta": {
-        "discover": "13の月を知る",
-        "open": "13の月を開く",
-        "tutorial": "チュートリアルを見る"
+        "open": "13の月を開く"
       }
-    },
-    "pebble": {
-      "badge": "新着",
-      "title": "Pebble版 ナチュラルタイム",
-      "description": "ナチュラルタイムがPebble経由でPebbleに対応しました。このe-inkウォッチは、シンプルなデザインの360°文字盤で太陽の位置を表示し、バッテリーは2～4週間持続します。",
-      "cta": {
-        "download": "Pebbleで見る"
-      }
-    },
-    "hero": {
-      "description": "自然時間は、時間の測り方を再発明します。\n{clock} と {spiral} によって、\n太陽がふたたび、時の流れの普遍的な基準\nとして位置づけられます……",
-      "clockLink": "360°の時計",
-      "spiralLink": "13の月のスパイラル"
-    },
-    "understanding": {
-      "title": "すべてを理解する",
-      "subtitle": "自然時間について",
-      "mission": "私は、24時間制の時計\nやグレゴリオ暦を\n置き換える（あるいは補完する）ために構想された\n時間計測のシステムです。"
-    },
-    "faq": {
-      "title": "よくある質問"
     },
     "footer": {
       "closing": {
@@ -172,10 +128,6 @@
     "clock": {
       "welcome": {
         "description": "一日の時間の流れを、もっとシンプルで論理的に感じ取る方法を見つけましょう"
-      },
-      "notification": {
-        "title": "自然時間の時計チュートリアル",
-        "message": "ようこそ！ このビジュアルガイドは、自然時間の時計の仕組みをひと目で説明します"
       },
       "intro": {
         "title": "自然時間の時計はどんな仕組み？"
@@ -245,10 +197,6 @@
       "welcome": {
         "description": "自然のリズムに合わせた一年。28日ずつの13の月"
       },
-      "notification": {
-        "title": "13の月チュートリアル",
-        "message": "ようこそ！ このビジュアルガイドは、13の月のカレンダーの仕組みをひと目で説明します"
-      },
       "intro": {
         "title": "13の月のスパイラルはどんな仕組み？"
       },
@@ -308,12 +256,6 @@
         "title": "チュートリアル完了！",
         "description": "続けるには、位置情報の設定が必要です"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "タイムトラベル・モード",
-        "message": "過去や未来へ移動するには：\nステップ1：速度を選ぶ\nステップ2：− と + のボタンを使う\nヒント：ボタンを押し続けると連続移動します"
-      }
     }
   },
   "clock": {
@@ -326,8 +268,6 @@
       "ago": "{angle}°前",
       "equivalent": "{date}に相当"
     },
-    "title": "自然時間の時計",
-    "subtitle": "太陽と同期する一本針",
     "meta": {
       "description": "空での太陽の動きを正確にたどってゆっくり回る、360°の自然時間の時計を体験しよう",
       "title": "自然時間の時計 - 太陽と同期する一本針",
@@ -335,32 +275,11 @@
     },
     "timeTravel": {
       "now": "今に戻る",
-      "title": "タイムトラベル",
-      "speedSelector": "移動速度",
-      "resetButton": "リセット",
-      "exitButton": "タイムトラベルを終了",
-      "speeds": [
-        { "value": "001°", "equivalentTo": "4min" },
-        { "value": "005°", "equivalentTo": "20min" },
-        { "value": "015°", "equivalentTo": "1h" },
-        { "value": "360°", "equivalentTo": "1日" },
-        { "value": "7 日", "equivalentTo": "" },
-        { "value": "28 日", "equivalentTo": "" }
-      ]
+      "title": "タイムトラベル"
     },
     "tutorial": {
-      "startButton": "チュートリアルを開始",
       "skipButton": "スキップ",
-      "tutorialStep": "チュートリアル",
-      "configureButton": "設定",
-      "skipWelcomeButton": "スキップ"
-    },
-    "menu": {
-      "settings": "設定",
-      "locationPicker": "場所を選ぶ",
-      "understanding": "理解する",
-      "startTutorial": "チュートリアルを開始",
-      "faq": "よくある質問"
+      "tutorialStep": "チュートリアル"
     },
     "diy": {
       "exitButton": "DIYモードを終了",
@@ -399,40 +318,13 @@
     }
   },
   "spiral": {
-    "title": "13の月のスパイラル",
-    "subtitle": "グレゴリオ暦に代わるもう一つの選択",
     "meta": {
       "title": "13の月のスパイラル - 自然時間 - グレゴリオ暦に代わる選択",
       "description": "不揃いな12か月の代わりに、28日×13か月のスパイラルを体験しよう",
       "ogUrl": "https://naturaltime.app/ja/13-tsuki-no-supairaru/"
     },
     "timeTravel": {
-      "title": "タイムトラベル",
-      "speedSelector": "移動速度",
-      "resetButton": "リセット",
-      "exitButton": "タイムトラベルを終了",
-      "speeds": [
-        { "label": "1 日" },
-        { "label": "1 週" },
-        { "label": "1 か月" }
-      ]
-    },
-    "tutorial": {
-      "startButton": "チュートリアルを開始",
-      "skipButton": "スキップ",
-      "tutorialStep": "チュートリアル",
-      "configureButton": "設定",
-      "skipWelcomeButton": "スキップ"
-    },
-    "menu": {
-      "settings": "設定",
-      "locationPicker": "場所を選ぶ",
-      "viewMode": { "spiralTitle": "スパイラル表示", "verticalTitle": "縦表示" },
-      "understanding": "理解する",
-      "startTutorial": "チュートリアルを開始",
-      "faq": "よくある質問",
-      "specialMode": "スペシャルモード",
-      "timeTravel": "タイムトラベル"
+      "title": "タイムトラベル"
     }
   },
   "faq": {
@@ -443,10 +335,6 @@
   },
   "locationPicker": {
     "title": "場所を選ぶ",
-    "nameLabel": {
-      "new": "場所に名前を付ける",
-      "edit": "場所名を編集"
-    },
     "optional": "（任意）",
     "validate": "確定",
     "clickMap": "地図をクリックして場所を選択",
@@ -473,26 +361,12 @@
     "explanation": "自然時間は、太陽の位置を知るために地理的な位置が必要です。",
     "searchPlaceholder": "場所を検索"
   },
-  "moon": {
-    "title": {
-      "moon": "第 #{number} の月",
-      "rainbowDay": "虹の日",
-      "rainbowDays": "虹の日"
-    },
-    "dayTooltip": {
-      "naturalTime": "自然時間 => {date}",
-      "artificialTime": "人工時間 => {date}"
-    }
-  },
   "display": {
     "year": "年",
     "moon": "月",
     "day": "日",
     "rainbow": "虹の日",
     "dateFormat": "ja-JP"
-  },
-  "youtubePlayer": {
-    "thumbnail": "10分で自然時間を理解する"
   },
   "notFound": {
     "title": "404",
@@ -501,16 +375,10 @@
   },
   "update": {
     "title": "アプリが更新されました！",
-    "v2_4": "🌍 自然時間アプリが12言語に対応しました！ドイツ語、イタリア語、ロシア語、ギリシャ語、中国語、日本語、ポルトガル語（ブラジル）が仲間入りです。",
-    "v2_5": "⌚ ナチュラルタイムがPebbleスマートウォッチに登場！Pebbleでウォッチフェイスをダウンロード。",
-    "v2_5_cta": "Pebbleでダウンロード",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 新しいDIYモード：太陽、日の出、日の入り、季節の弧の角度を使って、自分だけの自然日時計を作れます。",
     "v2_7": "✨ 完全に新しくなったホームページで、自然時間の時計と13の月のスパイラルを紹介。FAQも全面的に刷新しました。"
   },
   "common": {
     "loading": "読み込み中…",
-    "confirmReset": "保存されているデータをすべて削除しますか？",
-    "selectLanguage": "言語を選択"
+    "confirmReset": "保存されているデータをすべて削除しますか？"
   }
 }

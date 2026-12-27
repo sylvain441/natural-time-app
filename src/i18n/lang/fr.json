@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Temps Naturel",
-    "subtitle": "Une nouvelle convention du temps",
     "clockHero": {
       "titleLine1": "Je suis une",
       "titleLine2": "horloge naturelle",
@@ -68,8 +67,7 @@
       "before": "Le Temps Naturel a gagné un concours de cadrans de Pebble ",
       "long": "(montres connectées)",
       "after": "",
-      "cta": "Pebble Store",
-      "close": "Fermer l'annonce"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -87,38 +85,15 @@
       "support": "Le projet Natural Time est libre et open source. Pour auto-financer sa vie d'inventeur, Sylvain fabrique des horloges artisanales, réglées exactement pour ton lieu de vie. Pièces uniques et séries limitées."
     },
     "naturalClock": {
-      "title": "Horloge Naturelle",
-      "description": "Je suis une horloge inspirée du vivant.\nMon aiguille tourne une fois par jour seulement...\nJe suis la course du soleil dans le ciel,\ntranquillement... selon un cadran de 360°.",
       "cta": {
         "discover": "Découvrir l'horloge",
-        "open": "Ouvrir l'horloge",
-        "tutorial": "Voir le tutoriel"
+        "open": "Ouvrir l'horloge"
       }
     },
     "thirteenMoons": {
-      "title": "Spirale 13 Lunes",
-      "description": "Inspirés des traditions du monde entier,\nmes 13 mois de 28 jours remplacent\nnotre vieux calendrier tout tordu.\nLe jour arc-en-ciel clôture l'année.",
       "cta": {
-        "discover": "Découvrir les 13 lunes",
-        "open": "Ouvrir les 13 lunes",
-        "tutorial": "Voir le tutoriel"
+        "open": "Ouvrir les 13 lunes"
       }
-    },
-    "pebble": {
-      "badge": "Nouveau",
-      "title": "Temps Naturel sur Pebble",
-      "description": "Le Temps Naturel existe désormais sur Pebble, via Pebble. Cette montre e-ink affiche la position du soleil sur un cadran de 360° en fonction de la position géographique, avec 2 à 4 semaines d'autonomie.",
-      "cta": {
-        "download": "Voir sur Pebble"
-      }
-    },
-    "understanding": {
-      "title": "Tout comprendre",
-      "subtitle": "sur le temps naturel",
-      "mission": "Je suis un système de mesure du temps\nimaginé pour remplacer (ou compléter)\nl'horloge des 24 heures\net le calendrier grégorien."
-    },
-    "faq": {
-      "title": "Foire aux questions"
     },
     "footer": {
       "closing": {
@@ -151,10 +126,6 @@
     "clock": {
       "welcome": {
         "description": "Découvrir une façon plus simple et plus logique de mesurer le temps qui passe dans une journée"
-      },
-      "notification": {
-        "title": "Tutoriel horloge naturelle",
-        "message": "Bienvenue ! Ce guide visuel explique en un clin d'œil le fonctionnement de l'horloge naturelle"
       },
       "intro": {
         "title": "Comment fonctionne une horloge naturelle ?"
@@ -224,10 +195,6 @@
       "welcome": {
         "description": "Une année réglée sur la nature, en 13 lunes de 28 jours"
       },
-      "notification": {
-        "title": "Tutoriel 13 lunes",
-        "message": "Bienvenue ! Ce guide visuel explique en un clin d'œil le fonctionnement du calendrier des 13 lunes"
-      },
       "intro": {
         "title": "Comment fonctionne la spirale des 13 lunes ?"
       },
@@ -287,17 +254,9 @@
         "title": "Tutoriel terminé !",
         "description": "Pour continuer, l'application a besoin de configurer une position géographique"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Mode voyage temporel",
-        "message": "Pour naviguer dans le passé ou le futur :\nÉtape 1 : Sélectionner une vitesse\nÉtape 2 : Utiliser les boutons - et +\nAstuce : Maintenir les boutons appuyés pour un déplacement continu"
-      }
     }
   },
   "clock": {
-    "title": "Horloge du Temps Naturel",
-    "subtitle": "Une seule aiguille synchro avec le soleil",
     "meta": {
       "description": "Découvrir l'horloge naturelle de 360° qui tourne lentement en suivant exactement la course du soleil dans le ciel",
       "title": "Horloge du Temps Naturel - Une seule aiguille synchro avec le soleil",
@@ -305,43 +264,11 @@
     },
     "timeTravel": {
       "now": "Revenir à maintenant",
-      "title": "Voyage temporel",
-      "speedSelector": "Vitesse de voyage",
-      "resetButton": "Remettre à zéro",
-      "exitButton": "Quitter le voyage temporel",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4min"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20min"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1h"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1j"
-        },
-        {
-          "value": "7 jours",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 jours",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Voyage temporel"
     },
     "tutorial": {
-      "startButton": "Lancer le tutoriel",
       "skipButton": "Passer le tutoriel",
-      "tutorialStep": "Tutoriel",
-      "configureButton": "Configurer",
-      "skipWelcomeButton": "Passer"
+      "tutorialStep": "Tutoriel"
     },
     "diy": {
       "exitButton": "Quitter le mode DIY",
@@ -389,36 +316,13 @@
     }
   },
   "spiral": {
-    "title": "Spirale des 13 lunes",
-    "subtitle": "Une alternative au calendrier grégorien",
     "meta": {
       "title": "Spirale des 13 lunes - Temps naturel - Une alternative au calendrier grégorien",
       "description": "Découvrir la spirale des 13 lunes de 28 jours qui remplace avec élégance nos 12 mois tout tordus",
       "ogUrl": "https://naturaltime.app/fr/spirale-13-lunes/"
     },
     "timeTravel": {
-      "title": "Voyage temporel",
-      "speedSelector": "Vitesse de voyage",
-      "resetButton": "Remettre à zéro",
-      "exitButton": "Quitter le voyage temporel",
-      "speeds": [
-        {
-          "label": "1 jour"
-        },
-        {
-          "label": "1 semaine"
-        },
-        {
-          "label": "1 lune"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Lancer le tutoriel",
-      "skipButton": "Passer le tutoriel",
-      "tutorialStep": "Tutoriel",
-      "configureButton": "Configurer",
-      "skipWelcomeButton": "Passer"
+      "title": "Voyage temporel"
     }
   },
   "faq": {
@@ -429,10 +333,6 @@
   },
   "locationPicker": {
     "title": "Choisir un lieu",
-    "nameLabel": {
-      "new": "Donner un nom au lieu",
-      "edit": "Modifier le nom du lieu"
-    },
     "optional": "(Facultatif)",
     "validate": "Valider",
     "clickMap": "Cliquer sur la carte pour choisir un lieu",
@@ -459,26 +359,12 @@
     "explanation": "Le temps naturel a besoin d'une position géographique pour déterminer la position du soleil.",
     "searchPlaceholder": "Rechercher un lieu"
   },
-  "moon": {
-    "title": {
-      "moon": "Lune #{number}",
-      "rainbowDay": "Jour arc-en-ciel",
-      "rainbowDays": "Jours arc-en-ciel"
-    },
-    "dayTooltip": {
-      "naturalTime": "Temps Naturel => {date}",
-      "artificialTime": "Temps artificiel => {date}"
-    }
-  },
   "display": {
     "year": "Année",
     "moon": "Lune",
     "day": "Jour",
     "rainbow": "Jour arc-en-ciel",
     "dateFormat": "fr-FR"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Pourquoi inventer une nouvelle horloge ?"
   },
   "notFound": {
     "title": "404",
@@ -487,16 +373,10 @@
   },
   "update": {
     "title": "Application mise à jour !",
-    "v2_4": "🌍 L'application Temps Naturel parle maintenant 12 langues ! Allemand, Italien, Russe, Grec, Chinois, Japonais et Portugais (Brésil) ont rejoint l'aventure.",
-    "v2_5": "⌚ Le Temps Naturel débarque sur ta montre Pebble ! Télécharge le cadran sur Pebble.",
-    "v2_5_cta": "Télécharger sur Pebble",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Nouveau mode DIY : fabrique ton cadran solaire naturel avec les angles du soleil, du lever, du coucher et des moustaches.",
     "v2_7": "✨ Une toute nouvelle page d’accueil présente l’horloge naturelle et la spirale de 13 lunes, avec une FAQ entièrement repensée."
   },
   "common": {
     "loading": "Chargement…",
-    "confirmReset": "Es-tu sûr de vouloir effacer toutes les données enregistrées ?",
-    "selectLanguage": "Choisir la langue"
+    "confirmReset": "Es-tu sûr de vouloir effacer toutes les données enregistrées ?"
   }
 }

@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Natürliche Zeit",
-    "subtitle": "Eine neue Zeitkonvention",
     "clockHero": {
       "titleLine1": "Ich bin eine",
       "titleLine2": "natürliche Uhr",
@@ -48,7 +47,7 @@
       "statement": "Inspiriert von Traditionen aus aller Welt und vom {moon} folgt die Spirale einem einfachen Rhythmus: {same} mit jeweils 28 Tagen. Einfach, oder?",
       "moonWord": "Mond",
       "sameWord": "13 gleiche Monate",
-      "links": { "spiral": "13 Monde öffnen", "faq": "FAQ" }
+      "links": { "spiral": "13 Monde öffnen" }
     },
     "intro": {
       "lead": "Die Natürliche Zeit denkt unsere Art, Zeit zu messen, neu.",
@@ -56,21 +55,13 @@
       "handWord": "nur einem Zeiger",
       "dialWord": "einem 360°-Zifferblatt",
       "sunWord": "Sonne",
-      "referenceWord": "universellen Bezugspunkt",
-      "video": { "label": "Einführung ansehen", "offline": "Das Video ist wieder da, sobald du online bist." },
-      "links": { "clock": "Uhr starten", "faq": "FAQ" }
-    },
-    "turn": {
-      "line1": "Die Natürliche Zeit ist mehr als eine Uhr.",
-      "line2": "Sie ist auch ein „{spiral}“.",
-      "spiral": "Kalender"
+      "referenceWord": "universellen Bezugspunkt"
     },
     "topbar": {
       "before": "Natural Time gewann einen Pebble-",
       "long": "Zifferblattwettbewerb ",
       "after": "(eine Smartwatch-Marke)",
-      "cta": "Pebble Store",
-      "close": "Ankündigung schließen"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -84,43 +75,15 @@
       "support": "Das Projekt Natürliche Zeit ist frei und quelloffen. Damit er unabhängig weiterarbeiten kann, baut Sylvain Uhren von Hand, die genau auf deinen Wohnort eingestellt sind. Einzelstücke und limitierte Serien."
     },
     "naturalClock": {
-      "title": "Natürliche Uhr",
-      "description": "Ich bin eine Uhr, inspiriert von der Natur.\nMein Zeiger dreht sich nur einmal pro Tag...\nIch folge der Bahn der Sonne am Himmel,\nruhig... auf einem in 360° skalierten Zifferblatt.",
       "cta": {
         "discover": "Uhr entdecken",
-        "open": "Uhr öffnen",
-        "tutorial": "Tutorial ansehen"
+        "open": "Uhr öffnen"
       }
     },
     "thirteenMoons": {
-      "title": "Spirale der 13 Monde",
-      "description": "Inspiriert von Traditionen aus aller Welt\nersetzen meine 13 Monate zu je 28 Tagen\nunseren alten, verdrehten Kalender.\nDas Jahr endet mit dem Regenbogentag.",
       "cta": {
-        "discover": "13 Monde entdecken",
-        "open": "13 Monde öffnen",
-        "tutorial": "Tutorial ansehen"
+        "open": "13 Monde öffnen"
       }
-    },
-    "pebble": {
-      "badge": "Neu",
-      "title": "Natürliche Zeit für Pebble",
-      "description": "Natürliche Zeit gibt es jetzt auch für Pebble über Pebble. Diese E-Ink-Uhr zeigt die Sonnenposition auf einem 360°-Zifferblatt in einem schlichten Design, mit 2 bis 4 Wochen Akkulaufzeit.",
-      "cta": {
-        "download": "Auf Pebble ansehen"
-      }
-    },
-    "hero": {
-      "description": "Die Natürliche Zeit erfindet unsere Art, Zeit zu messen, neu.\nMit {clock} und {spiral}\nkehrt die Sonne als universeller Bezugspunkt\nfür das Vergehen der Zeit zurück...",
-      "clockLink": "Uhr mit 360°",
-      "spiralLink": "Spirale der 13 Monde"
-    },
-    "understanding": {
-      "title": "Alles verstehen",
-      "subtitle": "zur Natürlichen Zeit",
-      "mission": "Ich bin ein System zur Zeitmessung,\n gedacht um die 24‑Stunden‑Uhr\nund den gregorianischen Kalender zu ersetzen (oder zu ergänzen)."
-    },
-    "faq": {
-      "title": "Häufige Fragen"
     },
     "footer": {
       "closing": {
@@ -155,10 +118,6 @@
     "clock": {
       "welcome": {
         "description": "Entdecke eine einfachere und logischere Art, den Verlauf des Tages zu messen"
-      },
-      "notification": {
-        "title": "Tutorial Natürliche Uhr",
-        "message": "Willkommen! Dieser visuelle Guide erklärt im Handumdrehen, wie die Natürliche Uhr funktioniert"
       },
       "intro": {
         "title": "Wie funktioniert eine natürliche Uhr?"
@@ -228,10 +187,6 @@
       "welcome": {
         "description": "Ein Jahr im Takt der Natur, in 13 Monden zu je 28 Tagen"
       },
-      "notification": {
-        "title": "Tutorial 13 Monde",
-        "message": "Willkommen! Dieser visuelle Guide erklärt im Handumdrehen, wie der Kalender der 13 Monde funktioniert"
-      },
       "intro": {
         "title": "Wie funktioniert die Spirale der 13 Monde?"
       },
@@ -291,15 +246,8 @@
         "title": "Tutorial beendet!",
         "description": "Zum Weitermachen braucht die App eine geografische Position"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Modus Zeitreise",
-        "message": "So navigierst du in Vergangenheit und Zukunft:\nSchritt 1: Wähle eine Geschwindigkeit\nSchritt 2: Nutze die Tasten - und +\nTipp: Halte die Tasten gedrückt für kontinuierliche Bewegung"
-      }
     }
-  }
-  ,
+  },
   "clock": {
     "info": {
       "sunset": "die Sonne geht in {angle}° unter",
@@ -310,8 +258,6 @@
       "ago": "vor {angle}°",
       "equivalent": "entspr. {date}"
     },
-    "title": "Uhr der Natürlichen Zeit",
-    "subtitle": "Ein einziger Zeiger, synchron mit der Sonne",
     "meta": {
       "description": "Entdecke die 360°‑Uhr, die sich langsam dreht und genau der Bahn der Sonne am Himmel folgt",
       "title": "Uhr der Natürlichen Zeit – Ein einziger Zeiger, synchron mit der Sonne",
@@ -319,32 +265,11 @@
     },
     "timeTravel": {
       "now": "Zurück zu jetzt",
-      "title": "Zeitreise",
-      "speedSelector": "Reisegeschwindigkeit",
-      "resetButton": "Zurücksetzen",
-      "exitButton": "Zeitreise beenden",
-      "speeds": [
-        { "value": "001°", "equivalentTo": "4min" },
-        { "value": "005°", "equivalentTo": "20min" },
-        { "value": "015°", "equivalentTo": "1h" },
-        { "value": "360°", "equivalentTo": "1 Tag" },
-        { "value": "7 Tage", "equivalentTo": "" },
-        { "value": "28 Tage", "equivalentTo": "" }
-      ]
+      "title": "Zeitreise"
     },
     "tutorial": {
-      "startButton": "Tutorial starten",
       "skipButton": "Tutorial überspringen",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Konfigurieren",
-      "skipWelcomeButton": "Überspringen"
-    },
-    "menu": {
-      "settings": "Einstellungen",
-      "locationPicker": "Ort wählen",
-      "understanding": "Verstehen",
-      "startTutorial": "Tutorial starten",
-      "faq": "Häufige Fragen"
+      "tutorialStep": "Tutorial"
     },
     "diy": {
       "exitButton": "DIY-Modus verlassen",
@@ -381,49 +306,17 @@
     "component": {
       "title": "Natürliche Zeit"
     }
-  }
-  ,
+  },
   "spiral": {
-    "title": "Spirale der 13 Monde",
-    "subtitle": "Eine Alternative zum gregorianischen Kalender",
     "meta": {
       "title": "Spirale der 13 Monde – Natürliche Zeit – Eine Alternative zum gregorianischen Kalender",
       "description": "Entdecke die Spirale der 13 Monde mit 28 Tagen, die unseren verdrehten 12‑Monats‑Kalender elegant ersetzt",
       "ogUrl": "https://naturaltime.app/de/spirale-13-monde/"
     },
     "timeTravel": {
-      "title": "Zeitreise",
-      "speedSelector": "Reisegeschwindigkeit",
-      "resetButton": "Zurücksetzen",
-      "exitButton": "Zeitreise beenden",
-      "speeds": [
-        { "label": "1 Tag" },
-        { "label": "1 Woche" },
-        { "label": "1 Mond" }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Tutorial starten",
-      "skipButton": "Tutorial überspringen",
-      "tutorialStep": "Tutorial",
-      "configureButton": "Konfigurieren",
-      "skipWelcomeButton": "Überspringen"
-    },
-    "menu": {
-      "settings": "Einstellungen",
-      "locationPicker": "Ort wählen",
-      "viewMode": {
-        "spiralTitle": "Als Spirale anzeigen",
-        "verticalTitle": "Vertikal anzeigen"
-      },
-      "understanding": "Verstehen",
-      "startTutorial": "Tutorial starten",
-      "faq": "Häufige Fragen",
-      "specialMode": "Spezialmodus",
-      "timeTravel": "Zeitreise"
+      "title": "Zeitreise"
     }
-  }
-  ,
+  },
   "faq": {
     "title": "Häufige Fragen",
     "subtitle": "Alles verstehen zur Natürlichen Zeit",
@@ -432,10 +325,6 @@
   },
   "locationPicker": {
     "title": "Ort wählen",
-    "nameLabel": {
-      "new": "Dem Ort einen Namen geben",
-      "edit": "Ortsnamen bearbeiten"
-    },
     "optional": "(Optional)",
     "validate": "Bestätigen",
     "clickMap": "Klicke auf die Karte, um einen Ort zu wählen",
@@ -462,27 +351,12 @@
     "explanation": "Die Natürliche Zeit benötigt eine geografische Position, um die Stellung der Sonne zu bestimmen.",
     "searchPlaceholder": "Ort suchen"
   },
-  "moon": {
-    "title": {
-      "moon": "Mond #{number}",
-      "rainbowDay": "Regenbogentag",
-      "rainbowDays": "Regenbogentage"
-    },
-    "dayTooltip": {
-      "naturalTime": "Natürliche Zeit => {date}",
-      "artificialTime": "Künstliche Zeit => {date}"
-    }
-  },
   "display": {
     "year": "Jahr",
     "moon": "Mond",
     "day": "Tag",
     "rainbow": "Regenbogentag",
     "dateFormat": "de-DE"
-  }
-  ,
-  "youtubePlayer": {
-    "thumbnail": "Die Natürliche Zeit in 10 Minuten verstehen"
   },
   "notFound": {
     "title": "404",
@@ -491,16 +365,10 @@
   },
   "update": {
     "title": "App aktualisiert!",
-    "v2_4": "🌍 Die Natürliche Zeit App spricht jetzt 12 Sprachen! Deutsch, Italienisch, Russisch, Griechisch, Chinesisch, Japanisch und Portugiesisch (Brasilien) sind dabei.",
-    "v2_5": "⌚ Natürliche Zeit ist jetzt auf deiner Pebble-Smartwatch! Lade das Zifferblatt auf Pebble herunter.",
-    "v2_5_cta": "Auf Pebble herunterladen",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560",
-    "v2_6": "🧭 Neuer DIY-Modus: Baue deine eigene natürliche Sonnenuhr mit den passenden Winkeln für Sonne, Sonnenaufgang, Sonnenuntergang und Schnurrbart-Markierungen.",
     "v2_7": "✨ Eine völlig neue Startseite stellt die natürliche Uhr und die 13-Monde-Spirale vor – mit einem komplett neu gestalteten FAQ-Bereich."
   },
   "common": {
     "loading": "Laden…",
-    "confirmReset": "Möchtest du wirklich alle gespeicherten Daten löschen?",
-    "selectLanguage": "Sprache wählen"
+    "confirmReset": "Möchtest du wirklich alle gespeicherten Daten löschen?"
   }
 }

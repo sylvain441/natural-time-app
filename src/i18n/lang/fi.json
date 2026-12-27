@@ -29,7 +29,6 @@
   },
   "welcome": {
     "title": "Luonnollinen Aika",
-    "subtitle": "Uusi aikakäsitys",
     "clockHero": {
       "titleLine1": "Olen",
       "titleLine2": "luonnollinen kello",
@@ -48,7 +47,7 @@
       "statement": "Eri puolilta maailmaa kumpuavat perinteet ja {moon} ovat innoittaneet spiraalin yksinkertaista rytmiä: {same}, jokaisessa 28 päivää. Yksinkertaista, eikö?",
       "moonWord": "kuu",
       "sameWord": "13 identtistä kuukautta",
-      "links": { "spiral": "Avaa 13 kuuta", "faq": "Usein kysytyt kysymykset" }
+      "links": { "spiral": "Avaa 13 kuuta" }
     },
     "intro": {
       "lead": "Luonnollinen Aika uudistaa tapamme mitata aikaa.",
@@ -58,13 +57,11 @@
       "sunWord": "auringon",
       "referenceWord": "yleismaailmalliseksi vertailukohdaksi"
     },
-    "turn": { "line1": "Luonnollinen Aika on enemmän kuin kello.", "line2": "Se on myös \"{spiral}\".", "spiral": "kalenteri" },
     "topbar": {
       "before": "Luonnollinen Aika voitti Pebble-",
       "long": "kellotaulukilpailun ",
       "after": "(älykellojen merkki)",
-      "cta": "Pebble Store",
-      "close": "Sulje ilmoitus"
+      "cta": "Pebble Store"
     },
     "commons": {
       "kicker": "Open source",
@@ -78,43 +75,15 @@
       "support": "Luonnollinen Aika on vapaa avoimen lähdekoodin projekti. Jatkaakseen itsenäistä työtään Sylvain rakentaa käsintehtyjä kelloja, joista jokainen säädetään tarkasti sinun asuinpaikkaasi varten. Yksittäiskappaleita ja pieniä sarjoja."
     },
     "naturalClock": {
-      "title": "Luonnollinen Kello",
-      "description": "Olen luonnosta inspiroitunut kello.\nAinoa viisarini tekee vain yhden kierroksen päivässä...\nSeuraten auringon kulkua taivaalla,\nsaumattomasti... 360° kellotaululla.",
       "cta": {
         "discover": "Tutustu kelloon",
-        "open": "Avaa kello",
-        "tutorial": "Katso opastus"
+        "open": "Avaa kello"
       }
     },
     "thirteenMoons": {
-      "title": "13 Kuun Spiraali",
-      "description": "Maailmanlaajuisista perinteistä ammentaen,\n13 kuukauteni, joissa kussakin 28 päivää,\nkorvaavat tavanomaisen kalenterimme.\nVuosi päättyy Sateenkaaripäivään.",
       "cta": {
-        "discover": "Tutustu 13 kuuhun",
-        "open": "Avaa 13 kuuta",
-        "tutorial": "Katso opastus"
+        "open": "Avaa 13 kuuta"
       }
-    },
-    "pebble": {
-      "badge": "Uusi",
-      "title": "Luonnollinen Aika Pebblelle",
-      "description": "Luonnollinen Aika on nyt saatavilla myös Pebblelle Pebblen kautta. Tämä e-ink-kello näyttää auringon sijainnin 360°-kellotaulussa yksinkertaisella muotoilulla, 2–4 viikon akunkestolla.",
-      "cta": {
-        "download": "Katso Pebblestä"
-      }
-    },
-    "hero": {
-      "description": "Luonnollinen Aika uudelleenkuvittelee tapamme mitata aikaa.\n{clock} ja {spiral} kautta,\naurinko ottaa takaisin roolinsa universaalina vertailupisteenä\najan kulkemiselle...",
-      "clockLink": "360° kellon",
-      "spiralLink": "13 kuun spiraalin"
-    },
-    "understanding": {
-      "title": "Ymmärtäminen",
-      "subtitle": "luonnollista aikaa",
-      "mission": "Olen ajanmittausjärjestelmä\nLuotu korvaamaan (tai täydentämään)\n24 tunnin kellon\nja gregoriaanisen kalenterin."
-    },
-    "faq": {
-      "title": "Usein Kysytyt Kysymykset"
     },
     "footer": {
       "closing": {
@@ -149,10 +118,6 @@
     "clock": {
       "welcome": {
         "description": "Tutustu yksinkertaisempaan, intuitiivisempaan tapaan seurata ajan kulkua päivän aikana"
-      },
-      "notification": {
-        "title": "Luonnollisen Kellon Opastus",
-        "message": "Tervetuloa! Tämä visuaalinen opas selittää 360° luonnollisen kellon toiminnan silmänräpäyksessä"
       },
       "intro": {
         "title": "Miten luonnollinen kello toimii?"
@@ -222,10 +187,6 @@
       "welcome": {
         "description": "Vuosi luonnon tahdissa: 13 kuuta, 28 päivää kussakin"
       },
-      "notification": {
-        "title": "13 Kuun Opastus",
-        "message": "Tervetuloa! Tämä visuaalinen opas selittää 13 kuun kalenterin toiminnan silmänräpäyksessä"
-      },
       "intro": {
         "title": "Miten 13 Kuun Spiraali toimii?"
       },
@@ -285,12 +246,6 @@
         "title": "Opastus valmis!",
         "description": "Jatkaaksesi sovellus tarvitsee maantieteellisen sijainnin"
       }
-    },
-    "timeTravel": {
-      "notification": {
-        "title": "Aikamatkustustila",
-        "message": "Navigoidaksesi menneisyyteen ja tulevaisuuteen:\nVaihe 1: Valitse nopeus\nVaihe 2: Käytä - ja + painikkeita\nVinkki: Paina painikkeita pitkään jatkuvaan liikkeeseen"
-      }
     }
   },
   "clock": {
@@ -303,8 +258,6 @@
       "ago": "{angle}° sitten",
       "equivalent": "vast. {date}"
     },
-    "title": "Luonnollisen Ajan Kello",
-    "subtitle": "Yksi viisari synkronoituna aurinkoon",
     "meta": {
       "description": "Tutustu 360° luonnolliseen kelloon, joka pyörii täydellisessä harmoniassa auringon matkan kanssa taivaalla",
       "title": "Luonnollisen Ajan Kello - Yksi viisari synkronoituna aurinkoon",
@@ -312,50 +265,11 @@
     },
     "timeTravel": {
       "now": "Palaa nykyhetkeen",
-      "title": "Aikamatkailu",
-      "speedSelector": "Matkanopeus",
-      "resetButton": "Nollaa",
-      "exitButton": "Poistu aikamatkailusta",
-      "speeds": [
-        {
-          "value": "001°",
-          "equivalentTo": "4min"
-        },
-        {
-          "value": "005°",
-          "equivalentTo": "20min"
-        },
-        {
-          "value": "015°",
-          "equivalentTo": "1t"
-        },
-        {
-          "value": "360°",
-          "equivalentTo": "1päivä"
-        },
-        {
-          "value": "7 päivää",
-          "equivalentTo": ""
-        },
-        {
-          "value": "28 päivää",
-          "equivalentTo": ""
-        }
-      ]
+      "title": "Aikamatkailu"
     },
     "tutorial": {
-      "startButton": "Aloita opastus",
       "skipButton": "Ohita opastus",
-      "tutorialStep": "Opastus",
-      "configureButton": "Määritä",
-      "skipWelcomeButton": "Ohita"
-    },
-    "menu": {
-      "settings": "Asetukset",
-      "locationPicker": "Valitse sijainti",
-      "understanding": "Ymmärtäminen",
-      "startTutorial": "Aloita opastus",
-      "faq": "Usein kysytyt kysymykset"
+      "tutorialStep": "Opastus"
     },
     "diy": {
       "exitButton": "Poistu DIY-tilasta",
@@ -394,49 +308,13 @@
     }
   },
   "spiral": {
-    "title": "13 Kuun Spiraali",
-    "subtitle": "Luonnollinen vaihtoehto gregoriaaniselle kalenterille",
     "meta": {
       "title": "13 Kuun Spiraali - Luonnollinen Aika - Luonnollinen vaihtoehto gregoriaaniselle kalenterille",
       "description": "Tutustu eleganttiin 13 kuun spiraaliin 28 päivällä, joka korvaa keinotekoisen 12 kuukauden kalenterimme",
       "ogUrl": "https://naturaltime.app/fi/13-kuun-spiraali/"
     },
     "timeTravel": {
-      "title": "Aikamatkailu",
-      "speedSelector": "Matkanopeus",
-      "resetButton": "Nollaa",
-      "exitButton": "Poistu aikamatkailusta",
-      "speeds": [
-        {
-          "label": "1 päivä"
-        },
-        {
-          "label": "1 viikko"
-        },
-        {
-          "label": "1 kuu"
-        }
-      ]
-    },
-    "tutorial": {
-      "startButton": "Aloita opastus",
-      "skipButton": "Ohita opastus",
-      "tutorialStep": "Opastus",
-      "configureButton": "Määritä",
-      "skipWelcomeButton": "Ohita"
-    },
-    "menu": {
-      "settings": "Asetukset",
-      "locationPicker": "Valitse sijainti",
-      "viewMode": {
-        "spiralTitle": "Näytä spiraalina",
-        "verticalTitle": "Näytä pystysuunnassa"
-      },
-      "understanding": "Ymmärtäminen",
-      "startTutorial": "Aloita opastus",
-      "faq": "Usein kysytyt kysymykset",
-      "specialMode": "Erikoistila",
-      "timeTravel": "Aikamatkailu"
+      "title": "Aikamatkailu"
     }
   },
   "faq": {
@@ -447,10 +325,6 @@
   },
   "locationPicker": {
     "title": "Valitse sijainti",
-    "nameLabel": {
-      "new": "Anna tälle sijainnille nimi",
-      "edit": "Muokkaa sijainnin nimeä"
-    },
     "optional": "(Valinnainen)",
     "validate": "Vahvista",
     "clickMap": "Napsauta karttaa valitaksesi sijainnin",
@@ -477,26 +351,12 @@
     "explanation": "Luonnollinen Aika tarvitsee sijainnin seuratakseen auringon sijaintia tarkasti.",
     "searchPlaceholder": "Etsi paikkaa"
   },
-  "moon": {
-    "title": {
-      "moon": "Kuu #{number}",
-      "rainbowDay": "Sateenkaaripäivä",
-      "rainbowDays": "Sateenkaaripäivät"
-    },
-    "dayTooltip": {
-      "naturalTime": "Luonnollinen Aika => {date}",
-      "artificialTime": "Keinotekoinen Aika => {date}"
-    }
-  },
   "display": {
     "year": "Vuosi",
     "moon": "Kuu",
     "day": "Päivä",
     "rainbow": "Sateenkaaripäivä",
     "dateFormat": "fi-FI"
-  },
-  "youtubePlayer": {
-    "thumbnail": "Ymmärrä Luonnollinen Aika 10 minuutissa"
   },
   "notFound": {
     "title": "404",
@@ -505,16 +365,10 @@
   },
   "update": {
     "title": "Sovellus päivitetty!",
-    "v2_4": "🌍 Luonnollinen Aika -sovellus puhuu nyt 12 kieltä! Saksa, italia, venäjä, kreikka, kiina, japani ja portugali (Brasilia) liittyvät seikkailuun.",
-    "v2_5": "⌚ Luonnollinen Aika on nyt Pebble-älykellossasi! Lataa kellotaulu Pebblestä.",
-    "v2_6": "🧭 Uusi tee se itse -tila: rakenna oma luonnollinen aurinkokellosi auringon, auringonnousun, auringonlaskun ja viiksien kulmien avulla.",
-    "v2_7": "✨ Täysin uusi etusivu esittelee luonnollisen kellon ja 13 kuun spiraalin sekä kokonaan uudistetun UKK-osion.",
-    "v2_5_cta": "Lataa Pebblestä",
-    "v2_5_url": "https://apps.repebble.com/ec836faa1fdf48b294e94560"
+    "v2_7": "✨ Täysin uusi etusivu esittelee luonnollisen kellon ja 13 kuun spiraalin sekä kokonaan uudistetun UKK-osion."
   },
   "common": {
     "loading": "Ladataan…",
-    "confirmReset": "Haluatko varmasti poistaa kaikki tallennetut tiedot?",
-    "selectLanguage": "Valitse kieli"
+    "confirmReset": "Haluatko varmasti poistaa kaikki tallennetut tiedot?"
   }
 }
