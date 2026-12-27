@@ -1,6 +1,12 @@
 import { NaturalDate } from "natural-time-js";
 
-let now = new NaturalDate(new Date().setUTCHours(12,0,0,0), 0);
+// The tutorial is told on the present year, at noon. Its last rainbow day waits for a year that has two.
+const DAY = 86400000;
+const now = new NaturalDate(new Date().setUTCHours(12, 0, 0, 0), 0);
+const noon = (day, year = now) => new Date(year.yearStart + (day - 0.5) * DAY); // of the nth day of the year
+const at = (moon, day) => noon((moon - 1) * 28 + day);
+let long = now;
+while (long.yearDuration < 366) long = new NaturalDate(long.yearStart + (long.yearDuration + 10) * DAY, 0);
 
 export const spiralSkins = {
   full: {
@@ -13,7 +19,7 @@ export const spiralSkins = {
     },
     welcome: {
       context: {
-        currentTime: new Date(1356091200000),
+        currentTime: new Date(1651758000000), // 010)05)22: days lived, days to come, and a moon in colours
         latitude: 42.42,
         longitude: 0,
       },
@@ -25,9 +31,21 @@ export const spiralSkins = {
       showAnimation: false,
     },
     tutorial: [
+      { // the whole year, before it is taken apart
+        context: {
+          currentTime: now.unixTime,
+          latitude: 42.42,
+          longitude: 0,
+        },
+        titleTextKey: "tutorials.spiral.intro.title",
+        descriptionTextKey: "tutorials.spiral.welcome.description",
+        animationSpeed: 0.4,
+        showDaysNumber: true,
+        showDisplay: true,
+      },
       {
         context: {
-          currentTime: new Date(1326974400000),
+          currentTime: at(1, 28),
           latitude: 42.42,
           longitude: 0,
         },
@@ -39,7 +57,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1325160000000 + 28 * 86400000),
+          currentTime: at(2, 7),
           latitude: 42.42,
           longitude: 0,
         },
@@ -52,7 +70,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1325160000000 + 86400000 * 29),
+          currentTime: at(2, 8),
           latitude: 42.42,
           longitude: 0,
         },
@@ -65,7 +83,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1325160000000 + 86400000 * 35),
+          currentTime: at(2, 14),
           latitude: 42.42,
           longitude: 0,
         },
@@ -78,7 +96,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1325764800000 + 28 * 86400000),
+          currentTime: at(2, 14),
           latitude: 42.42,
           longitude: 0,
         },
@@ -90,7 +108,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1329480000000 + 60 * 86400000),
+          currentTime: at(5, 5),
           latitude: 42.42,
           longitude: 0,
         },
@@ -102,7 +120,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1349697600000),
+          currentTime: at(11, 11),
           latitude: 42.42,
           longitude: 0,
         },
@@ -114,7 +132,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356004800000),
+          currentTime: at(13, 28),
           latitude: 42.42,
           longitude: 0,
         },
@@ -126,7 +144,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356004800000 + 86400000),
+          currentTime: noon(365),
           latitude: 42.42,
           longitude: 0,
         },
@@ -139,7 +157,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356004800000 + 86400000 * 367),
+          currentTime: noon(366, long),
           latitude: 42.42,
           longitude: 0,
         },
@@ -164,7 +182,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356177600000),
+          currentTime: new Date(Date.UTC(2012, 11, 22, 12)),
           latitude: 42.42,
           longitude: 0,
         },
@@ -176,7 +194,7 @@ export const spiralSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356177600000 + 86400000 * 27),
+          currentTime: at(1, 28),
           latitude: 42.42,
           longitude: 0,
         },

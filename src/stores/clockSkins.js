@@ -1,3 +1,10 @@
+// The tutorial shows an even year: the sun rises and sets right on the moustaches, of 23.331° at this latitude (evenSun in utils/evenSun.js).
+const DEGREE = 240000; // ms
+const SUMMER = Date.UTC(2012, 5, 21), WINTER = Date.UTC(2012, 11, 22), EQUINOX = Date.UTC(2013, 2, 20), MOUSTACHE = 23.331;
+const at = (day, degree) => new Date(day + degree * DEGREE);
+const SUN = 'text-[#FF9838] opacity-60'; // the hand, of the sun on the horizon (utils/clockLight.js): the holes of the moustache are seen through it
+const SHOWN = 'text-nt-yellow-dark'; // the moustache it shows
+
 export const clockSkins = {
   full: {
     default: {
@@ -13,37 +20,30 @@ export const clockSkins = {
       sunDisplay: true,
       dayNightRingDisplay: true,
 
-      dial: 'bg-white shadow-lg',
-      hand: 'text-black',
+      // The inks are set in ClockComponent.vue. The tutorial steps override them with their own.
+      titleOnAxis: true,
+      longitudeDisplay: true,
+
+      dial: '',
+      hand: 'text-[color:var(--dial-ink)]',
+      hub: 'var(--dial-ink)',
       ntzHand: 'text-white',
-      title: 'text-slate-400',
+      title: 'text-[color:var(--dial-engraved)]',
 
-      mustachesEquinox: 'text-slate-400',
-      mustachesSummerSunrise: 'text-slate-400',
-      mustachesWinterSunrise: 'text-slate-400',
-      mustachesWinterSunset: 'text-slate-400',
-      mustachesSummerSunset: 'text-slate-400',
+      mustachesEquinox: 'text-[color:var(--dial-engraved)]',
+      mustachesSummerSunrise: 'text-[color:var(--dial-engraved)]',
+      mustachesWinterSunrise: 'text-[color:var(--dial-engraved)]',
+      mustachesWinterSunset: 'text-[color:var(--dial-engraved)]',
+      mustachesSummerSunset: 'text-[color:var(--dial-engraved)]',
 
-      dotsMultipleOf90: 'bg-slate-800',
-      dotsMultipleOf30: 'bg-slate-300',
-      dotsMultipleOf10: 'bg-slate-300',
+      dotsMultipleOf90: 'text-[color:var(--dial-number)]',
+      dotsMultipleOf30: 'text-[color:var(--dial-soft)]',
+      dotsMultipleOf10: 'text-[color:var(--dial-soft)]',
 
-      numbersMultipleOf90: 'text-slate-800 font-black',
-      numbersMultipleOf30: 'text-slate-400 font-extrabold',
-      numbersMultipleOf10: 'text-slate-300 font-thin',
-      
+      numbersMultipleOf90: 'text-[color:var(--dial-number)] font-bold',
+      numbersMultipleOf30: 'text-[color:var(--dial-faint)] font-semibold',
+
       dayNightRing: 'opacity-100',
-    },
-    simplifiedMode: {
-      dotsDisplay: false,
-      numbersDisplay: false,
-      ntzDisplay: false,
-
-      mustachesEquinox: 'text-slate-400/40',
-      mustachesSummerSunrise: 'text-slate-400/40',
-      mustachesWinterSunrise: 'text-slate-400/40',
-      mustachesWinterSunset: 'text-slate-400/40',
-      mustachesSummerSunset: 'text-slate-400/40',
     },
     diyMode: {
       dotsDisplay: true,
@@ -60,9 +60,9 @@ export const clockSkins = {
       mustachesWinterSunset: 'text-slate-400/70',
       mustachesSummerSunset: 'text-slate-400/70',
 
-      dotsMultipleOf90: 'bg-slate-700/20',
-      dotsMultipleOf30: 'bg-slate-500/15',
-      dotsMultipleOf10: 'bg-slate-500/20',
+      dotsMultipleOf90: 'text-slate-700/20',
+      dotsMultipleOf30: 'text-slate-500/15',
+      dotsMultipleOf10: 'text-slate-500/20',
     },
     welcome: {
       context: {
@@ -78,16 +78,20 @@ export const clockSkins = {
       ntzDisplay: true,
       titleDisplay: true,
       dotsDisplay: true,
-
-      dotsMultipleOf90: 'bg-slate-800',
-      dotsMultipleOf30: 'bg-slate-300',
-      dotsMultipleOf10: 'bg-slate-300',
-
-      numbersMultipleOf90: 'text-slate-800 font-black',
-      numbersMultipleOf30: 'text-slate-200 font-extrabold',
-      numbersMultipleOf10: 'text-white font-thin',
     },
     tutorial: [
+      { // the whole clock, before it is taken apart
+        context: {
+          currentTime: new Date(1356085600000),
+          latitude: 42.42,
+          longitude: 0,
+        },
+        titleTextKey: 'tutorials.clock.intro.title',
+        descriptionTextKey: 'tutorials.clock.welcome.description',
+        animationSpeed: .8,
+        titleOnAxis: true,
+        handDisplay: true,
+      },
       {
         context: {
           currentTime: new Date(1356085600000),
@@ -141,12 +145,11 @@ export const clockSkins = {
         ntzDisplay: false,
         sunDisplay: false,
         dayNightRingDisplay: false,
-        numbersMultipleOf90: 'text-black font-black',
-        numbersMultipleOf30: 'text-gray-300 font-extrabold',
-        numbersMultipleOf10: 'text-white font-thin',
-        dotsMultipleOf90: 'bg-black',
-        dotsMultipleOf30: 'bg-slate-300',
-        dotsMultipleOf10: 'bg-slate-300',
+        numbersMultipleOf90: 'text-[color:var(--dial-number)] font-bold',
+        numbersMultipleOf30: 'text-[color:var(--dial-soft)] font-semibold',
+        dotsMultipleOf90: 'text-[color:var(--dial-number)]',
+        dotsMultipleOf30: 'text-[color:var(--dial-soft)]',
+        dotsMultipleOf10: 'text-[color:var(--dial-soft)]',
       },
       {
         context: {
@@ -165,13 +168,11 @@ export const clockSkins = {
         ntzDisplay: false,
         sunDisplay: true,
         dayNightRingDisplay: false,
-        numbersMultipleOf90: 'text-black font-black',
-        numbersMultipleOf30: 'text-white font-extrabold',
-        numbersMultipleOf10: 'text-white font-thin',
-        dotsMultipleOf90: 'bg-black',
-        dotsMultipleOf30: 'bg-slate-200',
-        dotsMultipleOf10: 'bg-slate-100',
-        hand: 'text-slate-800',
+        numbersMultipleOf90: 'text-[color:var(--dial-number)] font-bold',
+        numbersMultipleOf30: 'opacity-0',
+        dotsMultipleOf90: 'text-[color:var(--dial-number)]',
+        dotsMultipleOf30: 'opacity-0',
+        dotsMultipleOf10: 'opacity-0',
       },
       {
         context: {
@@ -190,17 +191,15 @@ export const clockSkins = {
         ntzDisplay: false,
         sunDisplay: true,
         dayNightRingDisplay: false,
-        numbersMultipleOf90: 'text-black font-black',
-        numbersMultipleOf30: 'text-white font-extrabold',
-        numbersMultipleOf10: 'text-white font-thin',
-        dotsMultipleOf90: 'bg-black',
-        dotsMultipleOf30: 'bg-slate-200',
-        dotsMultipleOf10: 'bg-slate-100',
-        hand: 'text-slate-800',
+        numbersMultipleOf90: 'text-[color:var(--dial-number)] font-bold',
+        numbersMultipleOf30: 'opacity-0',
+        dotsMultipleOf90: 'text-[color:var(--dial-number)]',
+        dotsMultipleOf30: 'opacity-0',
+        dotsMultipleOf10: 'opacity-0',
       },
       {
         context: {
-          currentTime: new Date(1340252400000),
+          currentTime: at(SUMMER, 90 - MOUSTACHE),
           latitude: 42.42,
           longitude: 0,
         },
@@ -216,15 +215,15 @@ export const clockSkins = {
         sunDisplay: false,
         dayNightRingDisplay: false,
         handDisplay: false,
-        mustachesEquinox: 'text-black',
-        mustachesSummerSunrise: 'text-black',
-        mustachesWinterSunrise: 'text-black',
-        mustachesWinterSunset: 'text-black',
-        mustachesSummerSunset: 'text-black',
+        mustachesEquinox: 'text-[color:var(--dial-ink)]',
+        mustachesSummerSunrise: 'text-[color:var(--dial-ink)]',
+        mustachesWinterSunrise: 'text-[color:var(--dial-ink)]',
+        mustachesWinterSunset: 'text-[color:var(--dial-ink)]',
+        mustachesSummerSunset: 'text-[color:var(--dial-ink)]',
       },
       {
         context: {
-          currentTime: new Date(1340252760000),
+          currentTime: at(SUMMER, 90 - MOUSTACHE),
           latitude: 42.42,
           longitude: 0,
         },
@@ -238,16 +237,17 @@ export const clockSkins = {
         ntzDisplay: false,
         sunDisplay: true,
         dayNightRingDisplay: true,
-        hand: 'text-nt-yellow-dark',
-        mustachesEquinox: 'text-slate-200',
-        mustachesWinterSunrise: 'text-slate-200',
-        mustachesSummerSunrise: 'text-nt-yellow-dark',
-        mustachesSummerSunset: 'text-nt-yellow-dark',
-        mustachesWinterSunset: 'text-slate-200',
+        hand: SUN,
+        hub: '#FF9838',
+        mustachesEquinox: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesWinterSunrise: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesSummerSunrise: SHOWN,
+        mustachesSummerSunset: SHOWN,
+        mustachesWinterSunset: 'text-[color:var(--dial-engraved)] opacity-30',
       },
       {
         context: {
-          currentTime: new Date(1340307120000),
+          currentTime: at(SUMMER, 270 + MOUSTACHE),
           latitude: 42.42,
           longitude: 0,
         },
@@ -261,16 +261,17 @@ export const clockSkins = {
         ntzDisplay: false,
         sunDisplay: true,
         dayNightRingDisplay: true,
-        hand: 'text-nt-yellow-dark',
-        mustachesEquinox: 'text-slate-200',
-        mustachesWinterSunrise: 'text-slate-200',
-        mustachesSummerSunrise: 'text-nt-yellow-dark',
-        mustachesSummerSunset: 'text-nt-yellow-dark',
-        mustachesWinterSunset: 'text-slate-200',
+        hand: SUN,
+        hub: '#FF9838',
+        mustachesEquinox: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesWinterSunrise: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesSummerSunrise: SHOWN,
+        mustachesSummerSunset: SHOWN,
+        mustachesWinterSunset: 'text-[color:var(--dial-engraved)] opacity-30',
       },
       {
         context: {
-          currentTime: new Date(1356161760000),
+          currentTime: at(WINTER, 90 + MOUSTACHE),
           latitude: 42.42,
           longitude: 0,
         },
@@ -284,16 +285,17 @@ export const clockSkins = {
         ntzDisplay: false,
         sunDisplay: true,
         dayNightRingDisplay: true,
-        hand: 'text-nt-yellow-dark',
-        mustachesEquinox: 'text-slate-200',
-        mustachesSummerSunrise: 'text-slate-200',
-        mustachesWinterSunrise: 'text-nt-yellow-dark',
-        mustachesWinterSunset: 'text-nt-yellow-dark',
-        mustachesSummerSunset: 'text-slate-200',
+        hand: SUN,
+        hub: '#FF9838',
+        mustachesEquinox: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesSummerSunrise: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesWinterSunrise: SHOWN,
+        mustachesWinterSunset: SHOWN,
+        mustachesSummerSunset: 'text-[color:var(--dial-engraved)] opacity-30',
       },
       {
         context: {
-          currentTime: new Date(1356193440000),
+          currentTime: at(WINTER, 270 - MOUSTACHE),
           latitude: 42.42,
           longitude: 0,
         },
@@ -307,38 +309,39 @@ export const clockSkins = {
         ntzDisplay: false,
         sunDisplay: true,
         dayNightRingDisplay: true,
-        hand: 'text-nt-yellow-dark',
-        mustachesEquinox: 'text-slate-200',
-        mustachesSummerSunrise: 'text-slate-200',
-        mustachesWinterSunrise: 'text-nt-yellow-dark',
-        mustachesWinterSunset: 'text-nt-yellow-dark',
-        mustachesSummerSunset: 'text-slate-200',
+        hand: SUN,
+        hub: '#FF9838',
+        mustachesEquinox: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesSummerSunrise: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesWinterSunrise: SHOWN,
+        mustachesWinterSunset: SHOWN,
+        mustachesSummerSunset: 'text-[color:var(--dial-engraved)] opacity-30',
       },
       {
         context: {
-          currentTime: new Date(1332331200000),
+          currentTime: at(EQUINOX, 180),
           latitude: 42.42,
           longitude: 0,
         },
         titleTextKey: 'tutorials.clock.step11.title',
         descriptionTextKey: 'tutorials.clock.step11.description',
-        animationSpeed: .8,
-        handDisplay: false,
+        animationSpeed: 3.4, // through the night, to the spring
+        handDisplay: true,
         dotsDisplay: false,
         numbersDisplay: false,
         moonDisplay: false,
         ntzDisplay: false,
-        sunDisplay: false,
+        sunDisplay: true,
         dayNightRingDisplay: true,
-        mustachesEquinox: 'text-nt-yellow-dark',
-        mustachesWinterSunrise: 'text-slate-400',
-        mustachesSummerSunrise: 'text-slate-400',
-        mustachesSummerSunset: 'text-slate-400',
-        mustachesWinterSunset: 'text-slate-400',
+        mustachesEquinox: 'text-[color:var(--dial-ink)]',
+        mustachesWinterSunrise: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesSummerSunrise: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesSummerSunset: 'text-[color:var(--dial-engraved)] opacity-30',
+        mustachesWinterSunset: 'text-[color:var(--dial-engraved)] opacity-30',
       },
       {
         context: {
-          currentTime: new Date(1332331200000 + 1000 * 4 * 60 * 42),
+          currentTime: at(EQUINOX, 222),
           latitude: 42.42,
           longitude: 0,
         },
@@ -356,7 +359,7 @@ export const clockSkins = {
       },
       {
         context: {
-          currentTime: new Date(1332331200000 + 1000 * 4 * 60 * 42),
+          currentTime: at(EQUINOX, 222),
           latitude: 42.42,
           longitude: 0,
         },
@@ -374,12 +377,13 @@ export const clockSkins = {
       },
       {
         context: {
-          currentTime: new Date(1332331200000 + 1000 * 4 * 60 * 42),
+          currentTime: at(EQUINOX, 222),
           latitude: 42.42,
           longitude: 0,
         },
         titleTextKey: 'tutorials.clock.step14.title',
         descriptionTextKey: 'tutorials.clock.step14.description',
+        titleOnAxis: true,
         animationSpeed: 2,
         mustachesDisplay: true,
         handDisplay: true,
@@ -392,18 +396,19 @@ export const clockSkins = {
       },
       {
         context: {
-          currentTime: new Date(1332331200000),
+          currentTime: at(EQUINOX, 180),
           latitude: 42.42,
           longitude: 0,
         },
         titleTextKey: 'tutorials.clock.end.title',
         descriptionTextKey: 'tutorials.clock.end.description',
+        titleOnAxis: true,
         dotsDisplay: true,
         handDisplay: true,
         numbersDisplay: true,
         moonDisplay: false,
         sunDisplay: true,
       }
-    ]
+    ].map(step => ({ titleOnAxis: false, longitudeDisplay: false, ...step })) // the steps show one thing at a time
   }
 }
