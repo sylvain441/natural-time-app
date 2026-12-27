@@ -1,12 +1,13 @@
 <template>
-	<div class="z-10 h-min-screen relative">
+	<div class="z-10 h-min-screen relative" :class="{ 'has-bar': hasBar }">
 		<router-view v-slot="{ Component }">
-			<transition name="fade" mode="out-in">
+			<transition name="fade" mode="out-in" @enter="pageEntered">
 				<component :is="Component"></component>
 			</transition>
 		</router-view>
+		<NavBar :away="!hasBar" />
     <!-- Global Language Picker listener without trigger (only when not on welcome page) -->
-    <LanguageSwitcher v-if="!isWelcomePage" :renderTrigger="false" :listenForOpenEvent="true" />
+    <LanguageSwitcher v-if="!isWelcomePage" :render-trigger="false" />
 		
 		<!-- Notification container -->
 		<div id="notification-container"></div>
@@ -15,10 +16,13 @@
 
 <script setup>
 import { useRoute } from 'vue-router';
-import { onMounted, onUnmounted, computed } from 'vue';
+import { onMounted, onUnmounted, computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { languageService } from './i18n/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue';
+import NavBar from '@/components/NavBar.vue';
+import { pageEntered } from '@/router/scroll';
+import { clearStorage } from '@/utils/optOut';
 import { useContextStore } from '@/stores/contextStore';
 import { useConfigStore } from '@/stores/configStore';
 
@@ -30,6 +34,15 @@ const isWelcomePage = computed(() => {
   const routeName = route.name;
   return routeName && routeName.toString().startsWith('welcome');
 });
+
+// One rule for the bar: the page is all there is when it asks for an answer. The first screen of the home is a poster with its own two doors:
+// the bar comes as one starts to read, or with one who has been in an app, and stays.
+const configStore = useConfigStore(), contextStore = useContextStore();
+const isApp = computed(() => /^(time|13moons|privacy)-/.test(String(route.name)));
+const isMet = ref(false);
+watch(isApp, app => { if (app) isMet.value = true; }, { immediate: true });
+const meet = () => { if (isWelcomePage.value && window.scrollY > window.innerHeight * 0.35) isMet.value = true; };
+const hasBar = computed(() => (isApp.value || (isWelcomePage.value && isMet.value && !route.query.tutorial)) && !configStore.asksForAnswer && !contextStore.routeLocationChanged);
 
 // During SSG, use language service to determine language from route path
 if (import.meta.env.SSR) {
@@ -63,8 +76,6 @@ onMounted(() => {
         // Reset stores BEFORE clearing localStorage to prevent pinia-plugin-persistedstate
         // from re-saving old in-memory values between localStorage.clear() and the page reload
         // (the 2400ms timer triggers state changes that cause pinia persist to re-write)
-        const contextStore = useContextStore();
-        const configStore = useConfigStore();
         contextStore.$patch({
           storedLatitude: null,
           storedLongitude: null,
@@ -82,15 +93,17 @@ onMounted(() => {
           clockTutorialCurrentStep: 0,
           spiralTutorialCurrentStep: 0,
         });
-        localStorage.clear();
+        clearStorage();
         window.location.reload();
       }
     }
   };
   window.addEventListener('keydown', keydownHandler);
+  window.addEventListener('scroll', meet, { passive: true });
 });
 
 onUnmounted(() => {
+  window.removeEventListener('scroll', meet);
   if (keydownHandler) window.removeEventListener('keydown', keydownHandler);
 });
 </script>
@@ -122,14 +135,6 @@ onUnmounted(() => {
 	--color-dark-5: theme('colors.sky.900 / 75%');
 	--color-dark-6: theme('colors.indigo.900 / 75%');
 	--color-dark-7: theme('colors.violet.900 / 75%');
-}
-
-@font-face {
-	font-family: 'DM Serif Display';
-	src: url('@/assets/fonts/DMSerifDisplay-Regular.ttf') format('truetype');
-	font-weight: normal;
-	font-style: normal;
-	font-display: swap;
 }
 
 .fade-enter-active, .fade-leave-active{

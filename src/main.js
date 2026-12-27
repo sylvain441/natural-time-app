@@ -1,6 +1,7 @@
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router/router'
+import { scrollBehavior } from './router/scroll'
 import i18n from './i18n/i18n'
 import { languageService, preloadLocaleAssets, ensureLocaleMessages } from './i18n/i18n'
 import { DEFAULT_LANGUAGE } from './i18n/config'
@@ -18,6 +19,7 @@ export const createApp = ViteSSG(
   {
     base: '/',
     routes: router.options.routes,
+    scrollBehavior,
   },
   async ({ app, router, initialState, head }) => {
 

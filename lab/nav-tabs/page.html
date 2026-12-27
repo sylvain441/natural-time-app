@@ -1,0 +1,246 @@
+<!-- description: Navigation on trial: the real pages in a frame, the burger and the gear hidden, a floating bar of tabs over them. Options in the address, set by index.html. Nothing here is used by the app. -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navigation, essai</title>
+<style>
+@font-face { font-family: Poppins; font-weight: 500; src: url('/node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 600; src: url('/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2') format('woff2'); }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: #ece6da; }
+iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* One matter, two lights: it takes the ink of the page it lies on. The tint alone keeps the ink readable whatever passes behind. */
+:root {
+	--safe: env(safe-area-inset-bottom, 0px);
+	--foot: max(12px, calc(var(--safe) - 12px)); /* above the home indicator, not above its whole zone */
+	--ink: #14262e; --glass: rgb(255 255 255 / .68); --edge: rgb(255 255 255 / .75); --on: rgb(20 38 46 / .11);
+	--drop: 0 1px 1px rgb(20 38 46 / .1), 0 5px 14px rgb(20 38 46 / .16);
+}
+:root.home { --glass: rgb(255 253 248 / .88); } /* the long page goes from cream to black under it */
+:root.night { --ink: #eef2f3; --glass: rgb(38 50 62 / .66); --edge: rgb(255 255 255 / .16); --on: rgb(255 255 255 / .15); --drop: 0 5px 14px rgb(0 0 0 / .35); }
+
+@media (max-width: 359px) { nav { gap: 6px !important; } }
+nav {
+	position: fixed; z-index: 2; left: 0; right: 0; bottom: var(--foot);
+	display: flex; justify-content: center; gap: 10px;
+	font: 500 11px/1 Poppins, system-ui, sans-serif; color: var(--ink);
+	pointer-events: none;
+	transition: transform .35s cubic-bezier(.32,.72,.3,1), margin .4s cubic-bezier(.32,.72,.3,1), opacity .25s, color .4s;
+}
+nav.away { transform: translateY(calc(100% + var(--foot) + 8px)); opacity: 0; }
+nav.away * { pointer-events: none !important; }
+
+.tabs, .apart, .sheet {
+	background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge), var(--drop);
+	-webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+	pointer-events: auto; transition: background .4s;
+}
+.tabs { display: flex; padding: 4px; border-radius: 99px; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: clamp(56px, 17.4vw, 72px); height: 48px; border-radius: 99px; opacity: .72; transition: background .25s, opacity .25s; }
+.tab svg { width: 24px; height: 24px; }
+.tab[aria-current] { background: var(--on); opacity: 1; }
+.tab:hover { opacity: 1; }
+.apart { width: 56px; height: 56px; border-radius: 99px; display: grid; place-items: center; }
+.apart svg { width: 24px; height: 24px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* What is set, and what is asked: opened from its button */
+.sheet {
+	--glass: rgb(250 248 242 / .94);
+	position: fixed; z-index: 3; width: min(320px, calc(100vw - 24px)); padding: 8px; border-radius: 22px; color: #14262e;
+	font: 500 15px/1.2 Poppins, system-ui, sans-serif;
+	transform-origin: var(--from, 85% 100%); transition: transform .22s cubic-bezier(.32,.72,.3,1), opacity .18s;
+}
+.night .sheet { --glass: rgb(30 40 51 / .94); color: #eef2f3; }
+.sheet[hidden] { display: block; opacity: 0; transform: scale(.94); pointer-events: none; visibility: hidden; transition: transform .22s, opacity .18s, visibility 0s .22s; }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; border-radius: 14px; text-align: left; }
+.row:hover { background: var(--on); }
+.row svg { flex: none; width: 22px; height: 22px; }
+.row span:nth-child(2) { flex: 1; }
+.row small { font-size: 13px; opacity: .65; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet hr { border: 0; height: 1px; margin: 4px 12px; background: currentColor; opacity: .12; }
+#veil { position: fixed; inset: 0; z-index: 1; }
+
+/* A phone lying down: its height is precious, its sides are empty. The bar stands on the left. */
+@media (max-height: 520px) and (orientation: landscape) {
+	nav { left: max(10px, env(safe-area-inset-left)); right: auto; top: 0; bottom: 0; flex-direction: column; align-items: center; }
+	nav.away { transform: translateX(-120%); }
+	.tabs { flex-direction: column; border-radius: 30px; }
+	.tab { width: 52px; height: 52px; border-radius: 26px; font-size: 10px; }
+	.apart { width: 52px; height: 52px; }
+}
+
+/* The other way for a wide window: at the top, on the line of the place, where the burger and the gear were */
+@media (min-width: 900px) and (min-height: 521px) {
+	.top nav { top: 14px; bottom: auto; left: 16px; right: 16px; justify-content: space-between; font-size: 13px; }
+	.top nav.away { transform: translateY(-80px); }
+	.top .tab { flex-direction: row; gap: 8px; width: auto; height: 38px; padding: 0 16px 0 12px; }
+	.top .apart { width: 46px; height: 46px; }
+	.paper.top .tabs, .paper.top .apart { border-radius: 16px; }
+	.paper.top .tab { border-radius: 12px; }
+}
+
+/* The home indicator of an iPhone, drawn by index.html's request */
+#indicator { position: fixed; z-index: 9; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -70px; border-radius: 9px; background: var(--ink); pointer-events: none; }
+/* PAPER: the matter of the site, glass is left to the iOS app. The card of time travel and the plate of the 13 moons: same corner, same small lamp at the upper right.
+   At night it takes the tone of the dial, which dims too. The current tab is pressed in, as a day on the plate. */
+:root.paper { --ink: #14262e; --glass: #f6f2e8; --edge: transparent; --on: rgb(20 38 46 / .09); --drop: -1px 2px 2px rgb(20 38 46 / .26), -4px 8px 14px rgb(20 38 46 / .17); }
+:root.paper.night { --ink: #14262e; --glass: var(--dial, #cfc8ba); --on: rgb(20 38 46 / .13); --drop: -1px 2px 2px rgb(0 0 0 / .5); }
+.paper :is(.tabs, .apart, .sheet) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.paper .sheet { --glass: #f6f2e8; color: #14262e; }
+.paper .tabs, .paper .apart { border-radius: 20px; }
+.paper .tab { border-radius: 16px; }
+.paper .tab[aria-current] { box-shadow: inset -1px 2px 2px rgb(20 38 46 / .16); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<iframe id="page" title="Natural Time"></iframe>
+<div id="veil" hidden></div>
+<div class="sheet" id="sheet" role="menu" hidden></div>
+<nav id="nav"></nav>
+<script type="module">
+import { getLocalizedPath, getLocalizedRouteName } from '/src/i18n/config.js';
+
+const q = new URLSearchParams(location.search), root = document.documentElement;
+const safe = +(q.get('safe') ?? 0);
+root.classList.toggle('paper', q.get('matter') !== 'glass');
+if (safe) { root.style.setProperty('--safe', `${safe}px`); document.body.insertAdjacentHTML('beforeend', '<i id="indicator"></i>'); }
+root.classList.toggle('top', q.get('wide') === 'top');
+const nav = document.getElementById('nav'), sheet = document.getElementById('sheet'), veil = document.getElementById('veil'), frame = document.getElementById('page');
+
+const WORDS = {
+	fr: { welcome: 'Accueil', time: 'Horloge', '13moons': '13 lunes', settings: 'Réglages', place: 'Lieu', none: 'à choisir', language: 'Langue', tutorial: 'Tutoriel', faq: 'FAQ' },
+	en: { welcome: 'Home', time: 'Clock', '13moons': '13 moons', settings: 'Settings', place: 'Place', none: 'to choose', language: 'Language', tutorial: 'Tutorial', faq: 'FAQ' },
+};
+
+// ICONS: 24 a side, one stroke of 1.6. The clock and the moons are those of the iOS tab bar (TabIcons.swift): the plain dial, the spiral of 13 blocks and its ring.
+const svg = inner => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const blocks = [[0,0],[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1],[1,1]].map(([x, y]) => `<rect x="${(12 + (x - 1.5) * 6 - 2.2).toFixed(2)}" y="${(12 + (y - 1.5) * 4.8 - 1.7).toFixed(2)}" width="4.4" height="3.4" rx=".9"/>`).join('');
+const ICONS = {
+	welcome: svg('<path d="M3.6 11.2 12 4l8.4 7.2M5.8 9.6V20h12.4V9.6"/>'),
+	time: svg('<circle cx="12" cy="12" r="9.4" stroke-width="1.3"/><path d="M12 12 7.4 6.5" stroke-width="1.9"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>'),
+	'13moons': svg(`<g fill="currentColor" stroke="none">${blocks}</g><circle cx="15" cy="9.6" r="1.4" stroke-width="1.1"/>`),
+	settings: svg('<path d="M4 7.5h7M17 7.5h3M4 16.5h3M13 16.5h7"/><circle cx="14" cy="7.5" r="2.6"/><circle cx="10" cy="16.5" r="2.6"/>'),
+	place: svg('<path d="M12 21s6.5-6.1 6.5-11.2A6.5 6.5 0 0 0 5.5 9.8C5.5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/>'),
+	language: svg('<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c5 5.2 5 12.4 0 17.6M12 3.2c-5 5.2-5 12.4 0 17.6"/>'),
+	tutorial: svg('<path d="M8 5.2v13.6L18.8 12Z"/>'),
+	faq: svg('<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.250c-.8.4-1.2.9-1.2 1.75M12 16.5v.01"/>'),
+};
+
+// THE PAGE IN THE FRAME, driven by its own router and stores
+const vue = () => frame.contentDocument?.querySelector('#app')?.__vue_app__?.config.globalProperties;
+const state = () => vue()?.$pinia?.state.value;
+const go = (name, extra) => vue().$router.push({ name: getLocalizedRouteName(name, lang), ...extra });
+let lang = 'fr', page = q.get('page') ?? 'welcome', drawn = '', reading = false, met = q.get('arrival') === 'shown' || page !== 'welcome'; // met: the bar has come once, it does not leave any more
+
+const FAMILY = `
+	.burger, [aria-label="${'Ouvrir les réglages'}"], [aria-label="Open settings"] { display: none !important; }
+	/* The room of the bar: the page ends above it, its sky does not */
+	#day-view .sky, #moons-view .sky { top: -9rem; bottom: -9rem; }
+	#day-view .fixed.z-10.inset-0 { height: calc(100% - var(--bar)); }
+	#moons-view > .relative.h-dvh { height: calc(100dvh - var(--bar)); }
+	#day-view [class*="bottom-4"], #moons-view [class*="bottom-4"] { bottom: calc(1rem + var(--bar)); }
+	#FAQ .faq-page { padding-top: 5.5rem; } /* its title clears the news, and the bar when it is at the top */
+	html.wide-top #FAQ .faq-page { padding-top: 8.5rem; }
+	html.met .home-switcher { opacity: 0; pointer-events: none; }
+	.home-switcher { transition: opacity .3s; }
+	.home-page footer { padding-bottom: calc(var(--bar) + 1rem); }
+	html.lying #moons-view .calendar { left: 4.6rem; }
+	html.wide-top .place { left: 24rem; right: 24rem; }
+`;
+frame.addEventListener('load', () => {
+	const d = frame.contentDocument;
+	d.head.insertAdjacentHTML('beforeend', `<style>${FAMILY}</style>`);
+	// The first screen of the home is a poster with its own two doors: the bar comes as one starts to read, and stays
+	frame.contentWindow.addEventListener('scroll', () => { if (page === 'welcome' && frame.contentWindow.scrollY > innerHeight * .35) met = true; }, { passive: true });
+	d.addEventListener('pointerdown', () => open(false));
+});
+frame.src = `/${q.get('lang') ?? 'fr'}/${page === 'welcome' ? '' : getLocalizedPath(page, q.get('lang') ?? 'fr')}`;
+
+// THE BAR
+const open = yes => { sheet.hidden = veil.hidden = !yes; if (yes) { fill(); place(); } };
+function place() {
+	const b = nav.querySelector(`.apart`).getBoundingClientRect(), w = sheet.offsetWidth, h = sheet.offsetHeight;
+	const lying = b.left < 80, x = lying ? b.right + 12 : Math.max(12, Math.min(innerWidth - w - 12, b.right - w + 4)), below = b.top < innerHeight / 3;
+	sheet.style.left = `${x}px`;
+	sheet.style.top = `${lying ? Math.max(8, b.bottom - h) : below ? b.bottom + 12 : b.top - h - 14}px`;
+	sheet.style.setProperty('--from', `${b.left + b.width / 2 - x}px ${below ? '0%' : '100%'}`);
+}
+function draw() {
+	const t = WORDS[lang] ?? WORDS.en;
+	const tab = (id, icon = id) => `<button class="tab" ${id === (reading ? 'faq' : page) ? 'aria-current="page"' : ''} data-do="${id}">${ICONS[icon]}<span>${t[id]}</span></button>`;
+	nav.innerHTML = `<div class="tabs">${tab('welcome')}${tab('time')}${tab('13moons')}${tab('faq')}</div><button class="apart" data-do="settings" aria-label="${t.settings}" title="${t.settings}">${ICONS.settings}</button>`;
+}
+// As the gear was, less the questions, which have their tab
+function fill() {
+	const t = WORDS[lang] ?? WORDS.en, s = state()?.context;
+	const row = (id, value = '') => `<button class="row" role="menuitem" data-do="${id}">${ICONS[id]}<span>${t[id]}</span><small>${value}</small></button>`;
+	sheet.innerHTML = `${row('place', s?.storedLocation || t.none)}${row('language', new Intl.DisplayNames([lang], { type: 'language' }).of(lang))}<hr>${row('tutorial')}`;
+}
+const DO = {
+	welcome: () => page === 'welcome' ? frame.contentWindow.scrollTo({ top: 0, behavior: 'smooth' }) : go('welcome'),
+	time: () => go('time'),
+	'13moons': () => go('13moons'),
+	settings: () => open(sheet.hidden),
+	place: async () => { if (page === 'welcome') await go('time'); state().appConfig[page === '13moons' ? 'spiralActivePanel' : 'clockActivePanel'] = 'locationPicker'; },
+	language: () => frame.contentWindow.dispatchEvent(new frame.contentWindow.CustomEvent('open-language-picker')),
+	tutorial: () => page === 'welcome' ? frame.contentDocument.querySelector('.hero-copy__main').click() : state().appConfig[page === '13moons' ? 'spiralTutorialMode' : 'clockTutorialMode'] = true,
+	// The questions are the end of the home: from there one slides to them, from elsewhere one lands on them
+	faq: async () => {
+		const near = page === 'welcome', until = Date.now() + 4000;
+		met = true;
+		if (!near) await go('welcome', { hash: '#FAQ' });
+		const look = () => { const el = frame.contentDocument.querySelector('#FAQ .faq-question') && frame.contentDocument.getElementById('FAQ'); if (el) el.scrollIntoView({ behavior: near ? 'smooth' : 'instant' }); else if (Date.now() < until) setTimeout(look, 40); };
+		look();
+	},
+};
+for (const box of [nav, sheet]) box.addEventListener('click', event => {
+	const what = event.target.closest('[data-do]')?.dataset.do;
+	if (!what) return;
+	if (what !== 'settings') open(false);
+	DO[what]();
+});
+veil.addEventListener('pointerdown', () => open(false));
+addEventListener('keydown', event => { if (event.key === 'Escape') open(false); });
+
+// WHAT THE PAGE IS DOING, read ten times a second: enough for a trial
+setInterval(() => {
+	const g = vue(), route = g?.$router?.currentRoute.value, config = state()?.appConfig;
+	if (!route?.name || !config) return;
+	const [, base, code] = String(route.name).match(/^(welcome|time|13moons)-(.+)$/) ?? [, page, lang];
+	if (base !== 'welcome') met = true; // who comes back from the clock keeps the way
+	page = window.current = base; lang = code; // index.html comes back to the same page when a choice changes
+	const faq = page === 'welcome' && frame.contentDocument.getElementById('FAQ')?.getBoundingClientRect(); // the tab lights up when they are what is read
+	reading = Boolean(faq) && faq.top < innerHeight / 2 && faq.bottom > innerHeight / 2;
+	const key = [page, lang, reading].join();
+	if (key !== drawn) { drawn = key; draw(); }
+
+	// One rule: when the page asks for an answer (tutorial, place, language), the bar goes. The way out is then the page's own.
+	const d = frame.contentDocument, asked = config.clockTutorialMode || config.spiralTutorialMode || config.clockActivePanel || config.spiralActivePanel || route.query.tutorial || d.querySelector('[role=dialog]');
+	const away = Boolean(asked) || !met;
+	nav.classList.toggle('away', away);
+	if (away) open(false);
+
+	const lying = innerHeight <= 520 && innerWidth > innerHeight, top = root.classList.contains('top') && innerWidth >= 900 && !lying;
+	d.documentElement.classList.toggle('met', met); // the language goes with the bar once it is there
+	const foot = Math.max(12, safe - 12);
+	d.documentElement.style.setProperty('--bar', asked || lying || top ? '0px' : `${foot + 56 + 8}px`);
+	d.documentElement.classList.toggle('lying', lying && !asked);
+	d.documentElement.classList.toggle('wide-top', top && !asked);
+	nav.style.marginTop = top && d.querySelector('.announcement__bar.is-in') ? '48px' : ''; // under the news of the home page, as the flag was
+	root.classList.toggle('home', page === 'welcome');
+
+	// The ink of the page says whether it is night under the bar
+	const ink = page === 'time' && d.querySelector('#day-view') && frame.contentWindow.getComputedStyle(d.querySelector('#day-view')).getPropertyValue('--ink-bottom');
+	const probe = ink && ink.match(/#([0-9a-f]{2})/i) ? parseInt(RegExp.$1, 16) : ink ? +(ink.match(/[\d.]+/)?.[0] ?? 0) : 0;
+	root.classList.toggle('night', probe > 128);
+	if (page === 'time') root.style.setProperty('--dial', frame.contentWindow.getComputedStyle(d.querySelector('#day-view') ?? d.body).getPropertyValue('--dial-face') || '#cfc8ba');
+}, 100);
+</script>
+</body>
+</html>

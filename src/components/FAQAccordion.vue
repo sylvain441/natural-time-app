@@ -1,22 +1,25 @@
 <template>
 
-  <div id="FAQ" class="faq-sheet">
-    <PaperTexture class="faq-grain" :opacity="0.5" :seed="311" :scale="0.12" :fiber="0.04" :contrast="0.2" :roughness="0.45" />
+  <div id="FAQ" class="faq-sheet" :class="{ 'is-chapter': chapter }">
+    <PaperTexture v-if="!chapter" class="faq-grain" :opacity="0.2" :seed="311" :scale="0.12" :fiber="0.04" :contrast="0.2" :roughness="0.45" />
     <div class="faq-page" ref="faqRef">
 
-      <h2 class="faq-masthead">{{ $t('faq.title') }}</h2>
-      <p class="faq-deck">{{ $t('faq.subtitle') }}</p>
-      <div v-if="faqHtml" v-html="filteredFaq"></div>
+      <template v-if="!chapter">
+        <h2 class="faq-masthead">{{ $t('faq.title') }}</h2>
+        <p class="faq-deck">{{ $t('faq.subtitle') }}</p>
+      </template>
+      <div v-if="shownHtml" v-html="shownHtml"></div>
       <div v-else class="faq-loading">{{ $t('common.loading') }}</div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, watch, nextTick, onServerPrefetch } from 'vue';
+import { computed, ref, onMounted, onUnmounted, watch, nextTick, onServerPrefetch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { loadFaqHtmlForLocale } from '@/i18n/faq/faqLoader';
 import PaperTexture from '@/components/PaperTexture.vue';
+import { count } from '@/utils/count';
 import '@fontsource/playfair-display/400.css';
 import '@fontsource/playfair-display/900.css';
 import '@fontsource/poppins/400.css';
@@ -25,16 +28,13 @@ import '@fontsource/poppins/500.css';
 const faqRef = ref(null);
 const observer = ref(null);
 
-const props = defineProps({
-  categories: {
-    type: Array,
-    default: () => []
-  }
-});
-
+const props = defineProps({ chapter: { type: Number, default: 0 } }); // one of them alone, for the side panel: 2 the clock, 3 the 13 moons
 const { locale, t } = useI18n();
 
 const faqHtml = ref('');
+
+// Each chapter starts at its title
+const shownHtml = computed(() => props.chapter ? faqHtml.value.split(/(?=<h3[ >])/).filter(part => part.startsWith('<h3'))[props.chapter - 1] ?? '' : faqHtml.value);
 
 let answerSeq = 0;
 
@@ -44,39 +44,13 @@ async function refreshFaq() {
 
 onServerPrefetch(refreshFaq);
 
-const filteredFaq = computed(() => {
-  const content = faqHtml.value || '';
-
-  if (props.categories.length === 0) {
-    return content;
-  }
-
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(content, 'text/html');
-  const categories = doc.querySelectorAll('h3');
-
-  categories.forEach((category, index) => {
-    if (!props.categories.includes(index + 1)) {
-      let nextElement = category.nextElementSibling;
-      while (nextElement && nextElement.tagName !== 'H3') {
-        const toRemove = nextElement;
-        nextElement = nextElement.nextElementSibling;
-        toRemove.remove();
-      }
-      category.remove();
-    }
-  });
-
-  return doc.body.innerHTML;
-});
-
 const setupAccordion = () => {
   const categories = faqRef.value.querySelectorAll('h3');
 
   if (categories.length === 0) return;
 
   categories.forEach((category, index) => {
-    const categoryId = props.categories.length > 0 ? props.categories[index] : index + 1;
+    const categoryId = props.chapter || index + 1;
     category.classList.add('faq-category');
     category.setAttribute('data-category', categoryId);
     category.id = `FAQ-${categoryId}`;
@@ -107,7 +81,7 @@ const setupAccordion = () => {
       }
     }
 
-    questions.forEach(({ question, answerElements }) => {
+    questions.forEach(({ question, answerElements }, rank) => {
       if (question.dataset.enhanced === 'true') return;
       question.classList.add('faq-question');
 
@@ -133,10 +107,10 @@ const setupAccordion = () => {
         answerWrapper.inert = true;
         const answerBody = document.createElement('div');
         answerBody.classList.add('faq-answer-body');
-        const ruled = document.createElement('div');
-        ruled.classList.add('faq-answer-ruled');
-        answerElements.forEach(el => ruled.appendChild(el));
-        answerBody.appendChild(ruled);
+        const text = document.createElement('div');
+        text.classList.add('faq-answer-text');
+        answerElements.forEach(el => text.appendChild(el));
+        answerBody.appendChild(text);
         answerWrapper.appendChild(answerBody);
 
         question.parentNode.insertBefore(answerWrapper, question.nextSibling);
@@ -148,6 +122,7 @@ const setupAccordion = () => {
           trigger.setAttribute('aria-expanded', String(open));
           answerWrapper.setAttribute('aria-hidden', String(!open));
           answerWrapper.inert = !open;
+          if (open) count('FAQ', 'open', `${categoryId}.${rank + 1}`); // the same in every language
         });
       } else {
         question.classList.add('no-answer');
@@ -167,7 +142,7 @@ onMounted(() => {
   watch(() => locale.value, () => {
     refreshFaq();
   });
-  watch(() => filteredFaq.value, async () => {
+  watch(() => faqHtml.value, async () => {
     await nextTick();
     setupAccordion();
   }, { flush: 'post' });
@@ -199,29 +174,27 @@ onUnmounted(() => {
 
   --faq-line: clamp(1.55rem, 2.5cqi, 1.8rem);
 
-  --faq-paper: #F4EFE0;
-  --faq-paper-top: #F8F4E9;
+  --faq-paper: #EFE9DD; /* the wall of the first screen */
+  --faq-plate: #F6F2E8;
+  --faq-drop: -1px 2px 2px rgb(20 38 46 / 0.2), -4px 8px 14px rgb(20 38 46 / 0.13);
   --faq-ink: #16140F;
   --faq-ink-soft: #3B352A;
   --faq-ink-faint: rgba(22, 20, 15, 0.45);
 
-  --faq-rule: rgba(66, 92, 136, 0.2);
-  --faq-rule-strong: rgba(66, 92, 136, 0.3);
-  --faq-margin-line: rgba(192, 38, 65, 0.4);
+  --faq-rule: rgba(20, 38, 46, 0.12);
+  --faq-rule-strong: rgba(20, 38, 46, 0.2);
 
-  --faq-hl: 255 242 0;
-  --faq-accent: #A8830A;
+  --faq-hl: 243 200 67;
+  --faq-accent: #93700E;
 
   position: relative;
   min-height: 100%;
   overflow: hidden;
   container-type: inline-size;
-  background: linear-gradient(180deg, var(--faq-paper-top) 0%, var(--faq-paper) 22%, #EFE8D6 100%);
+  background: var(--faq-paper);
   color: var(--faq-ink);
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
-
-  box-shadow: inset 0 -14px 26px -20px rgba(0, 0, 0, 0.7);
 }
 
 .faq-grain {
@@ -237,19 +210,28 @@ onUnmounted(() => {
   max-width: 64rem;
   margin: 0 auto;
 
-  padding: clamp(2.5rem, 6cqi, 4.5rem) var(--faq-margin);
-  border-left: 1px solid var(--faq-margin-line);
+  padding: 5.5rem var(--faq-margin) clamp(2.5rem, 6cqi, 4.5rem);
+  @media (min-width: 900px) { padding-top: 7rem; } // under the bar
 }
+
+/* In the side panel the paper and the title are those of the panel */
+#FAQ.is-chapter { min-height: 0; overflow: visible; background: none; }
+#FAQ.is-chapter .faq-page { padding: 0.4rem 1.5rem 2rem; }
+#FAQ.is-chapter .faq-category::before { content: none; }
+/* The questions first: the board would take the whole height before them */
+#FAQ.is-chapter .faq-page > div { display: flex; flex-direction: column; }
+#FAQ.is-chapter .faq-board { order: 1; width: 100%; box-sizing: border-box; }
 
 .faq-loading {
   font-style: italic;
   color: var(--faq-ink-faint);
 }
 
-#FAQ [data-category="1"] { --faq-hl: 182 240 106; --faq-accent: #4C7A1E; }
-#FAQ [data-category="2"] { --faq-hl: 255 242 0;   --faq-accent: #A8830A; }
-#FAQ [data-category="3"] { --faq-hl: 0 242 255;   --faq-accent: #016B6E; }
-#FAQ [data-category="4"] { --faq-hl: 255 128 203; --faq-accent: #C02641; }
+// The colours of the days, in chalk: the yellow of the clock, the cyan of the 13 moons, and two of their neighbours
+#FAQ [data-category="1"] { --faq-hl: 165 208 158; --faq-accent: #3F7A3E; }
+#FAQ [data-category="2"] { --faq-hl: 243 200 67;  --faq-accent: #93700E; }
+#FAQ [data-category="3"] { --faq-hl: 142 208 221; --faq-accent: #1A6577; }
+#FAQ [data-category="4"] { --faq-hl: 200 176 218; --faq-accent: #6B4788; }
 
 @mixin marker($a, $b) {
   background-image: linear-gradient(101deg,
@@ -328,7 +310,9 @@ onUnmounted(() => {
   margin: clamp(1.4rem, 3cqi, 2.1rem) 0 clamp(2.2rem, 5cqi, 3.4rem);
   max-width: min(100%, 46rem);
   padding: clamp(0.85rem, 2.2cqi, 1.35rem) clamp(0.95rem, 2.4cqi, 1.5rem);
-  background: rgba(255, 255, 255, 0.42);
+  background: var(--faq-plate);
+  border-radius: 1.2rem;
+  box-shadow: var(--faq-drop);
   font-size: clamp(0.85rem, 1.45cqi, 0.95rem);
   line-height: 1.45;
   color: var(--faq-ink-soft);
@@ -374,7 +358,7 @@ onUnmounted(() => {
 
 #FAQ .faq-board th:nth-child(2),
 #FAQ .faq-board td:nth-child(2) {
-  background: rgb(var(--faq-hl) / 0.16);
+  background: rgb(var(--faq-hl) / 0.2);
 }
 
 #FAQ .faq-board td {
@@ -510,6 +494,7 @@ onUnmounted(() => {
 }
 
 #FAQ .question-text {
+  text-wrap: pretty;
   @include marker(0.9, 0.72);
   background-size: 0% 100%;
   padding: 0.06em 0.3em;
@@ -525,10 +510,13 @@ onUnmounted(() => {
 #FAQ .faq-sign {
   position: relative;
   flex: 0 0 auto;
-  width: 12px;
-  height: 12px;
+  width: 28px;
+  height: 28px;
   align-self: center;
-  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0.3, 1);
+  border-radius: 50%;
+  background: var(--faq-plate);
+  box-shadow: -1px 1.5px 1.5px rgb(20 38 46 / 0.24), -3px 5px 7px rgb(20 38 46 / 0.12);
+  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0.3, 1), background 0.3s, box-shadow 0.3s;
 
   &::before,
   &::after {
@@ -541,8 +529,11 @@ onUnmounted(() => {
   &::before { width: 12px; height: 1.5px; transition: opacity 0.25s ease; }
   &::after  { width: 1.5px; height: 12px; }
 
+  // Pressed in, in its colour, as a day on the plate of the 13 moons. Turned a quarter, so its shade is too.
   &.rotated {
     transform: rotate(90deg);
+    background: rgb(var(--faq-hl));
+    box-shadow: inset -2px -1.5px 2px rgb(20 38 46 / 0.32);
     &::before { opacity: 0; }
   }
 }
@@ -573,21 +564,12 @@ onUnmounted(() => {
   }
 }
 
-#FAQ .faq-answer-ruled {
+#FAQ .faq-answer-text {
   font-family: "Poppins", system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(0.88rem, 1.4cqi, 0.97rem);
   line-height: var(--faq-line);
   color: var(--faq-ink-soft);
-
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(var(--faq-line) - 1px),
-    var(--faq-rule) calc(var(--faq-line) - 1px),
-    var(--faq-rule) var(--faq-line));
-
-  background-position: 0 calc(var(--faq-line) * 0.68 + 1px);
 
   max-width: min(100%, 62ch);
 

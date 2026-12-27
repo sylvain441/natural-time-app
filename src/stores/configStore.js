@@ -14,7 +14,6 @@ export const useConfigStore = defineStore('appConfig', () => {
   const clockWelcomeMode = ref(true);
   const clockTutorialMode = ref(false);
   const clockTimeTravelMode = ref(false);
-  const clockSimplifiedMode = ref(false);
   const clockDiyMode = ref(false);
 
   const clockTutorialStepsTotal = computed(() => Object.keys(clockSkins.full.tutorial).length - 1);
@@ -29,15 +28,7 @@ export const useConfigStore = defineStore('appConfig', () => {
       ...clockSkins.full.default,
     };
     
-    // Apply simplified mode if needed
-    if (!clockWelcomeMode.value && !clockTutorialMode.value && !clockDiyMode.value && clockSimplifiedMode.value) {
-      skin = {
-        ...skin,
-        ...clockSkins.full.simplifiedMode
-      };
-    }
-
-    // Apply diy mode (mutually exclusive with simplifiedMode by the guard above)
+    // Apply diy mode
     if (!clockWelcomeMode.value && !clockTutorialMode.value && clockDiyMode.value) {
       skin = {
         ...skin,
@@ -90,15 +81,7 @@ export const useConfigStore = defineStore('appConfig', () => {
       ...clockSkins.full.default,
     };
     
-    // Apply simplified mode if needed
-    if (!clockWelcomeMode.value && !clockTutorialMode.value && !clockDiyMode.value && clockSimplifiedMode.value) {
-      skin = {
-        ...skin,
-        ...clockSkins.full.simplifiedMode
-      };
-    }
-
-    // Apply diy mode (mutually exclusive with simplifiedMode by the guard above)
+    // Apply diy mode
     if (!clockWelcomeMode.value && !clockTutorialMode.value && clockDiyMode.value) {
       skin = {
         ...skin,
@@ -138,11 +121,10 @@ export const useConfigStore = defineStore('appConfig', () => {
   const spiralWelcomeMode = ref(true);
   const spiralTutorialMode = ref(false);
   const spiralTimeTravelMode = ref(false);
-  const spiralVerticalMode = ref(false);
   const spiralTutorialStepsTotal = computed(() => Object.keys(spiralSkins.full.tutorial).length - 1);
   const spiralTutorialCurrentStep = ref(0);
   
-	const spiralActivePanel = ref(null); // Can be 'locationPicker', or 'faq'
+	const spiralActivePanel = ref(null);
 
   const spiralShowTitle = ref(true);
 
@@ -245,6 +227,9 @@ export const useConfigStore = defineStore('appConfig', () => {
   const hemisphereNotificationDismissed = ref(false);
   const hemisphereNotificationDismissedAt = ref(null);
 
+  // A tutorial, a panel, the DIY mode: each has its own way out, the bar of the site leaves. Not from the tutorial of a first visit: it is the page itself, and one may want to go elsewhere
+  const asksForAnswer = computed(() => Boolean((clockTutorialMode.value && !clockWelcomeMode.value) || clockDiyMode.value || clockActivePanel.value || (spiralTutorialMode.value && !spiralWelcomeMode.value) || spiralActivePanel.value));
+
   // Function to clear navigation state when changing routes
   const clearNavigationState = () => {
     clockTimeTravelMode.value = false;
@@ -265,7 +250,6 @@ export const useConfigStore = defineStore('appConfig', () => {
     clockTutorialStepsTotal,
     clockTutorialCurrentStep,
     clockActivePanel,
-    clockSimplifiedMode,
     spiralWelcomeMode,
     spiralTutorialMode,
     spiralTimeTravelMode,
@@ -273,13 +257,13 @@ export const useConfigStore = defineStore('appConfig', () => {
     spiralTutorialCurrentStep,
     spiralActivePanel,
     spiralShowTitle,
-    spiralVerticalMode,
     clockSkin,
     spiralSkin,
     getTranslatedClockSkin,
     getTranslatedSpiralSkin,
     hemisphereNotificationDismissed,
     hemisphereNotificationDismissedAt,
+    asksForAnswer,
     clearNavigationState,
   };
 }, {

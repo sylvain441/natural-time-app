@@ -7,7 +7,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        title: ['DM Serif Display', 'sans-serif'],
+        title: ['"Playfair Display"', 'Georgia', 'serif'],
       },
       colors: {
         'nt-yellow': {
