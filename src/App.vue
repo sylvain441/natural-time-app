@@ -1,7 +1,7 @@
 <template>
 	<div class="z-10 h-min-screen relative" :class="{ 'has-bar': hasBar }">
 		<router-view v-slot="{ Component }">
-			<transition name="fade" mode="out-in" @enter="pageEntered">
+			<transition name="fade" mode="out-in" @enter="enter">
 				<component :is="Component"></component>
 			</transition>
 		</router-view>
@@ -22,11 +22,13 @@ import LanguageSwitcher from '@/components/LanguageSwitcher.vue';
 import NavBar from '@/components/NavBar.vue';
 import SiteNotes from '@/components/SiteNotes.vue';
 import { pageEntered } from '@/router/scroll';
+import { leaveLight } from '@/composables/useBarLight';
 import { clearStorage } from '@/utils/optOut';
 import { useContextStore } from '@/stores/contextStore';
 import { useConfigStore } from '@/stores/configStore';
 
 const route = useRoute();
+const enter = () => { leaveLight(); pageEntered(); };
 const { locale, t } = useI18n();
 
 // Check if we're on the welcome page
