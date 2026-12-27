@@ -10,7 +10,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useContextStore } from '@/stores/contextStore';
 import HeroCopy from '@/components/HeroCopy.vue';
@@ -20,7 +20,7 @@ import { TUTORIAL } from '@/composables/useTutorial';
 import { smoothstep } from '@/utils/color';
 import { lettersOf, placeSun } from '@/utils/heroPlace';
 
-const props = defineProps({ asleep: { type: Boolean, default: false } }); // the tutorial is open, over it
+const props = defineProps({ asleep: { type: Boolean, default: false } }); // still, to be photographed (SocialCard.vue)
 const { locale } = useI18n();
 const contextStore = useContextStore();
 
@@ -56,7 +56,7 @@ function compose() {
 }
 
 function render() {
-  heroEl.value.classList.toggle('is-night', scene.value.draw({ angle }) < -0.05);
+  heroEl.value.classList.toggle('is-night', scene.value.draw(angle) < -0.05);
 }
 
 function step(now) {
@@ -72,8 +72,6 @@ function play() {
   if (!moving || !onScreen || props.asleep) return;
   frame = requestAnimationFrame((now) => { last = now; step(now); });
 }
-
-watch(() => props.asleep, play);
 
 onMounted(() => {
   moving = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;

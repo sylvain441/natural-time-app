@@ -5,8 +5,7 @@
       <LanguageSwitcher />
     </div>
 
-    <NaturalClockHero :asleep="telling" />
-    <Transition name="tell"><TutorialHeroLab v-if="telling" @quit="router.replace({ query: {} })" /></Transition>
+    <NaturalClockHero />
 
     <ClockIntroduction />
 
@@ -30,19 +29,12 @@ import ProjectStatement from '@/components/ProjectStatement.vue';
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue';
 import NaturalClockHero from '@/components/NaturalClockHero.vue';
 import SpiralHero from '@/components/SpiralHero.vue';
-import { computed, defineAsyncComponent } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
 import { useHead } from '@unhead/vue';
 import { socialImage } from '@/utils/socialImage';
 import SiteFooter from '@/components/SiteFooter.vue';
 import { useI18n } from 'vue-i18n';
 
 const { t, locale } = useI18n();
-
-// The new tutorial opens over the hero, on its very image. On trial: in French and on the dev server only.
-const route = useRoute(), router = useRouter();
-const TutorialHeroLab = import.meta.env.DEV ? defineAsyncComponent(() => import('@/components/TutorialHeroLab.vue')) : null;
-const telling = computed(() => import.meta.env.DEV && locale.value === 'fr' && Boolean(route.query.tutorial));
 
 useHead({
   title: t('welcome.meta.title'),
@@ -58,10 +50,6 @@ useHead({
 </script>
 
 <style scoped>
-/* Both draw the same wall: only the words are seen to change. */
-.tell-enter-active, .tell-leave-active { transition: opacity .45s; }
-.tell-enter-from, .tell-leave-to { opacity: 0; }
-
 /* In the place of the button of the bar, which takes over as one reads */
 .home-switcher { position: fixed; z-index: 50; top: 1rem; right: max(1rem, env(safe-area-inset-right, 0px)); }
 .home-switcher:has(.veil) { z-index: 60; } /* its sheet goes over a note, its button does not */
