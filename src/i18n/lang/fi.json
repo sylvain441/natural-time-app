@@ -56,9 +56,7 @@
       "handWord": "vain yksi viisari",
       "dialWord": "360°:n kellotaulu",
       "sunWord": "auringon",
-      "referenceWord": "yleismaailmalliseksi vertailukohdaksi",
-      "video": { "label": "Katso esittely", "offline": "Video palaa näkyviin heti, kun olet taas verkossa." },
-      "links": { "clock": "Käynnistä kello", "faq": "Usein kysytyt kysymykset" }
+      "referenceWord": "yleismaailmalliseksi vertailukohdaksi"
     },
     "turn": { "line1": "Luonnollinen Aika on enemmän kuin kello.", "line2": "Se on myös \"{spiral}\".", "spiral": "kalenteri" },
     "topbar": {

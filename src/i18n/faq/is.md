@@ -63,7 +63,7 @@ Hver einstaklingur sem tekur upp þessa nýju tímaskynjun leggur sitt af mörku
 | Einn heill hringur á skífunni | 360°, einu sinni á dag | 12 klukkustundir, farnar tvisvar á dag |
 | Kína, 5 200 km frá austri til vesturs | 62° milli jaðranna tveggja | eitt einasta tímabelti |
 | Skiptin yfir á vetrartíma | ekkert gerist | klukkan 3 að nóttu er hún 2 |
-| Að mæla sér mót við einhvern fjarri | 210° NTZ, hornið auk viðmiðunarlengdarbaugs | 14, auk tímabeltis, auk sumar- eða vetrartíma |
+| Að mæla sér mót við einhvern fjarri | 210° NTZ, hornið auk viðmiðunar&shy;lengdarbaugs | 14, auk tímabeltis, auk sumar- eða vetrartíma |
 
 <figcaption>Náttúrulega úrið mælir aðeins eitt: hversu langt sólin er komin, yfir staðnum þar sem þú stendur.</figcaption>
 </figure>
