@@ -27,9 +27,9 @@
             location.replace(new URL(own.href).pathname + location.search + location.hash);
           }
           const place = kept('contextStore'), isBack = (second || first === 'startpwa' && place.storedLatitude) && kept('appConfig')[isMoons ? 'spiralWelcomeMode' : 'clockWelcomeMode'] === false;
-          const hour = (Date.now() / 36e5 + (place.storedLongitude || 0) / 15 + 24) % 24; // near enough: the app knows better
+          const degree = (Date.now() / 24e4 + (place.storedLongitude || 0)) % 360, [sunrise, sunset] = place.storedSun || [0, 360]; // 1° is 240 000 ms. The sun is that of the last visit (contextStore.js)
           page.toggle('is-back', Boolean(isBack));
-          page.toggle('is-dark', Boolean(isBack) && (hour < 6 || hour > 18.5));
+          page.toggle('is-dark', Boolean(isBack) && (degree < sunrise || degree > sunset));
         } catch {}
       }
     </script>

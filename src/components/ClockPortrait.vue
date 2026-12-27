@@ -10,7 +10,7 @@
 </template>
 
 <script setup>
-import { NaturalDate, NaturalSunAltitude, NaturalSunEvents, NaturalMoonPosition, NaturalMoonEvents, MustachesRange } from 'natural-time-js';
+import { NaturalDate, NaturalSunPosition, NaturalSunEvents, NaturalMoonPosition, NaturalMoonEvents, MustachesRange } from 'natural-time-js';
 import ClockComponent from '@/components/ClockComponent.vue';
 import { clockVariables } from '@/utils/clockLight';
 
@@ -23,7 +23,7 @@ const LATITUDE = 45, LONGITUDE = 30, MOMENT = new Date(Date.UTC(2026, 2, 27, 12,
 const naturalDate = new NaturalDate(MOMENT, LONGITUDE);
 const context = {
   naturalDate,
-  sun: { ...NaturalSunAltitude(naturalDate, LATITUDE), ...NaturalSunEvents(naturalDate, LATITUDE) },
+  sun: { ...NaturalSunPosition(naturalDate, LATITUDE), ...NaturalSunEvents(naturalDate, LATITUDE) },
   moon: { ...NaturalMoonPosition(naturalDate, LATITUDE), ...NaturalMoonEvents(naturalDate, LATITUDE) },
   mustaches: MustachesRange(naturalDate, LATITUDE),
   hemisphere: 1,

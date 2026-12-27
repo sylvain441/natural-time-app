@@ -23,25 +23,11 @@ function ramp(stops, value) {
   return stops[stops.length - 1][1];
 }
 
-// natural-time-js stops counting at the horizon; twilight comes from its events, -12 being its night.
-export function sunElevation({ naturalDate, sun }) {
-  const time = naturalDate.time;
-  const polarNight = sun.sunrise === sun.sunset;
-  const horizon = polarNight ? sun.highestAltitude : 0;
-  if (!polarNight && time >= sun.sunrise && time <= sun.sunset) return sun.altitude;
-  const evening = time > sun.sunset;
-  const edge = evening ? sun.sunset : sun.sunrise;
-  const night = evening ? sun.nightStart : sun.nightEnd;
-  const since = Math.abs(time - edge), twilight = Math.abs(night - edge);
-  if (since < twilight) return interpolateNumber(horizon, -12, since / twilight);
-  return Math.max(-18, -12 - (since - twilight) * 0.3);
-}
-
 /** @param {boolean} hasMoon false when the moon is not shown */
 export function clockVariables(context, hasMoon = true) {
   const { naturalDate, sun, moon, mustaches, hemisphere } = context;
   const { time, longitude } = naturalDate;
-  const elevation = sunElevation(context);
+  const { elevation } = sun;
   const moonAngle = time - moon.phase;
   const moonUp = hasMoon ? smoothstep(0, 8, moon.altitude) : 0;
   const moonFullness = (1 - Math.cos(moon.phase * RADIANS)) / 2;

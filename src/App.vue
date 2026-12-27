@@ -86,6 +86,7 @@ onMounted(() => {
           storedLongitude: null,
           storedLocation: '',
           enableGeolocation: false,
+          storedSun: null,
           geolocationNotificationDismissedAt: null,
         });
         configStore.$patch({

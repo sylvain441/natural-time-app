@@ -1,5 +1,6 @@
 import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
+import { NaturalDate, NaturalSunEvents } from 'natural-time-js'
 import i18n from '../i18n/i18n'
 import { clearStorage } from '../utils/optOut'
 
@@ -8,6 +9,7 @@ export const useContextStore = defineStore('context', () => {
   const storedLatitude = ref(null)
   const storedLongitude = ref(null)
   const storedLocation = ref('')
+  const storedSun = ref(null) // [sunrise, sunset] there on the last visit: index.html reads it, to open on a dark wall at night
 
   const routeLatitude = ref(null)
   const routeLongitude = ref(null)
@@ -52,12 +54,16 @@ export const useContextStore = defineStore('context', () => {
     if (initDone.value) return
 
     currentTime.value = Date.now()
-    timer.value = setInterval(() => currentTime.value = Date.now(), 2400);
-    
+    if (!import.meta.env.SSR) timer.value = setInterval(() => currentTime.value = Date.now(), 2400); // 0.01°. Made in advance, a page has no present, and the build would wait for it
     tempLatitude.value = routeLatitude.value ?? storedLatitude.value;
     tempLongitude.value = routeLongitude.value ?? storedLongitude.value;
     tempLocation.value = routeLocation.value || storedLocation.value;
 
+    watch([storedLatitude, storedLongitude], ([north, east]) => {
+      if (north == null || east == null) { storedSun.value = null; return }
+      const { sunrise, sunset } = NaturalSunEvents(new NaturalDate(currentTime.value, east), north)
+      storedSun.value = [sunrise, sunset].map(Math.round)
+    }, { immediate: true })
 
     initDone.value = true
     if (enableGeolocation.value) followPlace()
@@ -314,6 +320,7 @@ export const useContextStore = defineStore('context', () => {
     storedLatitude,
     storedLongitude,
     storedLocation,
+    storedSun,
 
     routeLatitude,
     routeLongitude,
@@ -359,6 +366,7 @@ export const useContextStore = defineStore('context', () => {
       'storedLatitude', 
       'storedLongitude', 
       'storedLocation', 
+      'storedSun',
       'enableGeolocation', 
       'geolocationNotificationDismissedAt',
     ]

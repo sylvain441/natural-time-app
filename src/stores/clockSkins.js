@@ -1,6 +1,7 @@
 // The tutorial shows an even year: the sun rises and sets right on the moustaches, of 23.331° at this latitude (evenSun in utils/evenSun.js).
 const DEGREE = 240000; // ms
 const SUMMER = Date.UTC(2012, 5, 21), WINTER = Date.UTC(2012, 11, 22), EQUINOX = Date.UTC(2013, 2, 20), MOUSTACHE = 23.331;
+const FIRST = Date.UTC(2012, 11, 21); // the day the years begin
 const at = (day, degree) => new Date(day + degree * DEGREE);
 const SUN = 'text-[#FF9838] opacity-60'; // the hand, of the sun on the horizon (utils/clockLight.js): the holes of the moustache are seen through it
 const SHOWN = 'text-nt-yellow-dark'; // the moustache it shows
@@ -66,7 +67,7 @@ export const clockSkins = {
     },
     welcome: {
       context: {
-        currentTime: new Date(new Date().setUTCHours(10, 0, 0, 0)),
+        currentTime: at(new Date().setUTCHours(0, 0, 0, 0), 150),
         latitude: 42.42,
         longitude: 0,
       },
@@ -82,7 +83,7 @@ export const clockSkins = {
     tutorial: [
       { // the whole clock, before it is taken apart
         context: {
-          currentTime: new Date(1356085600000),
+          currentTime: at(FIRST, 156.667),
           latitude: 42.42,
           longitude: 0,
         },
@@ -94,7 +95,7 @@ export const clockSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356085600000),
+          currentTime: at(FIRST, 156.667),
           latitude: 42.42,
           longitude: 0,
         },
@@ -112,7 +113,7 @@ export const clockSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356085600000 + 1000*60*60*1),
+          currentTime: at(FIRST, 171.667),
           latitude: 42.42,
           longitude: 0,
         },
@@ -130,7 +131,7 @@ export const clockSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356099900000),
+          currentTime: at(FIRST, 216.25),
           latitude: 42.42,
           longitude: 0,
         },
@@ -153,7 +154,7 @@ export const clockSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356091200000),
+          currentTime: at(FIRST, 180),
           latitude: 42.42,
           longitude: 0,
         },
@@ -176,7 +177,7 @@ export const clockSkins = {
       },
       {
         context: {
-          currentTime: new Date(1356134399000),
+          currentTime: at(FIRST, 359.99),
           latitude: 42.42,
           longitude: 0,
         },

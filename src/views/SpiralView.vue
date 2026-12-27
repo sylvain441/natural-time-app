@@ -35,9 +35,8 @@ import { ref, computed, defineAsyncComponent, onMounted, watch } from 'vue';
 import { useHead } from '@unhead/vue';
 import { socialImage } from '@/utils/socialImage';
 import { storeToRefs } from 'pinia'
-import { NaturalDate, NaturalSunAltitude, NaturalSunEvents } from 'natural-time-js';
+import { NaturalDate, NaturalSunPosition } from 'natural-time-js';
 import { useBarLight } from '@/composables/useBarLight';
-import { sunElevation } from '@/utils/clockLight';
 import { mixHexColors, smoothstep } from '@/utils/color';
 import { trialHour } from '@/utils/trials';
 import { DARK_INK, hourWall, plateLight } from '@/utils/hourWall';
@@ -128,7 +127,7 @@ const context = computed(() => {
 const light = computed(() => {
 	const { naturalDate: shown } = context.value, north = latitude.value;
 	const naturalDate = trialHour.value === null ? shown : new NaturalDate(shown.nadir + trialHour.value / 360 * DAY, shown.longitude);
-	const elevation = isGuided.value && trialHour.value === null ? 60 : sunElevation({ naturalDate, sun: { ...NaturalSunAltitude(naturalDate, north), ...NaturalSunEvents(naturalDate, north) } });
+	const elevation = isGuided.value && trialHour.value === null ? 60 : NaturalSunPosition(naturalDate, north).elevation;
 	const { light, top, middle, bottom, inks } = hourWall(elevation, 'moons'), dim = 1 - 0.13 * (1 - smoothstep(-12, 4, elevation));
 	const from = isGuided.value && trialHour.value === null ? undefined : plateLight(elevation, naturalDate.time, context.value.hemisphere);
 	return { wall: light, top, middle, bottom, dim, from, time: from ? naturalDate.time : undefined, inks: Object.fromEntries(Object.entries(inks).map(([place, ink]) => [place, ink === DARK_INK ? '#14262E' : ink])) };

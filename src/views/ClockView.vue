@@ -63,11 +63,10 @@ import { useHead } from '@unhead/vue';
 import { socialImage } from '@/utils/socialImage';
 import { useRoute, useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia'
-import { NaturalDate } from 'natural-time-js';
-import { NaturalSunAltitude, NaturalSunEvents, NaturalMoonPosition, NaturalMoonEvents, MustachesRange } from 'natural-time-js';
+import { NaturalDate, NaturalSunPosition, NaturalSunEvents, NaturalMoonPosition, NaturalMoonEvents, MustachesRange } from 'natural-time-js';
 import { useI18n } from 'vue-i18n'
 import { evenSun } from '@/utils/evenSun';
-import { clockVariables, sunElevation } from '@/utils/clockLight';
+import { clockVariables } from '@/utils/clockLight';
 import { DARK_INK, hourWall } from '@/utils/hourWall';
 import { useBarLight } from '@/composables/useBarLight';
 import { usePlaceRefresh } from '@/composables/usePlaceRefresh';
@@ -137,7 +136,7 @@ const context = computed(() => {
 
 	// Compute Sun data
 	let sun = {
-		...NaturalSunAltitude(naturalDate, theLatitude),
+		...NaturalSunPosition(naturalDate, theLatitude),
 		...NaturalSunEvents(naturalDate, theLatitude)
 	};
 
@@ -197,7 +196,7 @@ const wayColors = computed(() => {
 	const isDark = variables.value['--ink-bottom'] !== DARK_INK;
 	return { '--way-ink': 'var(--ink-bottom)', '--way-fill': isDark ? '#f0c43f' : DARK_INK, '--way-tone': isDark ? DARK_INK : '#f3c843' };
 });
-useBarLight(() => variables.value['--ink-top'], () => variables.value['--dial-face'], () => hourWall(sunElevation(context.value)));
+useBarLight(() => variables.value['--ink-top'], () => variables.value['--dial-face'], () => hourWall(context.value.sun.elevation));
 const clockSize = ref(0);
 const isSpecialMode = computed(() => clockWelcomeMode.value && !clockActivePanel.value || clockTutorialMode.value || clockDiyMode.value);
 const asksForPlace = computed(() => clockActivePanel.value === AVAILABLE_PANELS.locationPicker && contextStore.tempLongitude === null);

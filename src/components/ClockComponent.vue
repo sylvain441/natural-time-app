@@ -176,7 +176,6 @@ import { useConfigStore } from '@/stores/configStore';
 import { clockSkins } from '@/stores/clockSkins';
 import { storeToRefs } from 'pinia';
 import HourWall from '@/components/HourWall.vue';
-import { sunElevation } from '@/utils/clockLight';
 import { hourWall } from '@/utils/hourWall';
 import HandSVG from '@/assets/clock/hand-default.svg';
 import HandNtzSVG from '@/assets/clock/hand-ntz-default.svg';
@@ -232,7 +231,7 @@ const clockBoxStyle = computed(() => ({
 	minHeight: `${BASESIZE.value}px`,
 }));
 
-const wall = computed(() => hourWall(sunElevation(props.context)));
+const wall = computed(() => hourWall(props.context.sun.elevation));
 const id = useId(); // several clocks on a page: each cuts its own holes
 
 // ENGRAVING, in units of a hundredth of the ring's radius

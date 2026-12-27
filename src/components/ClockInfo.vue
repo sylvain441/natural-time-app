@@ -130,7 +130,7 @@ const slide = event => {
 const drop = () => { if (from === null) return; if (moved) emit('release'); else emit('open'); from = null; };
 const cancel = () => { if (moved) emit('release'); from = null; }; // the system took the finger
 const onKey = event => {
-	const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -15, PageUp: 15 }[event.key];
+	const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -30, PageUp: 30 }[event.key];
 	if (step) emit('turn', step * (event.shiftKey ? 10 : 1));
 	else if (event.key === 'Enter' || event.key === ' ') emit('open');
 	else if (event.key === 'Escape' || event.key === 'Home') emit('now');
