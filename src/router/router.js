@@ -8,6 +8,7 @@ import { AVAILABLE_LANGUAGES, DEFAULT_LANGUAGE, getLocalizedPath, getLocalizedRo
 import WelcomeView from '../views/WelcomeView.vue'
 import ClockView from '../views/ClockView.vue'
 import SpiralView from '../views/SpiralView.vue'
+import PrivacyView from '../views/PrivacyView.vue'
 import NotFoundView from '../views/404.vue'
 
 const firstQueryValue = (value) => Array.isArray(value) ? value[0] : value
@@ -102,8 +103,8 @@ const createLocalizedRoutes = (lang) => [
       if (hasRouteLocation) {
         configStore.clockWelcomeMode = false
       }
-      // Enable tutorial mode if requested via query param
-      if (to.query && (to.query.tutorial === '1' || to.query.tutorial === 1 || to.query.tutorial === true)) {
+      // The tutorial opens if the address asks for it, and by itself on a first visit
+      if (configStore.clockWelcomeMode || to.query?.tutorial === '1') {
         configStore.clockTutorialMode = true
       }
       if (to.query && to.query.mode === 'diy') {
@@ -127,6 +128,7 @@ const createLocalizedRoutes = (lang) => [
   },
   { 
     path: `/${lang}/${getLocalizedPath('13moons', lang)}`, 
+    alias: encodeURI(`/${lang}/${getLocalizedPath('13moons', lang)}`), // the browser gives the í of 13-tungla-spírall encoded, and the router compares it as it comes
     name: getLocalizedRouteName('13moons', lang), 
     component: SpiralView,
     meta: { locale: lang },
@@ -140,12 +142,18 @@ const createLocalizedRoutes = (lang) => [
       if (hasRouteLocation) {
         configStore.spiralWelcomeMode = false
       }
-      // Enable tutorial mode if requested via query param
-      if (to.query && (to.query.tutorial === '1' || to.query.tutorial === 1 || to.query.tutorial === true)) {
+      // The tutorial opens if the address asks for it, and by itself on a first visit
+      if (configStore.spiralWelcomeMode || to.query?.tutorial === '1') {
         configStore.spiralTutorialMode = true
       }
       next()
     }
+  },
+  {
+    path: `/${lang}/${getLocalizedPath('privacy', lang)}`,
+    name: getLocalizedRouteName('privacy', lang),
+    component: PrivacyView,
+    meta: { locale: lang },
   },
 ]
 
@@ -196,6 +204,13 @@ const routes = [
       }
     }
   },
+  // Labo du tutoriel (chapitre 1), hors SSG, français seulement
+  {
+    path: '/lab/tutoriel',
+    name: 'lab-tutorial',
+    component: () => import('../views/TutorialLabView.vue'),
+    meta: { locale: 'fr' },
+  },
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
@@ -237,15 +252,6 @@ router.beforeEach((to, from, next) => {
   
   next();
 })
-
-// Ignore Matomo in dev mode
-if (import.meta.env.PROD) {
-  router.afterEach((to) => {
-    // Track page view in Matomo
-    window._paq?.push(['setCustomUrl', to.fullPath])
-    window._paq?.push(['trackPageView'])
-  })
-}
 
 export { routes }
 export default router

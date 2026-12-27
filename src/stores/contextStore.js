@@ -1,5 +1,7 @@
 import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
+import i18n from '../i18n/i18n'
+import { clearStorage } from '../utils/optOut'
 
 export const useContextStore = defineStore('context', () => {
 
@@ -40,8 +42,8 @@ export const useContextStore = defineStore('context', () => {
   const initDone = ref(false)
 
   const clearLocalStorageAndReload = () => {
-    if (confirm('Es-tu sûr de vouloir effacer toutes les données enregistrées ?')) {
-      localStorage?.clear();
+    if (confirm(i18n.global.t('common.confirmReset'))) {
+      clearStorage();
       window.location.reload();
     }
   }
@@ -212,9 +214,10 @@ export const useContextStore = defineStore('context', () => {
   const newPlaceName = ref(null);
 
   const getPlaceNameFromCoordinates = async () => {
+    const coordinates = `${geolocationLatitude.value.toFixed(2)}°, ${geolocationLongitude.value.toFixed(2)}°`; // a place without a name
     try {
       const response = await fetch(
-        `https://nominatim.openstreetmap.org/reverse?lat=${geolocationLatitude.value}&lon=${geolocationLongitude.value}&format=json&accept-language=fr`
+        `https://nominatim.openstreetmap.org/reverse?lat=${geolocationLatitude.value}&lon=${geolocationLongitude.value}&format=json&accept-language=${i18n.global.locale.value}`
       );
       const data = await response.json();
       
@@ -224,10 +227,10 @@ export const useContextStore = defineStore('context', () => {
                           data.address.village || 
                           data.address.county ||
                           data.address.state ||
-                          'Position inconnue';
+                          coordinates;
     } catch (error) {
       console.warn('Error getting place name:', error);
-      newPlaceName.value = 'Position inconnue';
+      newPlaceName.value = coordinates;
     }
   };
 
@@ -235,7 +238,7 @@ export const useContextStore = defineStore('context', () => {
   const fetchPlaceNameForCoordinates = async (lat, lon) => {
     try {
       const response = await fetch(
-        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=fr`
+        `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=${i18n.global.locale.value}`
       );
       const data = await response.json();
       
