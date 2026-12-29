@@ -375,8 +375,8 @@
     "button": "Back to home"
   },
   "update": {
-    "title": "Application updated!",
-    "v2_8": "The site has a whole new look."
+    "title": "The app has been updated!",
+    "text": "Got a comment, a bug to report, an idea? Once you've had a chance to try it, feel free to drop me a line.\nSylvain"
   },
   "feedback": {
     "title": "Hi, I'm Sylvain",

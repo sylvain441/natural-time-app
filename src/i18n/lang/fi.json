@@ -368,7 +368,7 @@
   },
   "update": {
     "title": "Sovellus päivitetty!",
-    "v2_8": "Sivusto on saanut uuden ilmeen."
+    "text": "Kommentti, bugi tai idea? Kokeile rauhassa ja kirjoita minulle sitten vapaasti.\nSylvain"
   },
   "feedback": {
     "title": "Hei, olen Sylvain",

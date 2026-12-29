@@ -376,7 +376,7 @@
   },
   "update": {
     "title": "Application mise à jour !",
-    "v2_8": "Le site fait peau neuve."
+    "text": "Une remarque, un bug, une idée ? N'hésite pas à m'écrire quand tu auras testé.\nSylvain"
   },
   "feedback": {
     "title": "Salut, c'est Sylvain",

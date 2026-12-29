@@ -326,7 +326,7 @@
   },
   "display": { "year": "Año", "moon": "Luna", "day": "Día", "rainbow": "Día Arcoíris", "dateFormat": "es-419" },
   "notFound": { "title": "404", "message": "¡Ups! Página no encontrada.", "button": "Volver al inicio" },
-  "update": { "title": "¡Aplicación actualizada!", "v2_8": "El sitio estrena nuevo aspecto." },
+  "update": { "title": "¡Aplicación actualizada!", "text": "¿Un comentario, un error, una idea? Cuando la hayas probado, no dudes en escribirme.\nSylvain" },
   "feedback": {
     "title": "Hola, soy Sylvain",
     "text": "Soy el creador del Tiempo Natural y tengo curiosidad por saber cómo ha sido tu experiencia. ¿Cómo lo descubriste? ¿Qué te parece? Me encantaría saber de ti."

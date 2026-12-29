@@ -31,8 +31,7 @@
 				</template>
 
 				<template v-else-if="note === 'updated'">
-					<p v-if="news()">{{ news() }}</p>
-					<div v-if="news('_url')" class="answers"><a class="main" :href="news('_url')" target="_blank" rel="noopener noreferrer" @click="isUpdated = false">{{ news('_cta') }}</a></div>
+					<p>{{ $t('update.text') }}</p>
 					<button type="button" class="leave" aria-label="Close" @click="isUpdated = false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
 				</template>
 			</aside>
@@ -49,14 +48,13 @@ import { useContextStore } from '@/stores/contextStore';
 import { useConfigStore } from '@/stores/configStore';
 import { isUpdated, passing } from '@/utils/notes';
 import { countDay, feedbackAsked, isFeedbackOpen } from '@/utils/feedback';
-import { version } from '../../package.json';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
 
 const MAIL = 'sylvain@biquette.xyz';
 
-const route = useRoute(), router = useRouter(), { t, te } = useI18n();
+const route = useRoute(), router = useRouter(), { t } = useI18n();
 const context = useContextStore(), config = useConfigStore();
 
 const isClock = computed(() => String(route.name).startsWith('time-')), isMoons = computed(() => String(route.name).startsWith('13moons-'));
@@ -94,10 +92,6 @@ watch(note, shown => { if (shown === 'feedback') feedbackAsked(); });
 
 const named = (name, latitude, longitude) => `${name || `${Number(latitude).toFixed(2)}°, ${Number(longitude).toFixed(2)}°`} · ${new NaturalDate(Date.now(), longitude).toLongitudeString()}`;
 
-// What is new in this version, if there is something to say: update.v2_8, and a link to go further
-const NEWS = `update.v${version.split('.').slice(0, 2).join('_')}`;
-const news = (part = '') => te(NEWS + part) ? t(NEWS + part) : '';
-
 const PLACE_QUERY = ['lat', 'latitude', 'lon', 'lng', 'long', 'longitude', 'location', 'place'];
 const answerLink = accepted => {
 	if (accepted) context.acceptRouteLocation(); else context.clearRouteLocation();
@@ -124,7 +118,7 @@ const answerLink = accepted => {
 }
 .note.moons { --tone: #a9dde8; }
 h2 { font-weight: 600; font-size: 0.95rem; line-height: 1.4; text-wrap: balance; }
-p { margin-top: 0.15rem; text-wrap: pretty; }
+p { margin-top: 0.15rem; white-space: pre-line; text-wrap: pretty; }
 :is(button, a) { min-height: 2.75rem; padding: 0.55rem 1.15rem; border-radius: 1.4rem; font-weight: 500; line-height: 1.3; }
 :is(button, a):not(.main):hover { background: rgb(20 38 46 / 0.09); }
 .main { background: var(--ink); color: var(--tone); }

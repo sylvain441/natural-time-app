@@ -311,8 +311,8 @@
   "display": { "year": "Ano", "moon": "Lua", "day": "Dia", "rainbow": "Dia do Arco‑íris", "dateFormat": "pt-BR" },
   "notFound": { "title": "404", "message": "Ops! Página não encontrada.", "button": "Voltar ao início" },
   "update": {
-    "title": "Aplicativo atualizado!",
-    "v2_8": "O site está de cara nova."
+    "title": "O aplicativo foi atualizado!",
+    "text": "Um comentário, um bug, uma ideia? Depois de testar, fique à vontade para me escrever.\nSylvain"
   },
   "feedback": {
     "title": "Oi, eu sou o Sylvain",

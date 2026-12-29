@@ -377,8 +377,8 @@
     "button": "Tilbage til hjem"
   },
   "update": {
-    "title": "Applikation opdateret!",
-    "v2_8": "Sitet har fået et nyt udseende."
+    "title": "Appen er opdateret!",
+    "text": "En kommentar, en fejl, en idé? Skriv endelig til mig, når du har prøvet den.\nSylvain"
   },
   "feedback": {
     "title": "Hej, jeg hedder Sylvain",

@@ -367,8 +367,8 @@
     "button": "Zurück zur Startseite"
   },
   "update": {
-    "title": "App aktualisiert!",
-    "v2_8": "Die Website zeigt sich in neuem Gewand."
+    "title": "Die App wurde aktualisiert!",
+    "text": "Eine Anmerkung, ein Fehler, eine Idee? Schreib mir gern, sobald du sie ausprobiert hast.\nSylvain"
   },
   "feedback": {
     "title": "Hallo, ich bin Sylvain",

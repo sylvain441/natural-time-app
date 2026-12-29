@@ -367,8 +367,8 @@
     "button": "Terug naar home"
   },
   "update": {
-    "title": "Applicatie bijgewerkt!",
-    "v2_8": "De site heeft een nieuwe look."
+    "title": "De app is bijgewerkt!",
+    "text": "Een opmerking, een bug, een idee? Probeer het eerst rustig uit en schrijf me dan gerust.\nSylvain"
   },
   "feedback": {
     "title": "Hoi, ik ben Sylvain",

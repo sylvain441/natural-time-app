@@ -266,7 +266,7 @@
   "notFound": { "title": "404", "message": "哎呀！页面未找到。", "button": "返回主页" },
   "update": {
     "title": "应用已更新！",
-    "v2_8": "网站换上了全新的外观。"
+    "text": "有意见、发现了问题，或者有新想法？试用之后，欢迎随时写信告诉我。\nSylvain"
   },
   "feedback": {
     "title": "你好，我是 Sylvain",

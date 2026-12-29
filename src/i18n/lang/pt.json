@@ -261,8 +261,8 @@
   },
   "notFound": { "title": "404", "message": "Ups! Página não encontrada.", "button": "Voltar ao início" },
   "update": {
-    "title": "Aplicação atualizada!",
-    "v2_8": "O site tem um novo visual."
+    "title": "A aplicação foi atualizada!",
+    "text": "Um comentário, um erro, uma ideia? Depois de a experimentares, escreve-me à vontade.\nSylvain"
   },
   "feedback": {
     "title": "Olá, sou o Sylvain",

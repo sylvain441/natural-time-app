@@ -367,8 +367,8 @@
     "button": "Til baka heim"
   },
   "update": {
-    "title": "Forrit uppfært!",
-    "v2_8": "Vefurinn hefur fengið nýtt útlit."
+    "title": "Appið hefur verið uppfært!",
+    "text": "Athugasemd, villa eða hugmynd? Prófaðu það í rólegheitum og skrifaðu mér svo endilega.\nSylvain"
   },
   "feedback": {
     "title": "Hæ, ég heiti Sylvain",
