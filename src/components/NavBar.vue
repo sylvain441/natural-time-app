@@ -94,12 +94,12 @@ const isTool = computed(() => /^(time|13moons)-/.test(String(route.name))); // t
 const openPanel = panel => { opened.value = ''; config[isMoons.value ? 'spiralActivePanel' : 'clockActivePanel'] = panel; };
 const chooseLanguage = () => { opened.value = ''; window.dispatchEvent(new CustomEvent('open-language-picker')); };
 
-// The installed app has no address to copy. What is shared is the page, never the end of its address, where a place may be written (?lat=…&lng=…)
+// The installed app has no address to copy. From any page it is the home that is shared: whoever receives it is new to all this. In one's own language, for the preview; / would show it in English
 const share = async () => {
 	opened.value = '';
-	const url = `https://naturaltime.app${route.path.replace(/\/?$/, '/')}`;
+	const url = `https://naturaltime.app/${locale.value}/`;
 	try {
-		if (navigator.share) return await navigator.share({ title: t(isMoons.value ? 'spiral.meta.title' : 'clock.meta.title'), url });
+		if (navigator.share) return await navigator.share({ title: t('welcome.meta.title'), url });
 		await navigator.clipboard.writeText(url);
 		say(t('navigation.linkCopied'));
 	} catch (error) { if (error.name !== 'AbortError') console.warn(error); }
