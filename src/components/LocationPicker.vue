@@ -3,7 +3,9 @@
   <div class="picker" :class="viewType" @submit.prevent>
     <p class="why">{{ $t('locationPicker.explanation') }}</p>
 
-    <div v-if="isOnline" id="map-container"><div id="map-canvas"></div></div>
+    <div v-if="isOnline" id="map-container"><div id="map-canvas"></div>
+      <button type="button" class="locate" :class="{ searching: geolocationStatus === 'searching' }" :aria-label="$t('locationPicker.geolocation.recenter')" :title="$t('locationPicker.geolocation.recenter')" @click="locate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.6" /><path d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8" /><circle class="here" cx="12" cy="12" r="3.1" /></svg></button>
+    </div>
     <div v-else class="by-hand">
       <p>{{ $t('locationPicker.offline') }}</p>
       <label><span>{{ $t('locationPicker.latitude') }}</span><input v-model="tempLatitude" type="number" inputmode="decimal" autocomplete="off" placeholder="0" min="-90" max="90"></label>
@@ -18,12 +20,12 @@
     </div>
 
     <div class="around">
-      <label class="switch">
-        <span>{{ geolocationText }}</span>
-        <input v-model="enableGeolocation" type="checkbox" role="switch">
-      </label>
-      <p v-if="enableGeolocation && geolocationStatus === 'success' && positionChanged"><button type="button" class="link" @click="acceptNewGeolocation()">{{ $t('locationPicker.geolocation.recenter') }}</button></p>
-      <p v-else-if="enableGeolocation && geolocationError" class="error">{{ $t(`locationPicker.geolocation.errors.${geolocationError}`) }}
+      <div class="switch">
+        <label for="follow-place">{{ geolocationText }}</label>
+        <button v-if="enableGeolocation && geolocationStatus === 'success' && positionChanged" type="button" class="recenter" @click="acceptNewGeolocation()">{{ $t('locationPicker.geolocation.recenter') }}</button>
+        <input id="follow-place" v-model="enableGeolocation" type="checkbox" role="switch">
+      </div>
+      <p v-if="geolocationError" class="error">{{ $t(`locationPicker.geolocation.errors.${geolocationError}`) }}
         <button v-if="geolocationError !== 'denied'" type="button" class="link" @click="getGeolocation()">{{ $t('locationPicker.geolocation.retry') }}</button>
       </p>
     </div>
@@ -31,7 +33,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick, computed, onUnmounted, watch } from 'vue';
+import { ref, onMounted, nextTick, computed, onUnmounted, toRaw, watch } from 'vue';
 import { useContextStore } from '@/stores/contextStore';
 import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
@@ -333,8 +335,12 @@ const shouldShowForm = computed(() => {
          hasPositionChanged.value;
 });
 
+// Touching the blue dot is choosing it, as the button does
+const isOnBlueDot = pixel => map.value.forEachFeatureAtPixel(pixel, feature => toRaw(feature) === toRaw(geolocationFeature.value), { hitTolerance: 10 });
+
 // Update handleMapClick to track position changes
 const handleMapClick = (event) => {
+  if (isOnBlueDot(event.pixel)) return acceptNewGeolocation();
   const clickedCoord = event.coordinate;
   const lonLat = toLonLat(clickedCoord);
   
@@ -346,18 +352,42 @@ const handleMapClick = (event) => {
   
   tempLatitude.value = parseFloat(lonLat[1]);
   tempLongitude.value = parseFloat(lonLat[0]);
+  nameSoon();
 };
+
+// The name follows the pin, once it rests. It is asked for one place at a time, and dropped if the pin has moved on
+let resting = 0;
+const nameSoon = () => {
+  clearTimeout(resting);
+  const north = tempLatitude.value, east = tempLongitude.value;
+  resting = setTimeout(async () => {
+    const name = await contextStore.fetchPlaceNameForCoordinates(north, east);
+    if (name && north === tempLatitude.value && east === tempLongitude.value) tempLocation.value = name;
+  }, 600);
+};
+onUnmounted(() => clearTimeout(resting));
 
 const acceptNewGeolocation = () => {
   tempLatitude.value = geolocationLatitude.value;
   tempLongitude.value = geolocationLongitude.value;
   tempLocation.value = '';
+  nameSoon();
   const newCoordinates = fromLonLat([tempLongitude.value, tempLatitude.value]);
   if (view.value) {
     view.value.setCenter(newCoordinates);
     view.value.setZoom(12);
   }
 }
+
+// The pin comes to where one is, as soon as it is known: the name of the place takes longer. The first time, the browser asks for its permission
+let isAsked = false;
+const locate = async () => {
+  if (geolocationLatitude.value != null) return acceptNewGeolocation();
+  isAsked = true;
+  await getGeolocation();
+  isAsked = false;
+};
+watch(geolocationLatitude, north => { if (isAsked && north != null) nextTick(acceptNewGeolocation); });
 
 // Update the geolocationCoordinates computed property
 const geolocationCoordinates = computed(() => {
@@ -536,13 +566,10 @@ const updateGeolocationMarker = () => {
     geolocationFeature.value = new Feature({
       geometry: new Point(geolocationCoordinates.value)
     });
-    geolocationFeature.value.setStyle(new Style({
-      image: new Circle({
-        radius: 6,
-        fill: new Fill({ color: 'blue' }),
-        stroke: new Stroke({ color: 'white', width: 2 })
-      })
-    }));
+    geolocationFeature.value.setStyle([
+      new Style({ image: new Circle({ radius: 17, fill: new Fill({ color: 'rgba(38, 111, 232, 0.2)' }) }) }),
+      new Style({ image: new Circle({ radius: 7.5, fill: new Fill({ color: '#266fe8' }), stroke: new Stroke({ color: 'white', width: 3 }) }) })
+    ]);
     vectorSource.value.addFeature(geolocationFeature.value);
   }
 };
@@ -653,8 +680,10 @@ const props = defineProps({
   .spin { width: 1.1rem; height: 1.1rem; animation: spin 1s linear infinite; }
 
   .around { padding-top: 0.9rem; border-top: 1px solid var(--edge); font-size: 0.95rem; }
-  .switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.2rem; cursor: pointer; }
-  .switch input { flex: none; appearance: none; position: relative; width: 3rem; height: 1.7rem; margin: 0; border: 0; border-radius: 99px; background: rgb(20 38 46 / 0.16); box-shadow: inset -1px 1px 3px rgb(20 38 46 / 0.3); cursor: pointer; transition: background 0.2s; }
+  .switch { display: flex; align-items: center; gap: 0.7rem; min-height: 2.2rem; }
+  .switch label { cursor: pointer; }
+  .recenter { padding: 0.3rem 0.8rem; border-radius: 99px; background: #266fe8; color: #fff; font-size: 0.82rem; font-weight: 500; line-height: 1.35; } /* the blue of the dot on the map */
+  .switch input { flex: none; margin: 0 0 0 auto; appearance: none; position: relative; width: 3rem; height: 1.7rem; border: 0; border-radius: 99px; background: rgb(20 38 46 / 0.16); box-shadow: inset -1px 1px 3px rgb(20 38 46 / 0.3); cursor: pointer; transition: background 0.2s; }
   .switch input::after { content: ''; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fffdf6; box-shadow: -1px 1.5px 2px rgb(20 38 46 / 0.35); transition: transform 0.2s; }
   .switch input:checked { background: var(--tone); }
   .switch input:checked::after { transform: translateX(1.3rem); }
@@ -673,6 +702,13 @@ const props = defineProps({
 
 #map-canvas .ol-zoom { top: auto; left: auto; right: 0.75rem; bottom: 2.2rem; padding: 0; background: none; }
 #map-canvas .ol-zoom button { width: 2.4rem; height: 2.4rem; margin: 0.35rem 0 0; border-radius: 50%; background: #fffdf6; color: #14262e; font-size: 1.2rem; box-shadow: -1px 2px 2px rgb(20 38 46 / 0.24), -3px 6px 10px rgb(20 38 46 / 0.16); }
+/* Above the zoom, with the blue of the dot it brings the pin to */
+#map-container .locate { position: absolute; z-index: 20; right: 0.75rem; bottom: 8.4rem; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: #fffdf6; color: #14262e; box-shadow: -1px 2px 2px rgb(20 38 46 / 0.24), -3px 6px 10px rgb(20 38 46 / 0.16); }
+#map-container .locate svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+#map-container .locate .here { fill: #266fe8; stroke: none; }
+#map-container .locate.searching .here { animation: seek 0.9s ease-in-out infinite alternate; }
+#map-container .locate:focus-visible { outline: 2px solid #14262e; outline-offset: 2px; }
+@keyframes seek { to { opacity: 0.15; } }
 #map-canvas .ol-attribution { font-size: 0.6rem; }
 
 #map-canvas .ol-geocoder {

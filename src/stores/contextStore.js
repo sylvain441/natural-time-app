@@ -31,7 +31,10 @@ export const useContextStore = defineStore('context', () => {
   // Getters
   const latitude = computed(() => tempLatitude.value ?? storedLatitude.value ?? 42.42)
   const longitude = computed(() => tempLongitude.value ?? storedLongitude.value ?? 0)
-  const location = computed(() => tempLocation.value || storedLocation.value || "")
+  // Away from the saved place, its name would be wrong: the coordinates are said until the new name is known
+  const isAway = computed(() => storedLatitude.value != null && tempLatitude.value != null && tempLongitude.value != null
+    && (tempLatitude.value !== storedLatitude.value || tempLongitude.value !== storedLongitude.value))
+  const location = computed(() => tempLocation.value || (isAway.value ? `${Number(tempLatitude.value).toFixed(2)}°, ${Number(tempLongitude.value).toFixed(2)}°` : storedLocation.value) || "")
   const hasRouteLocation = computed(() => routeLatitude.value != null && routeLongitude.value != null)
   const routeLocationChanged = computed(() => {
     if (!hasRouteLocation.value) return false
