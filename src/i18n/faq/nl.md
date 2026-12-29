@@ -393,7 +393,7 @@ Oneindige dankbaarheid voor Toto en Uncle Skywalker, twee tijdreizigers. Bedankt
 Dank aan Don Cross, de auteur van [astronomy engine](https://github.com/cosinekitty/astronomy/) die de applicatie in staat stelt de beweging van hemellichamen aan de hemel te berekenen. Ook dank aan het hele open source universum dat de wereld volwassen oplossingen en bronnen biedt zoals Vue3, Vite, OpenLayers, OpenStreetMap, ... die gebruikt zijn om deze applicatie te maken.
 
 Natuurlijke tijd werd geboren in de Franse Alpen tijdens de lente/zomer van 2022.  
-Voor vragen: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Voor vragen: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

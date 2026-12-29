@@ -393,7 +393,7 @@ Toto और Uncle Skywalker के प्रति अनंत आभार, �
 Don Cross को धन्यवाद, [astronomy engine](https://github.com/cosinekitty/astronomy/) के लेखक जो एप्लिकेशन को आकाश में खगोलीय पिंडों की गति की गणना करने की अनुमति देता है। Vue3, Vite, OpenLayers, OpenStreetMap, ... जैसे इस एप्लिकेशन को बनाने के लिए उपयोग किए गए परिपक्व समाधान और संसाधन प्रदान करने वाले पूरे ओपन सोर्स ब्रह्मांड को भी धन्यवाद।
 
 प्राकृतिक समय 2022 के वसंत/ग्रीष्म में फ्रांसीसी आल्प्स में पैदा हुआ था।  
-किसी भी प्रश्न के लिए: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram)।
+किसी भी प्रश्न के लिए: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram)।
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

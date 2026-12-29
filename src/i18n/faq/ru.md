@@ -396,7 +396,7 @@
 Благодарности Don Cross, автору [astronomy engine](https://github.com/cosinekitty/astronomy/), благодаря которому приложение вычисляет движение небесных тел. Отдельное спасибо всему open‑source‑миру за зрелые решения и ресурсы вроде Vue3, Vite, OpenLayers, OpenStreetMap и др., использованные для создания этого приложения.
 
 Естественное время родилось во Французских Альпах весной/летом 2022 года.  
-По всем вопросам: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+По всем вопросам: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

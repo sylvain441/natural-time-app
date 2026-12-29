@@ -393,7 +393,7 @@ Rasa syukur tak terhingga kepada Toto dan Uncle Skywalker, dua penjelajah waktu.
 Terima kasih kepada Don Cross, penulis [astronomy engine](https://github.com/cosinekitty/astronomy/) yang memungkinkan aplikasi menghitung gerakan benda langit di langit. Terima kasih juga kepada seluruh alam semesta sumber terbuka yang menawarkan solusi dan sumber daya matang kepada dunia seperti Vue3, Vite, OpenLayers, OpenStreetMap, ... yang digunakan untuk membuat aplikasi ini.
 
 Waktu alami lahir di Pegunungan Alpen Prancis selama musim semi/musim panas 2022.  
-Untuk pertanyaan apa pun: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Untuk pertanyaan apa pun: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

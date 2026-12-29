@@ -393,7 +393,7 @@ Lòng biết ơn vô hạn dành cho Toto và Uncle Skywalker, hai nhà thám hi
 Cảm ơn Don Cross, tác giả của [astronomy engine](https://github.com/cosinekitty/astronomy/) cho phép ứng dụng tính toán chuyển động của các thiên thể trên bầu trời. Cũng cảm ơn toàn bộ vũ trụ mã nguồn mở cung cấp cho thế giới các giải pháp và tài nguyên trưởng thành như Vue3, Vite, OpenLayers, OpenStreetMap, ... được sử dụng để tạo ứng dụng này.
 
 Thời gian tự nhiên được sinh ra tại vùng Alps của Pháp vào mùa xuân/hè năm 2022.  
-Mọi thắc mắc: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Mọi thắc mắc: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

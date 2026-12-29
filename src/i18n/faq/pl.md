@@ -393,7 +393,7 @@ Nieskończona wdzięczność dla Toto i Wujka Skywalkera, dwóch odkrywców czas
 Podziękowania dla Dona Crossa, autora [astronomy engine](https://github.com/cosinekitty/astronomy/), który umożliwia aplikacji obliczanie ruchu ciał niebieskich na niebie. Podziękowania również dla całego świata open source, który oferuje światu dojrzałe rozwiązania i zasoby, takie jak Vue3, Vite, OpenLayers, OpenStreetMap, ... użyte do stworzenia tej aplikacji.
 
 Czas naturalny narodził się we francuskich Alpach wiosną/latem 2022 roku.  
-W przypadku pytań: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+W przypadku pytań: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

@@ -393,7 +393,7 @@
 애플리케이션이 하늘에서 천체의 움직임을 계산할 수 있게 해주는 [astronomy engine](https://github.com/cosinekitty/astronomy/)의 저자 Don Cross에게 감사합니다. 또한 이 애플리케이션을 만드는 데 사용된 Vue3, Vite, OpenLayers, OpenStreetMap 등과 같은 성숙한 솔루션과 리소스를 세계에 제공하는 전체 오픈 소스 세계에도 감사합니다.
 
 자연 시간은 2022년 봄/여름에 프랑스 알프스에서 탄생했습니다.  
-문의 사항: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (텔레그램).
+문의 사항: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (텔레그램).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

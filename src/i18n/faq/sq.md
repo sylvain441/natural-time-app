@@ -393,7 +393,7 @@ Mirënjohje e pafundme për Toto dhe Uncle Skywalker, dy eksplorues të kohës. 
 Falënderime për Don Cross, autorin e [astronomy engine](https://github.com/cosinekitty/astronomy/) i cili lejon aplikacionin të llogarisë lëvizjen e trupave qiellorë në qiell. Falënderime gjithashtu për të gjithë universin e burimeve të hapura që i ofron botës zgjidhje dhe burime të pjekura si Vue3, Vite, OpenLayers, OpenStreetMap, ... të përdorura për të krijuar këtë aplikacion.
 
 Koha natyrore lindi në Alpet Franceze gjatë pranverës/verës së vitit 2022.  
-Për çdo pyetje: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Për çdo pyetje: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

@@ -392,7 +392,7 @@ NTZ をローカルの自然時間に変換：東経なら自分の経度を足�
 [astronomy engine](https://github.com/cosinekitty/astronomy/) の作者 Don Cross に感謝します。アプリが天体の動きを計算できるのは彼のおかげです。また、Vue3、Vite、OpenLayers、OpenStreetMap など、このアプリに使われている成熟したオープンソースの解決策やリソースを提供してくれる世界全体にも感謝します。
 
 自然時間は 2022 年春夏、フランスのアルプスで生まれました。  
-お問い合わせ：[sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441)（Telegram）。
+お問い合わせ：[sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441)（Telegram）。
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

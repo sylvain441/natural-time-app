@@ -377,7 +377,7 @@ La pantalla de tinta electrónica muestra el recorrido del sol en una esfera de 
 Gracias a montañas, cabras, llamas y hormigas por su inspiración. Gratitud a Toto y Uncle Skywalker. Gracias a [astronomy engine](https://github.com/cosinekitty/astronomy/) y al ecosistema open source (Vue3, Vite, OpenLayers, OpenStreetMap, …).
 
 Nacido en los Alpes franceses (primavera/verano 2022).  
-Contacto: [sylvain441@pm.me](mailto:sylvain441@pm.me) — [@sylvain441](https://t.me/sylvain441).
+Contacto: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) — [@sylvain441](https://t.me/sylvain441).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

@@ -393,7 +393,7 @@ Oändlig tacksamhet till Toto och Uncle Skywalker, två tidsutforskare. Tack fö
 Tack till Don Cross, författaren till [astronomy engine](https://github.com/cosinekitty/astronomy/), som gör det möjligt för applikationen att beräkna himlakroppars rörelse på himlen. Tack också till hela öppen källkods-universumet som erbjuder världen mogna lösningar och resurser som Vue3, Vite, OpenLayers, OpenStreetMap, ... som använts för att skapa denna applikation.
 
 Naturlig tid föddes i franska Alperna under våren/sommaren 2022.  
-För alla frågor: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+För alla frågor: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

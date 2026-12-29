@@ -393,7 +393,7 @@ Loputon kiitollisuus Totolle ja Uncle Skywalkerille, kahdelle ajan tutkijalle. K
 Kiitokset Don Crossille, [astronomy enginen](https://github.com/cosinekitty/astronomy/) tekijälle, joka mahdollistaa sovelluksen laskea taivaankappaleiden liikkeen taivaalla. Kiitokset myös koko avoimen lähdekoodin universumille, joka tarjoaa maailmalle kypsiä ratkaisuja ja resursseja kuten Vue3, Vite, OpenLayers, OpenStreetMap, ... joita käytettiin tämän sovelluksen luomiseen.
 
 Luonnollinen aika syntyi Ranskan Alpeilla kevään/kesän 2022 aikana.  
-Kaikissa kysymyksissä: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Kaikissa kysymyksissä: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

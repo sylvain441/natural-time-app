@@ -393,7 +393,7 @@ Miklar þakkir til fjallanna, geitanna, llama og mauranna fyrir innblástur þei
 Þakkir til Don Cross, höfundar [astronomy engine](https://github.com/cosinekitty/astronomy/) sem gerir forritinu kleift að reikna hreyfingu himintungla á himni. Einnig þakkir til alls heimsins opins hugbúnaðar sem býður heiminum þroskaðar lausnir og auðlindir eins og Vue3, Vite, OpenLayers, OpenStreetMap, ... sem notaðar voru til að búa til þetta forrit.
 
 Náttúrulegi tíminn fæddist í frönskum Ölpunum vor/sumar 2022.  
-Fyrir allar spurningar: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Fyrir allar spurningar: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

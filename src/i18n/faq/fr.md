@@ -405,7 +405,7 @@ Gratitude infinie pour Toto et Uncle Skywalker, deux explorateurs du temps. Merc
 Remerciement à Don Cross l'auteur d'[astronomy engine](https://github.com/cosinekitty/astronomy/) qui permet à l'application de calculer le mouvement des astres dans le ciel. Merci également à tout l'univers open source qui offre au monde des solutions et des ressources abouties telles que Vue3, Vite, OpenLayers, OpenStreetMap, ... utilisées pour créer cette application
 
 Le temps naturel est né dans les Alpes françaises lors du printemps/été 2022.  
-Pour toute question : [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Pour toute question : [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

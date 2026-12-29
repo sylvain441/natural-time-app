@@ -393,7 +393,7 @@
 感谢 Don Cross —— [astronomy engine](https://github.com/cosinekitty/astronomy/) 的作者，使应用能够计算天体在天空中的运行。同时也感谢整个开源世界，提供了丰富而成熟的解决方案与资源，如 Vue3、Vite、OpenLayers、OpenStreetMap 等，它们被用于创建本应用。
 
 自然时间诞生于 2022 年春夏的法国阿尔卑斯山。  
-如有问题： [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441)（Telegram）。
+如有问题： [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441)（Telegram）。
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

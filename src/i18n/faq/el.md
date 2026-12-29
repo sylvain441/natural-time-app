@@ -397,7 +397,7 @@
 Ευχαριστούμε τον Don Cross, δημιουργό του [astronomy engine](https://github.com/cosinekitty/astronomy/), που επιτρέπει στην εφαρμογή να υπολογίζει την κίνηση των ουράνιων σωμάτων. Ευχαριστίες επίσης σε όλο το σύμπαν του ανοιχτού κώδικα που προσφέρει στον κόσμο ώριμες λύσεις και πόρους όπως τα Vue3, Vite, OpenLayers, OpenStreetMap, ... που χρησιμοποιήθηκαν για τη δημιουργία αυτής της εφαρμογής.
 
 Ο Φυσικός Χρόνος γεννήθηκε στις Γαλλικές Άλπεις την άνοιξη/καλοκαίρι του 2022.  
-Για οποιαδήποτε ερώτηση: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Για οποιαδήποτε ερώτηση: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

@@ -393,7 +393,7 @@ Elektronik mürekkep ekran, güneşin hareketini 360° kadran üzerinde gösteri
 Uygulamanın gök cisimlerinin gökyüzündeki hareketini hesaplamasını sağlayan [astronomy engine](https://github.com/cosinekitty/astronomy/) yazarı Don Cross'a teşekkürler. Bu uygulamayı oluşturmak için kullanılan Vue3, Vite, OpenLayers, OpenStreetMap gibi olgun çözümler ve kaynaklar sunan tüm açık kaynak evrenine de teşekkürler.
 
 Doğal zaman, 2022 ilkbahar/yazında Fransız Alpleri'nde doğdu.  
-Herhangi bir soru için: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Herhangi bir soru için: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

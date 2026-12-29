@@ -394,7 +394,7 @@ Gratidão infinita para Toto e Uncle Skywalker, dois exploradores do tempo. Obri
 Agradecimento a Don Cross, autor de [astronomy engine](https://github.com/cosinekitty/astronomy/), que permite à aplicação calcular o movimento dos astros no céu. Obrigado também a todo o universo open source que oferece ao mundo soluções e recursos maduros como Vue 3, Vite, OpenLayers, OpenStreetMap, … usados para criar esta aplicação.
 
 O Tempo Natural nasceu nos Alpes franceses durante a primavera/verão de 2022.  
-Para qualquer questão: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Para qualquer questão: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

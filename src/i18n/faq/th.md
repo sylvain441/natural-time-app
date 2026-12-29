@@ -393,7 +393,7 @@
 ขอบคุณ Don Cross ผู้เขียน [astronomy engine](https://github.com/cosinekitty/astronomy/) ที่ทำให้แอปพลิเคชันสามารถคำนวณการเคลื่อนที่ของวัตถุท้องฟ้าบนท้องฟ้า ขอบคุณจักรวาลโอเพ่นซอร์สทั้งหมดที่เสนอโซลูชันและทรัพยากรที่สมบูรณ์แบบแก่โลก เช่น Vue3, Vite, OpenLayers, OpenStreetMap, ... ที่ใช้สร้างแอปพลิเคชันนี้
 
 เวลาธรรมชาติเกิดในเทือกเขาแอลป์ฝรั่งเศสในช่วงฤดูใบไม้ผลิ/ฤดูร้อน 2022  
-สำหรับคำถามใดๆ: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram)
+สำหรับคำถามใดๆ: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram)
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

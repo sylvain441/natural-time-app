@@ -401,7 +401,7 @@ Unendliche Dankbarkeit für Toto und Uncle Skywalker, zwei Zeit‑Entdecker. Dan
 Dank an Don Cross, den Autor der [astronomy engine](https://github.com/cosinekitty/astronomy/), die es der App ermöglicht, die Himmelsbewegungen zu berechnen. Danke auch an das gesamte Open‑Source‑Universum, das der Welt ausgereifte Lösungen und Ressourcen schenkt – wie Vue3, Vite, OpenLayers, OpenStreetMap, ... – mit denen diese Anwendung erstellt wurde.
 
 Die Natürliche Zeit ist in den französischen Alpen im Frühjahr/Sommer 2022 entstanden.  
-Für Fragen: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (Telegram).
+Für Fragen: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (Telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

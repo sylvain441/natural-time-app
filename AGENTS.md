@@ -12,7 +12,7 @@ The official PWA at naturaltime.app: anyone, in any language, on any device, can
 - Routes are localized per language: a new route needs its slugs in `ROUTE_PATHS`.
 - Prefer Tailwind utilities; for a repeated pattern, add a component rather than a custom class.
 - Prefer CSS transitions and `requestAnimationFrame` over animation libraries. Always respect `prefers-reduced-motion`.
-- Commits are hand-written, short, factual, in English.
+- Commits are short, factual, in English.
 
 ## Adding a language
 
