@@ -243,6 +243,7 @@ export default defineConfig({
         // Exclude language-specific HTML files from precaching (but keep startpwa)
         // Automatically generated from AVAILABLE_LANGUAGES config
         globIgnores: [
+          'naturaltime-mac-*', // read once, by the Mac that installs the app
           'social/**', // seen by the sites where a link is shared, never by a visitor
           // Exclude language root pages (e.g., fr/index.html, de/index.html)
           ...AVAILABLE_LANGUAGES.map(lang => `${lang}/index.html`),
@@ -376,6 +377,11 @@ export default defineConfig({
         await fs.promises.writeFile(path.join(distDir, 'sitemap.xml'), sitemapContent, 'utf8');
         
         await fs.promises.writeFile(path.join(distDir, 'llms.txt'), await generateLlmsTxt(fs), 'utf8');
+
+        // The Mac has a manifest of its own, which index.html asks for: offered the icons of Android, it takes the one with the most room around the clock
+        const manifest = JSON.parse(await fs.promises.readFile(path.join(distDir, 'manifest.webmanifest'), 'utf8'));
+        const icons = [{ src: 'naturaltime-mac-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }];
+        await fs.promises.writeFile(path.join(distDir, 'manifest-mac.webmanifest'), JSON.stringify({ ...manifest, icons }), 'utf8');
 
         // What GitHub Pages shows for an address that does not exist, in place of its own page
         await fs.promises.rename(path.join(distDir, '404', 'index.html'), path.join(distDir, '404.html'));

@@ -59,6 +59,7 @@ const DRAWINGS = {
 const FILES = [ // name, drawing, side, tile
 	['naturaltime-pwa-512x512.png', 'large', 512], ['naturaltime-pwa-192x192.png', 'medium', 192], ['naturaltime-pwa-64x64.png', 'small', 64],
 	['naturaltime-maskable-512x512.png', 'cut', 512, 'full'], ['naturaltime-maskable-192x192.png', 'cut', 192, 'full'],
+	['naturaltime-mac-512x512.png', 'medium', 512, 'full'], // the Mac cuts it as an iPhone does, and would take the smaller clock drawn for Android (vite.config.js)
 	['apple-touch-icon.png', 'medium', 180, 'full'], // iOS rounds it, and fills with black what is transparent
 ];
 const TAB = [['speck', 16], ['tab', 32], ['small', 48]]; // favicon.ico, for what does not read favicon.svg
