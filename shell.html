@@ -10,6 +10,8 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- The Mac has a manifest of its own, with a larger clock on its icon (vite.config.js). Safari reads the first one it meets, once: this has to come before the other. An iPad says it is a Mac, but it has a touch screen -->
+    <script>if (/Macintosh/.test(navigator.userAgent) && !navigator.maxTouchPoints) document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: '/manifest-mac.webmanifest' }));</script>
     <!-- Until the app is awake, what the page made in advance cannot know: which page is asked for, who comes back, whether it is night. App.vue shows them -->
     <script>
       {
@@ -33,8 +35,8 @@
       }
     </script>
     <!--app-head-->
-    <script type="module" async="" crossorigin="" src="/assets/app-DTTyIZh_.js"></script>
-    <link rel="stylesheet" crossorigin="" href="/assets/app--b_GzaCz.css">
+    <script type="module" async="" crossorigin="" src="/assets/app-HEfcNtrh.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/app-C-Z0oKX3.css">
   <link rel="manifest" href="/manifest.webmanifest"><meta name="description" content="Discover and understand the 360° natural clock synchronized with the sun and the 13 moons spiral of 28 days"><meta property="og:title" content="Natural Time - A new way to measure time, inspired by nature"><meta property="og:description" content="Discover and understand the 360° natural clock synchronized with the sun and the 13 moons spiral of 28 days"><meta property="og:url" content="https://naturaltime.app/en/"><meta property="og:type" content="website"><meta property="og:image" content="https://naturaltime.app/social/natural-clock-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Natural Time - A new way to measure time, inspired by nature"><meta name="twitter:card" content="summary_large_image"></head>
 
   <body>

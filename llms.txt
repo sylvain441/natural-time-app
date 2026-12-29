@@ -404,7 +404,7 @@ Infinite gratitude to Toto and Uncle Skywalker, two time explorers. Thank you fo
 Thanks to Don Cross, the author of [astronomy engine](https://github.com/cosinekitty/astronomy/) which allows the application to calculate the movement of celestial bodies in the sky. Thanks also to the entire open source universe that offers the world mature solutions and resources such as Vue3, Vite, OpenLayers, OpenStreetMap, ... used to create this application.
 
 Natural time was born in the French Alps during the spring/summer of 2022.  
-For any questions: [sylvain441@pm.me](mailto:sylvain441@pm.me) – [@sylvain441](https://t.me/sylvain441) (telegram).
+For any questions: [sylvain@biquette.xyz](mailto:sylvain@biquette.xyz) – [@sylvain441](https://t.me/sylvain441) (telegram).
 
 🌍 One love 🌎  
 🏔 🐐 🌞 🌈

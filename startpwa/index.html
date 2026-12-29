@@ -21,6 +21,16 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The Mac has a manifest of its own, with a larger clock on its icon (vite.config.js). Safari reads the first one it meets, once: this has to come before the other. An iPad says it is a Mac, but it has a touch screen -->
+    <script>
+      if (/Macintosh/.test(navigator.userAgent) && !navigator.maxTouchPoints)
+        document.head.append(
+          Object.assign(document.createElement("link"), {
+            rel: "manifest",
+            href: "/manifest-mac.webmanifest",
+          }),
+        )
+    </script>
     <!-- Until the app is awake, what the page made in advance cannot know: which page is asked for, who comes back, whether it is night. App.vue shows them -->
     <script>
       {
@@ -72,9 +82,9 @@
       type="module"
       async=""
       crossorigin=""
-      src="/assets/app-DTTyIZh_.js"
+      src="/assets/app-HEfcNtrh.js"
     ></script>
-    <link rel="stylesheet" crossorigin="" href="/assets/app--b_GzaCz.css" />
+    <link rel="stylesheet" crossorigin="" href="/assets/app-C-Z0oKX3.css" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta
       name="description"

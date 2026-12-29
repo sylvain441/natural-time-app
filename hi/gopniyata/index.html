@@ -44,6 +44,16 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The Mac has a manifest of its own, with a larger clock on its icon (vite.config.js). Safari reads the first one it meets, once: this has to come before the other. An iPad says it is a Mac, but it has a touch screen -->
+    <script>
+      if (/Macintosh/.test(navigator.userAgent) && !navigator.maxTouchPoints)
+        document.head.append(
+          Object.assign(document.createElement("link"), {
+            rel: "manifest",
+            href: "/manifest-mac.webmanifest",
+          }),
+        )
+    </script>
     <!-- Until the app is awake, what the page made in advance cannot know: which page is asked for, who comes back, whether it is night. App.vue shows them -->
     <script>
       {
@@ -95,9 +105,9 @@
       type="module"
       async=""
       crossorigin=""
-      src="/assets/app-DTTyIZh_.js"
+      src="/assets/app-HEfcNtrh.js"
     ></script>
-    <link rel="stylesheet" crossorigin="" href="/assets/app--b_GzaCz.css" />
+    <link rel="stylesheet" crossorigin="" href="/assets/app-C-Z0oKX3.css" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta
       name="description"
@@ -205,16 +215,16 @@
         <!--[--><i class="top edge" aria-hidden="true"></i
         ><i class="low edge" aria-hidden="true"></i
         ><!--]--><!--[--><!---->
-        <nav class="reading bar" aria-label="मुख्य मेन्यू" data-v-b9f16dec="">
-          <div class="tabs" data-v-b9f16dec="">
-            <!--[--><a href="/hi/" class="tab" data-v-b9f16dec=""
-              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+        <nav class="reading bar" aria-label="मुख्य मेन्यू" data-v-446e4788="">
+          <div class="tabs" data-v-446e4788="">
+            <!--[--><a href="/hi/" class="tab" data-v-446e4788=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-446e4788="">
                 <path
                   d="M3.6 11.2 12 4l8.4 7.2M5.8 9.6V20h12.4V9.6"
                 ></path></svg
-              ><span data-v-b9f16dec="">होम</span></a
-            ><a href="/hi/prakritik-samay-ghadi" class="tab" data-v-b9f16dec=""
-              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+              ><span data-v-446e4788="">होम</span></a
+            ><a href="/hi/prakritik-samay-ghadi" class="tab" data-v-446e4788=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-446e4788="">
                 <circle cx="12" cy="12" r="9.4" stroke-width="1.3"></circle>
                 <path d="M12 12 7.4 6.5" stroke-width="1.9"></path>
                 <circle
@@ -224,9 +234,9 @@
                   fill="currentColor"
                   stroke="none"
                 ></circle></svg
-              ><span data-v-b9f16dec="">घड़ी</span></a
-            ><a href="/hi/13-chandrama-spiral" class="tab" data-v-b9f16dec=""
-              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-b9f16dec="">
+              ><span data-v-446e4788="">घड़ी</span></a
+            ><a href="/hi/13-chandrama-spiral" class="tab" data-v-446e4788=""
+              ><svg viewBox="0 0 24 24" aria-hidden="true" data-v-446e4788="">
                 <g fill="currentColor" stroke="none">
                   <rect x="0.8" y="3.1" width="4.4" height="3.4" rx=".9"></rect>
                   <rect x="6.8" y="3.1" width="4.4" height="3.4" rx=".9"></rect>
@@ -302,19 +312,19 @@
                   r="1.4"
                   stroke-width="1.1"
                 ></circle></svg
-              ><span data-v-b9f16dec="">13 चंद्रमा</span></a
+              ><span data-v-446e4788="">13 चंद्रमा</span></a
             ><!--]-->
           </div>
-          <div class="apart" data-v-b9f16dec="">
+          <div class="apart" data-v-446e4788="">
             <button
               type="button"
               class="gear"
               aria-haspopup="dialog"
               aria-label="Choose a language"
               title="Choose a language"
-              data-v-b9f16dec=""
+              data-v-446e4788=""
             >
-              <span class="flag" aria-hidden="true" data-v-b9f16dec=""
+              <span class="flag" aria-hidden="true" data-v-446e4788=""
                 >🇮🇳</span
               ></button
             ><!---->
