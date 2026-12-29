@@ -120,7 +120,10 @@
     "moons": "13 moons",
     "language": "Language",
     "mainMenu": "Main menu",
-    "openSettings": "Open settings"
+    "openSettings": "Open settings",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "feedback": "Give feedback"
   },
   "tutorials": {
     "clock": {
@@ -374,6 +377,10 @@
   "update": {
     "title": "Application updated!",
     "v2_8": "The site has a whole new look."
+  },
+  "feedback": {
+    "title": "Hi, I'm Sylvain",
+    "text": "I created Natural Time, and I'm curious to know what it's like for you. How did you hear about it? What do you make of it so far? I'd love to hear from you."
   },
   "common": {
     "loading": "Loading…",

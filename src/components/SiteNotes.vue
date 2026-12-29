@@ -1,4 +1,4 @@
-<!-- description: The one slip of paper by which the site speaks first: which place to use, a new position, a clock that turns the other way, an update. One at a time, the most pressing first, and never over a tutorial or a sheet. At the top of a phone, where the thumb is not; in the empty corner of a wide window. -->
+<!-- description: The one slip of paper by which the site speaks first: which place to use, a new position, a clock that turns the other way, an update, what one thinks of it. One at a time, the most pressing first, and never over a tutorial or a sheet. At the top of a phone, where the thumb is not; in the empty corner of a wide window. -->
 <template>
 	<Transition name="note">
 		<div v-if="note" :key="note" class="place">
@@ -23,6 +23,13 @@
 					<div class="answers"><button type="button" class="main" @click="config.hemisphereNotificationDismissed = true">{{ $t('clock.notifications.southernHemisphere.dismissButton') }}</button></div>
 				</template>
 
+				<!-- The address is the button: it can also be read, or copied where no mail opens -->
+				<template v-else-if="note === 'feedback'">
+					<p>{{ $t('feedback.text') }}</p>
+					<div class="answers"><a class="main" :href="`mailto:${MAIL}?subject=${encodeURIComponent($t('welcome.title'))}`" @click="isFeedbackOpen = false">{{ MAIL }}</a></div>
+					<button type="button" class="leave" aria-label="Close" @click="isFeedbackOpen = false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
+				</template>
+
 				<template v-else-if="note === 'updated'">
 					<p v-if="news()">{{ news() }}</p>
 					<div v-if="news('_url')" class="answers"><a class="main" :href="news('_url')" target="_blank" rel="noopener noreferrer" @click="isUpdated = false">{{ news('_cta') }}</a></div>
@@ -34,17 +41,20 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { NaturalDate } from 'natural-time-js';
 import { useContextStore } from '@/stores/contextStore';
 import { useConfigStore } from '@/stores/configStore';
 import { isUpdated, passing } from '@/utils/notes';
+import { countDay, feedbackAsked, isFeedbackOpen } from '@/utils/feedback';
 import { version } from '../../package.json';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
+
+const MAIL = 'sylvain@biquette.xyz';
 
 const route = useRoute(), router = useRouter(), { t, te } = useI18n();
 const context = useContextStore(), config = useConfigStore();
@@ -59,6 +69,7 @@ const note = computed(() => {
 	if (passing.value) return 'passing';
 	if (isBusy.value) return '';
 	if (isClock.value || isMoons.value) {
+		if (isFeedbackOpen.value) return 'feedback';
 		if (context.routeLocationChanged) return 'link';
 		if (context.newPlaceName && context.positionChanged && !context.isGeolocationChangeIgnored()) return 'moved';
 	}
@@ -70,8 +81,16 @@ const title = computed(() => ({
 	link: t('clock.notifications.routeLocation.title'),
 	moved: t('clock.notifications.geolocation.title'),
 	south: t('clock.notifications.southernHemisphere.title'),
+	feedback: t('feedback.title'),
 	updated: t('update.title'),
 })[note.value]);
+
+// A day counts once the page is in use, not on a first visit. The installed app may stay open for weeks: coming back to it is an opening
+const isUsed = computed(() => (isClock.value && !config.clockWelcomeMode) || (isMoons.value && !config.spiralWelcomeMode));
+const look = () => { if (isUsed.value && document.visibilityState === 'visible') countDay(); };
+onMounted(() => { watch(isUsed, look, { immediate: true }); document.addEventListener('visibilitychange', look); });
+onUnmounted(() => document.removeEventListener('visibilitychange', look));
+watch(note, shown => { if (shown === 'feedback') feedbackAsked(); });
 
 const named = (name, latitude, longitude) => `${name || `${Number(latitude).toFixed(2)}°, ${Number(longitude).toFixed(2)}°`} · ${new NaturalDate(Date.now(), longitude).toLongitudeString()}`;
 

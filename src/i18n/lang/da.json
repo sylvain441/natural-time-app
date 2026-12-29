@@ -122,7 +122,10 @@
     "openMenu": "Åbn menu",
     "closeMenu": "Luk menu",
     "mainMenu": "Hovedmenu",
-    "openSettings": "Åbn indstillinger"
+    "openSettings": "Åbn indstillinger",
+    "share": "Del",
+    "linkCopied": "Link kopieret",
+    "feedback": "Sig din mening"
   },
   "tutorials": {
     "clock": {
@@ -376,6 +379,10 @@
   "update": {
     "title": "Applikation opdateret!",
     "v2_8": "Sitet har fået et nyt udseende."
+  },
+  "feedback": {
+    "title": "Hej, jeg hedder Sylvain",
+    "text": "Det er mig, der har fundet på Naturlig Tid, og jeg er nysgerrig på, hvordan du oplever den. Hvordan hørte du om den? Hvad synes du om den? Jeg vil meget gerne høre fra dig."
   },
   "common": {
     "loading": "Indlæser…",

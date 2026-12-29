@@ -122,7 +122,10 @@
     "openMenu": "Hap menynë",
     "closeMenu": "Mbyll menynë",
     "mainMenu": "Menyja kryesore",
-    "openSettings": "Hap cilësimet"
+    "openSettings": "Hap cilësimet",
+    "share": "Shpërndaj",
+    "linkCopied": "Lidhja u kopjua",
+    "feedback": "Jep mendimin tënd"
   },
   "tutorials": {
     "clock": {
@@ -376,6 +379,10 @@
   "update": {
     "title": "Aplikacioni u përditësua!",
     "v2_8": "Faqja ka një pamje të re."
+  },
+  "feedback": {
+    "title": "Përshëndetje, unë jam Sylvain",
+    "text": "Kohën Natyrale e kam krijuar unë dhe jam kureshtar të di si po të duket. Si e zbulove? Çfarë mendon për të? Do të gëzohesha shumë të më shkruaje."
   },
   "common": {
     "loading": "Duke ngarkuar…",

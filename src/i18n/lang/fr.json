@@ -120,7 +120,10 @@
     "moons": "13 lunes",
     "language": "Langue",
     "mainMenu": "Menu principal",
-    "openSettings": "Ouvrir les réglages"
+    "openSettings": "Ouvrir les réglages",
+    "share": "Partager",
+    "linkCopied": "Lien copié",
+    "feedback": "Donner ton avis"
   },
   "tutorials": {
     "clock": {
@@ -374,6 +377,10 @@
   "update": {
     "title": "Application mise à jour !",
     "v2_8": "Le site fait peau neuve."
+  },
+  "feedback": {
+    "title": "Salut, c'est Sylvain",
+    "text": "J'ai inventé le Temps Naturel, et je me demande ce qu'il devient chez toi. Comment as-tu rencontré ce concept ? Qu'est-ce qu'il t'inspire ? Je serais ravi de te lire."
   },
   "common": {
     "loading": "Chargement…",

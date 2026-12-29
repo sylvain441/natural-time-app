@@ -122,7 +122,10 @@
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
     "mainMenu": "主菜单",
-    "openSettings": "打开设置"
+    "openSettings": "打开设置",
+    "share": "分享",
+    "linkCopied": "链接已复制",
+    "feedback": "说说你的想法"
   },
   "tutorials": {
     "clock": {
@@ -264,6 +267,10 @@
   "update": {
     "title": "应用已更新！",
     "v2_8": "网站换上了全新的外观。"
+  },
+  "feedback": {
+    "title": "你好，我是 Sylvain",
+    "text": "自然时间是我想出来的，很好奇你用下来感觉怎么样。你是怎么知道它的？它让你想到了什么？欢迎写信告诉我。"
   },
   "common": {
     "loading": "加载中…",

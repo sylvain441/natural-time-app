@@ -112,7 +112,10 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "mainMenu": "Menú principal",
-    "openSettings": "Abrir ajustes"
+    "openSettings": "Abrir ajustes",
+    "share": "Compartir",
+    "linkCopied": "Enlace copiado",
+    "feedback": "Dame tu opinión"
   },
   "tutorials": {
     "clock": {
@@ -366,6 +369,10 @@
   "update": {
     "title": "¡Aplicación actualizada!",
     "v2_8": "El sitio estrena nuevo aspecto."
+  },
+  "feedback": {
+    "title": "Hola, soy Sylvain",
+    "text": "Soy el creador del Tiempo Natural y tengo curiosidad por saber cómo lo vives tú. ¿Cómo lo descubriste? ¿Qué te parece? Me encantaría leerte."
   },
   "common": {
     "loading": "Cargando…",

@@ -122,7 +122,10 @@
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる",
     "mainMenu": "メインメニュー",
-    "openSettings": "設定を開く"
+    "openSettings": "設定を開く",
+    "share": "共有",
+    "linkCopied": "リンクをコピーしました",
+    "feedback": "感想を送る"
   },
   "tutorials": {
     "clock": {
@@ -376,6 +379,10 @@
   "update": {
     "title": "アプリが更新されました！",
     "v2_8": "サイトのデザインが新しくなりました。"
+  },
+  "feedback": {
+    "title": "こんにちは、Sylvainです",
+    "text": "自然時間の考案者です。使ってみて、いかがでしょうか。どのように知ったのか、どんなことを感じたのか、ぜひ聞かせてください。"
   },
   "common": {
     "loading": "読み込み中…",

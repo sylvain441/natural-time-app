@@ -112,7 +112,10 @@
     "openMenu": "Menu openen",
     "closeMenu": "Menu sluiten",
     "mainMenu": "Hoofdmenu",
-    "openSettings": "Instellingen openen"
+    "openSettings": "Instellingen openen",
+    "share": "Delen",
+    "linkCopied": "Link gekopieerd",
+    "feedback": "Geef je mening"
   },
   "tutorials": {
     "clock": {
@@ -366,6 +369,10 @@
   "update": {
     "title": "Applicatie bijgewerkt!",
     "v2_8": "De site heeft een nieuwe look."
+  },
+  "feedback": {
+    "title": "Hoi, ik ben Sylvain",
+    "text": "Ik heb de Natuurlijke Tijd bedacht en ben benieuwd hoe die je bevalt. Hoe heb je ervan gehoord? Wat vind je ervan? Ik hoor het graag van je."
   },
   "common": {
     "loading": "Laden…",

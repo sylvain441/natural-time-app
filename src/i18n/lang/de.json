@@ -112,7 +112,10 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "mainMenu": "Hauptmenü",
-    "openSettings": "Einstellungen öffnen"
+    "openSettings": "Einstellungen öffnen",
+    "share": "Teilen",
+    "linkCopied": "Link kopiert",
+    "feedback": "Feedback geben"
   },
   "tutorials": {
     "clock": {
@@ -366,6 +369,10 @@
   "update": {
     "title": "App aktualisiert!",
     "v2_8": "Die Website zeigt sich in neuem Gewand."
+  },
+  "feedback": {
+    "title": "Hallo, ich bin Sylvain",
+    "text": "Ich habe mir die Natürliche Zeit ausgedacht und bin neugierig, wie es dir damit geht. Wie bist du darauf gestoßen? Was hältst du davon? Ich freue mich, von dir zu hören."
   },
   "common": {
     "loading": "Laden…",

@@ -122,7 +122,10 @@
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
     "mainMenu": "Ana menü",
-    "openSettings": "Ayarları aç"
+    "openSettings": "Ayarları aç",
+    "share": "Paylaş",
+    "linkCopied": "Bağlantı kopyalandı",
+    "feedback": "Fikrini söyle"
   },
   "tutorials": {
     "clock": {
@@ -376,6 +379,10 @@
   "update": {
     "title": "Uygulama güncellendi!",
     "v2_8": "Site yepyeni bir görünüme kavuştu."
+  },
+  "feedback": {
+    "title": "Merhaba, ben Sylvain",
+    "text": "Doğal Zaman'ı ben geliştirdim ve onu nasıl bulduğunu merak ediyorum. Nereden duydun? Sana neler düşündürüyor? Bana yazarsan çok sevinirim."
   },
   "common": {
     "loading": "Yükleniyor…",

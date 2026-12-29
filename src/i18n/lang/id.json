@@ -122,7 +122,10 @@
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu",
     "mainMenu": "Menu utama",
-    "openSettings": "Buka pengaturan"
+    "openSettings": "Buka pengaturan",
+    "share": "Bagikan",
+    "linkCopied": "Tautan disalin",
+    "feedback": "Kirim masukan"
   },
   "tutorials": {
     "clock": {
@@ -376,6 +379,10 @@
   "update": {
     "title": "Aplikasi diperbarui!",
     "v2_8": "Situs ini tampil dengan wajah baru."
+  },
+  "feedback": {
+    "title": "Halo, saya Sylvain",
+    "text": "Saya penggagas Waktu Alami, dan saya penasaran bagaimana pengalaman Anda memakainya. Dari mana Anda mengenalnya? Apa kesan Anda? Saya akan senang sekali mendengar cerita Anda."
   },
   "common": {
     "loading": "Memuat…",

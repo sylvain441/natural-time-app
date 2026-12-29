@@ -122,7 +122,10 @@
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "mainMenu": "Menu chính",
-    "openSettings": "Mở cài đặt"
+    "openSettings": "Mở cài đặt",
+    "share": "Chia sẻ",
+    "linkCopied": "Đã sao chép liên kết",
+    "feedback": "Góp ý"
   },
   "tutorials": {
     "clock": {
@@ -376,6 +379,10 @@
   "update": {
     "title": "Ứng dụng đã được cập nhật!",
     "v2_8": "Trang web có diện mạo mới."
+  },
+  "feedback": {
+    "title": "Xin chào, mình là Sylvain",
+    "text": "Mình là người nghĩ ra Thời Gian Tự Nhiên, và rất muốn biết bạn thấy nó thế nào. Bạn biết đến nó từ đâu? Nó khiến bạn nghĩ đến điều gì? Viết cho mình vài dòng nhé, mình sẽ rất vui."
   },
   "common": {
     "loading": "Đang tải…",

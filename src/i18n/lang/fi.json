@@ -112,7 +112,10 @@
     "openMenu": "Avaa valikko",
     "closeMenu": "Sulje valikko",
     "mainMenu": "Päävalikko",
-    "openSettings": "Avaa asetukset"
+    "openSettings": "Avaa asetukset",
+    "share": "Jaa",
+    "linkCopied": "Linkki kopioitu",
+    "feedback": "Kerro mielipiteesi"
   },
   "tutorials": {
     "clock": {
@@ -366,6 +369,10 @@
   "update": {
     "title": "Sovellus päivitetty!",
     "v2_8": "Sivusto on saanut uuden ilmeen."
+  },
+  "feedback": {
+    "title": "Hei, olen Sylvain",
+    "text": "Luonnollinen Aika on minun keksintöni, ja minua kiinnostaa, miltä se sinusta tuntuu. Mistä kuulit siitä? Mitä ajatuksia se herättää? Olisi mukava kuulla sinusta."
   },
   "common": {
     "loading": "Ladataan…",

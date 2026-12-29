@@ -112,7 +112,10 @@
     "openMenu": "Otwórz menu",
     "closeMenu": "Zamknij menu",
     "mainMenu": "Menu główne",
-    "openSettings": "Otwórz ustawienia"
+    "openSettings": "Otwórz ustawienia",
+    "share": "Udostępnij",
+    "linkCopied": "Link skopiowany",
+    "feedback": "Podziel się opinią"
   },
   "tutorials": {
     "clock": {
@@ -366,6 +369,10 @@
   "update": {
     "title": "Aplikacja zaktualizowana!",
     "v2_8": "Strona ma nowy wygląd."
+  },
+  "feedback": {
+    "title": "Cześć, jestem Sylvain",
+    "text": "To ja wymyśliłem Czas Naturalny i ciekawi mnie, jak ci się z nim żyje. Skąd o nim wiesz? Co o nim myślisz? Napisz do mnie, będzie mi bardzo miło."
   },
   "common": {
     "loading": "Ładowanie…",

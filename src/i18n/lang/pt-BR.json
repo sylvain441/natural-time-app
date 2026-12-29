@@ -107,7 +107,10 @@
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "mainMenu": "Menu principal",
-    "openSettings": "Abrir configurações"
+    "openSettings": "Abrir configurações",
+    "share": "Compartilhar",
+    "linkCopied": "Link copiado",
+    "feedback": "Dê sua opinião"
   },
   "tutorials": {
     "clock": {
@@ -310,6 +313,10 @@
   "update": {
     "title": "Aplicativo atualizado!",
     "v2_8": "O site está de cara nova."
+  },
+  "feedback": {
+    "title": "Oi, eu sou o Sylvain",
+    "text": "Eu criei o Tempo Natural e tenho curiosidade de saber como tem sido para você. Como você descobriu? O que está achando? Vou adorar receber sua mensagem."
   },
   "common": { "loading": "Carregando…", "confirmReset": "Tem certeza de que deseja limpar todos os dados salvos?" }
 }

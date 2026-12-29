@@ -112,7 +112,10 @@
     "openMenu": "Opna valmynd",
     "closeMenu": "Loka valmynd",
     "mainMenu": "Aðalvalmynd",
-    "openSettings": "Opna stillingar"
+    "openSettings": "Opna stillingar",
+    "share": "Deila",
+    "linkCopied": "Tengill afritaður",
+    "feedback": "Segðu þína skoðun"
   },
   "tutorials": {
     "clock": {
@@ -366,6 +369,10 @@
   "update": {
     "title": "Forrit uppfært!",
     "v2_8": "Vefurinn hefur fengið nýtt útlit."
+  },
+  "feedback": {
+    "title": "Hæ, ég heiti Sylvain",
+    "text": "Ég er höfundur Náttúrulegs Tíma og er forvitinn að vita hvernig hann reynist þér. Hvernig fréttirðu af honum? Hvað finnst þér um hann? Mér þætti vænt um að heyra frá þér."
   },
   "common": {
     "loading": "Hleður…",

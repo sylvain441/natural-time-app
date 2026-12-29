@@ -122,7 +122,10 @@
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기",
     "mainMenu": "메인 메뉴",
-    "openSettings": "설정 열기"
+    "openSettings": "설정 열기",
+    "share": "공유",
+    "linkCopied": "링크가 복사되었습니다",
+    "feedback": "의견 보내기"
   },
   "tutorials": {
     "clock": {
@@ -376,6 +379,10 @@
   "update": {
     "title": "앱이 업데이트되었습니다!",
     "v2_8": "사이트 디자인이 새로워졌습니다."
+  },
+  "feedback": {
+    "title": "안녕하세요, Sylvain입니다",
+    "text": "자연 시간을 처음 만든 사람입니다. 써 보시니 어떠신가요? 어떻게 알게 되셨는지, 어떤 생각이 드셨는지 궁금합니다. 편하게 이야기 들려주세요."
   },
   "common": {
     "loading": "로딩 중…",

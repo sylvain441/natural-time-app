@@ -19,6 +19,8 @@
 				<div v-if="opened === 'settings' && !away" key="settings" class="sheet">
 					<button type="button" @click="openPanel(AVAILABLE_PANELS.locationPicker)"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.place"></svg><span>{{ $t('locationPicker.title') }}</span><small>{{ location }}</small></button>
 					<button type="button" @click="chooseLanguage"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.language"></svg><span>{{ $t('navigation.language') }}</span><small>{{ language }}</small></button>
+					<button type="button" @click="share"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.share"></svg><span>{{ $t('navigation.share') }}</span></button>
+					<button type="button" @click="giveFeedback"><svg viewBox="0 0 24 24" aria-hidden="true" v-html="ICONS.feedback"></svg><span>{{ $t('navigation.feedback') }}</span></button>
 					<component :is="HourSlider" v-if="HourSlider && isMoons" />
 				</div>
 				<div v-else-if="opened === 'help' && !away" key="help" class="sheet">
@@ -40,13 +42,15 @@ import { useConfigStore, AVAILABLE_PANELS } from '@/stores/configStore';
 import { getLocalizedRouteName } from '@/i18n/config';
 import { LANGUAGE_FLAGS, LANGUAGE_TITLE } from '@/i18n/languageNames';
 import { gently } from '@/router/scroll';
+import { say } from '@/utils/notes';
+import { isFeedbackOpen } from '@/utils/feedback';
 import { TUTORIAL } from '@/composables/useTutorial';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
 
 const props = defineProps({ away: { type: Boolean, default: false } });
 
-const route = useRoute(), { locale } = useI18n();
+const route = useRoute(), { locale, t } = useI18n();
 const config = useConfigStore(), { location } = storeToRefs(useContextStore());
 
 const link = name => ({ name: getLocalizedRouteName(name, locale.value) });
@@ -66,6 +70,8 @@ const ICONS = {
 	settings: '<path d="M4 7.5h7M17 7.5h3M4 16.5h3M13 16.5h7"/><circle cx="14" cy="7.5" r="2.6"/><circle cx="10" cy="16.5" r="2.6"/>',
 	place: '<path d="M12 21s6.5-6.1 6.5-11.2A6.5 6.5 0 0 0 5.5 9.8C5.5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/>',
 	language: '<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c5 5.2 5 12.4 0 17.6M12 3.2c-5 5.2-5 12.4 0 17.6"/>',
+	share: '<path d="M12 14.5V3.8M8.2 7.4 12 3.6l3.8 3.8M8 10.5H5.8v9.7h12.4v-9.7H16"/>',
+	feedback: '<rect x="3.6" y="5.6" width="16.8" height="12.8" rx="2"/><path d="m4.4 7 7.6 6 7.6-6"/>',
 	faq: '<path d="M4 5.5h16v10.5h-8.5L7 20v-4H4Z"/><path d="M8 9.2h8M8 12.4h5"/>',
 	learn: '<circle cx="12" cy="12" r="8.8"/><path d="M10.2 8.6v6.8l5.4-3.4Z"/>',
 	help: '<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.25c-.8.4-1.2.9-1.2 1.75M12 16.5v.01"/>',
@@ -87,6 +93,18 @@ const isTool = computed(() => /^(time|13moons)-/.test(String(route.name))); // t
 
 const openPanel = panel => { opened.value = ''; config[isMoons.value ? 'spiralActivePanel' : 'clockActivePanel'] = panel; };
 const chooseLanguage = () => { opened.value = ''; window.dispatchEvent(new CustomEvent('open-language-picker')); };
+
+// The installed app has no address to copy. What is shared is the page, never the end of its address, where a place may be written (?lat=…&lng=…)
+const share = async () => {
+	opened.value = '';
+	const url = `https://naturaltime.app${route.path.replace(/\/?$/, '/')}`;
+	try {
+		if (navigator.share) return await navigator.share({ title: t(isMoons.value ? 'spiral.meta.title' : 'clock.meta.title'), url });
+		await navigator.clipboard.writeText(url);
+		say(t('navigation.linkCopied'));
+	} catch (error) { if (error.name !== 'AbortError') console.warn(error); }
+};
+const giveFeedback = () => { opened.value = ''; isFeedbackOpen.value = true; };
 
 watch(() => [props.away, route.name], () => { opened.value = ''; });
 const onKey = event => { if (event.key === 'Escape') opened.value = ''; };
