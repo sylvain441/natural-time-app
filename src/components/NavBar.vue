@@ -1,4 +1,4 @@
-<!-- description: The way around, one bar for the whole site: a floating plate at the bottom of a phone and of a tablet, on the left of a phone lying down, plain words on the sky at the top of a wide window. The help and the settings, or the language, are always at the top right, quieter than the way around. It leaves when the page asks for an answer. -->
+<!-- description: The way around, one bar for the whole site: plain words on the sky, at the bottom of a phone and of a tablet, on the left of a phone lying down, at the top of a wide window. Over a page to read, which goes by under it, a plate. The help and the settings, or the language, are always at the top right, quieter than the way around. It leaves when the page asks for an answer. -->
 <template>
 	<div v-if="opened && !away" class="veil" @click="opened = ''"></div>
 	<nav class="bar" :class="{ away, reading: !isTool }" :inert="away" :aria-label="$t('navigation.mainMenu')">
@@ -163,6 +163,10 @@ svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; s
 }
 .tab:hover { opacity: 1; }
 .tab[aria-current] { background: var(--pressed); box-shadow: inset -1px 2px 2px rgb(20 38 46 / 0.16); opacity: 1; } /* pressed in, as a day on the plate */
+
+/* On the clock and the 13 moons, no plate: at night it was the first thing one saw */
+.bar:not(.reading) .tabs { background: none; box-shadow: none; color: var(--bar-ink-low, #14262e); }
+.bar:not(.reading) .tab[aria-current] { background: color-mix(in srgb, currentColor 11%, transparent); box-shadow: none; }
 
 /* Lines on the sky, in its ink. Over a page to read, which goes by under it, the flag has its own paper */
 .apart { top: 0.6rem; right: 0.7rem; gap: 2px; color: var(--bar-ink, #14262e); }
